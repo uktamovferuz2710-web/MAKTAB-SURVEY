@@ -247,6 +247,42 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 
 <body>
 
+
+<!-- MAKTAB TANLASH VA PAROL EKRANI -->
+<section id="schoolGate">
+ <div class="gate-card">
+  <div class="gate-title">MAKTAB-SURVEY</div>
+  <p class="gate-sub">Maktabingizni tanlang va maktab parolini kiriting</p>
+  <div id="schoolScene" aria-label="Animatsiyali maktab o‘quvchilari">
+   <div class="scene-cloud">☁️</div><div class="scene-cloud c2">☁️</div>
+   <div class="scene-bubble">Salom! 😊</div>
+   <div class="scene-student s1"><div class="scene-hair"></div><div class="scene-head"></div><div class="scene-body"></div><div class="scene-arm"></div></div>
+   <div class="scene-student s2"><div class="scene-hair"></div><div class="scene-head"></div><div class="scene-body"></div><div class="scene-arm"></div></div>
+  </div>
+  <div class="field">
+   <label for="gateSchool">Maktab</label>
+   <select id="gateSchool" onchange="toggleOtherSchool()">
+    <option value="">Maktabni tanlang</option>
+    <option value="13-maktab">13-maktab</option>
+    <option value="21-maktab">21-maktab</option>
+    <option value="45-maktab">45-maktab</option>
+    <option value="other">Boshqa maktab (demo)</option>
+   </select>
+  </div>
+  <div class="field" id="gateOtherSchool">
+   <label for="gateSchoolName">Maktab nomi</label>
+   <input id="gateSchoolName" placeholder="Masalan: 7-maktab">
+  </div>
+  <div class="field">
+   <label for="gatePassword">Maktab paroli</label>
+   <input id="gatePassword" type="password" placeholder="Maktab parolini kiriting">
+  </div>
+  <div id="gateNotice" class="notice"></div>
+  <button class="btn blue" style="width:100%" onclick="enterSchool()">Davom etish</button>
+  <p class="book-stage-caption" style="margin-top:12px">Demo kirish. Maktablar uchun haqiqiy parollar Firebase bilan himoyalanishi kerak.</p>
+ </div>
+</section>
+
 <header>
 <div class="header-inner">
 <div class="logo">13-MAKTAB</div>
@@ -264,6 +300,7 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 
 <div id="surveyView">
 <h2>O‘quvchilar so‘rovnomasi</h2>
+ <p id="schoolBanner" class="school-banner"></p>
 <p class="subtitle">
 13-maktab o‘quvchilari uchun maktab muhiti, munosabatlar,
 kayfiyat va takliflarni o‘rganish so‘rovnomasi.
@@ -338,7 +375,7 @@ Rahmat!
 <div id="teacherLogin" class="login-panel">
 <div style="font-size:50px;margin-bottom:12px">🔐</div>
 <h2>O‘qituvchilar bo‘limi</h2>
-<p class="subtitle">Kirish kodini kiriting</p>
+<p class="subtitle" id="teacherSchoolLabel">Kirish kodini kiriting</p>
 <div class="field">
 <label for="teacherCode">Kirish kodi</label>
 <input id="teacherCode" type="password" placeholder="Kodni kiriting">
@@ -404,6 +441,47 @@ Rahmat!
 <footer>13-MAKTAB | O‘quvchilar so‘rovnomasi</footer>
 
 <script>
+
+
+/* MAKTAB TANLASH — DEMO PAROLLAR */
+let currentSchool="";
+const schoolGatePasswords={
+ "13-maktab":"13maktab",
+ "21-maktab":"21maktab",
+ "45-maktab":"45maktab"
+};
+const schoolTeacherCodes={
+ "13-maktab":"13maktab",
+ "21-maktab":"21maktab",
+ "45-maktab":"45maktab"
+};
+function toggleOtherSchool(){
+ const isOther=document.getElementById("gateSchool").value==="other";
+ document.getElementById("gateOtherSchool").style.display=isOther?"block":"none";
+}
+function enterSchool(){
+ const selected=document.getElementById("gateSchool").value;
+ const otherName=document.getElementById("gateSchoolName").value.trim();
+ const school=selected==="other"?otherName:selected;
+ const pass=document.getElementById("gatePassword").value;
+ const notice=document.getElementById("gateNotice");
+ notice.style.display="none";
+ if(!school){notice.textContent="Maktabni tanlang.";notice.style.display="block";return;}
+ if(selected==="other"){
+  notice.textContent="Demo versiyada boshqa maktablar uchun parol hali Firebase orqali sozlanmagan.";
+  notice.style.display="block";return;
+ }
+ if(schoolGatePasswords[school]!==pass){
+  notice.textContent="Maktab paroli noto‘g‘ri.";
+  notice.style.display="block";return;
+ }
+ currentSchool=school;
+ document.getElementById("schoolGate").classList.add("hidden");
+ document.getElementById("schoolBanner").textContent="Maktab: "+currentSchool;
+ document.getElementById("teacherSchoolLabel").textContent=currentSchool+" uchun o‘qituvchi kodini kiriting.";
+}
+
+
 
 /* SAVOLLAR */
 
@@ -607,7 +685,7 @@ function teacherLogin(){
  const notice=document.getElementById("loginNotice");
  notice.style.display="none";
 
- if(code!=="13maktab"){
+ if(code!==schoolTeacherCodes[currentSchool]){
   notice.textContent="Kodni noto‘g‘ri kiritdingiz.";
   notice.style.display="block";
   return;
@@ -637,7 +715,7 @@ function buildClasses(){
  const grid=document.getElementById("classGrid");
  grid.innerHTML="";
  const letters=["A","B","V","D","G","E"];
- const data=getData();
+ const data=getData().filter(x=>x.school===currentSchool);
 
  document.getElementById("totalStudents").textContent=data.length;
 
@@ -664,7 +742,7 @@ function openClass(className){
  const list=document.getElementById("studentList");
  list.innerHTML="";
 
- const data=getData().filter(x=>x.className===className);
+ const data=getData().filter(x=>x.school===currentSchool && x.className===className);
 
  if(!data.length){
   list.innerHTML='<div class="empty">Bu sinfda hali so‘rovnomani to‘ldirgan o‘quvchi yo‘q.</div>';
