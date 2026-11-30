@@ -2,170 +2,215 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>Maktab So‘rovnomasi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>13-Maktab | So‘rovnoma</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-font-family:Arial,Helvetica,sans-serif;
-background:#f4f7fb;color:#172033;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#f1f5f9;color:#172033;
+ overflow-x:hidden;
+}
+#bookRain{
+ position:fixed;inset:0;z-index:0;pointer-events:none;
+ overflow:hidden;background:linear-gradient(180deg,#0f172a,#1e3a5f,#eaf2ff);
+}
+.book{
+ position:absolute;top:-100px;
+ animation:fall linear forwards;
+ opacity:.85;
+ filter:drop-shadow(0 8px 8px rgba(0,0,0,.2));
+}
+@keyframes fall{
+ 0%{transform:translateY(-100px) rotate(0deg)}
+ 100%{transform:translateY(115vh) rotate(360deg)}
+}
+.school-title{
+ position:absolute;top:40%;left:50%;
+ transform:translate(-50%,-50%);
+ color:white;text-align:center;
+ width:100%;opacity:0;
+ text-shadow:0 0 25px #60a5fa,0 0 55px #2563eb;
+ animation:schoolCycle 18s infinite;
+}
+.school-title h1{
+ font-size:clamp(45px,10vw,110px);
+ letter-spacing:8px;
+}
+.school-title p{
+ font-size:clamp(16px,3vw,28px);
+ letter-spacing:5px;margin-top:12px;
+}
+@keyframes schoolCycle{
+ 0%,10%{opacity:0;transform:translate(-50%,-40%)}
+ 15%,55%{opacity:1;transform:translate(-50%,-50%)}
+ 65%,100%{opacity:0;transform:translate(-50%,-60%)}
+}
+.page{
+ position:relative;z-index:2;
 }
 header{
-padding:22px 20px;
-background:#fff;border-bottom:1px solid #e5eaf1;
+ background:rgba(255,255,255,.95);
+ backdrop-filter:blur(10px);
+ padding:17px 20px;
+ box-shadow:0 3px 20px rgba(0,0,0,.06);
 }
 .nav{
-max-width:950px;margin:auto;
-display:flex;align-items:center;justify-content:space-between;
+ max-width:950px;margin:auto;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
 }
 .logo{font-size:23px;font-weight:800;color:#2563eb}
-.tag{font-size:13px;color:#64748b}
-main{max-width:760px;margin:35px auto;padding:15px}
+.nav-info{font-size:12px;color:#64748b;text-align:right}
+main{max-width:800px;margin:30px auto;padding:12px}
 .card{
-background:white;border-radius:22px;padding:28px;
-box-shadow:0 10px 40px rgba(30,50,90,.07);
+ background:white;border-radius:22px;
+ padding:30px;
+ box-shadow:0 12px 45px rgba(15,23,42,.1);
 }
-.hero{text-align:center;padding:10px 0 25px}
+.hero{text-align:center;margin-bottom:30px}
 .hero-icon{
-width:65px;height:65px;margin:auto auto 15px;
-background:#eaf2ff;border-radius:20px;
-display:flex;align-items:center;justify-content:center;
-font-size:30px;
+ width:75px;height:75px;margin:0 auto 18px;
+ background:#eff6ff;border-radius:23px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:38px;
 }
 .hero h1{font-size:29px;margin-bottom:10px}
-.hero p{color:#64748b;line-height:1.6}
+.hero p{color:#64748b;line-height:1.7}
 .badges{
-display:flex;justify-content:center;gap:8px;
-flex-wrap:wrap;margin-top:15px;
+ display:flex;gap:8px;justify-content:center;
+ flex-wrap:wrap;margin-top:18px;
 }
 .badge{
-background:#eff6ff;color:#2563eb;
-padding:8px 12px;border-radius:30px;font-size:12px;
+ padding:8px 12px;border-radius:30px;
+ background:#eff6ff;color:#2563eb;font-size:12px;
 }
-.progress-wrap{margin:20px 0}
+.progress-wrap{margin:20px 0 28px}
 .progress-text{
-display:flex;justify-content:space-between;
-font-size:13px;color:#64748b;margin-bottom:8px;
+ display:flex;justify-content:space-between;
+ color:#64748b;font-size:13px;margin-bottom:8px;
 }
 .progress{
-width:100%;height:8px;background:#e9eef5;
-border-radius:10px;overflow:hidden;
+ height:9px;background:#e9eef5;
+ border-radius:20px;overflow:hidden;
 }
 .progress-bar{
-width:0;height:100%;background:#2563eb;
-transition:.3s;
+ height:100%;width:0;
+ background:linear-gradient(90deg,#2563eb,#60a5fa);
+ transition:width .3s;
 }
 .section-title{
-font-size:18px;margin:25px 0 15px;
+ font-size:19px;margin:28px 0 17px;
 }
-.field{margin-bottom:18px}
-.field label,.question-title{
-display:block;font-weight:600;margin-bottom:9px;
-line-height:1.5;
+.field{margin-bottom:20px}
+.field label{
+ display:block;font-weight:600;margin-bottom:9px;
 }
 input[type=text],select,textarea{
-width:100%;padding:14px;
-border:1px solid #dbe3ed;border-radius:12px;
-background:white;font-size:16px;color:#172033;
-outline:none;
+ width:100%;padding:14px;
+ border:1px solid #dbe3ed;border-radius:12px;
+ font-size:16px;outline:none;background:#fff;
 }
 input:focus,select:focus,textarea:focus{
-border-color:#2563eb;
-box-shadow:0 0 0 3px rgba(37,99,235,.08);
+ border-color:#2563eb;
+ box-shadow:0 0 0 3px rgba(37,99,235,.08);
 }
 .question{
-padding:20px;background:#f8fafc;
-border:1px solid #edf1f5;border-radius:16px;
-margin-bottom:17px;
+ padding:19px;margin-bottom:16px;
+ border:1px solid #edf1f5;
+ background:#f8fafc;border-radius:16px;
 }
 .qnum{
-font-size:12px;color:#2563eb;font-weight:bold;
-margin-bottom:10px;
+ font-size:12px;font-weight:bold;
+ color:#2563eb;margin-bottom:9px;
 }
-.required{color:#ef4444}
+.question-title{
+ font-weight:600;line-height:1.6;margin-bottom:13px;
+}
 .option{
-display:flex;align-items:center;gap:12px;
-padding:12px;background:white;
-border:1px solid #e5eaf1;border-radius:12px;
-margin-top:9px;cursor:pointer;
+ display:flex;align-items:center;gap:11px;
+ background:white;border:1px solid #e5eaf1;
+ padding:12px;border-radius:12px;
+ margin-top:9px;cursor:pointer;
 }
 .option:hover{border-color:#93b4f5}
 .option input{accent-color:#2563eb}
-.option span{line-height:1.4}
-.scale{
-display:flex;gap:8px;flex-wrap:wrap;
-}
-.scale label{
-flex:1;min-width:45px;text-align:center;
-}
+.scale{display:flex;gap:8px;flex-wrap:wrap}
+.scale label{flex:1;min-width:42px}
 .scale input{display:none}
 .scale span{
-display:block;padding:13px 8px;
-background:white;border:1px solid #e2e8f0;
-border-radius:10px;cursor:pointer;
+ display:block;text-align:center;padding:13px;
+ border:1px solid #e2e8f0;border-radius:10px;
+ background:white;cursor:pointer;
 }
 .scale input:checked+span{
-background:#2563eb;color:white;border-color:#2563eb;
+ background:#2563eb;color:white;border-color:#2563eb;
 }
+.hint{font-size:12px;color:#64748b;margin-top:10px}
 .btn{
-border:none;border-radius:13px;padding:15px 18px;
-font-size:16px;font-weight:700;cursor:pointer;
-transition:.2s;
+ border:0;border-radius:13px;padding:15px 18px;
+ font-size:16px;font-weight:700;cursor:pointer;
+ transition:.2s;
 }
-.btn-primary{background:#2563eb;color:white}
-.btn-primary:hover{background:#1d4ed8}
-.btn-secondary{background:#eef2f7;color:#334155}
+.primary{background:#2563eb;color:white}
+.primary:hover{background:#1d4ed8}
+.secondary{background:#eef2f7;color:#334155}
 .btn:disabled{opacity:.6;cursor:not-allowed}
-.actions{
-display:flex;gap:12px;margin-top:25px;
-}
+.actions{display:flex;gap:12px;margin-top:25px}
 .actions button{flex:1}
 .notice{
-padding:14px;background:#f0fdf4;
-color:#166534;border-radius:12px;
-font-size:13px;line-height:1.6;margin-top:20px;
+ background:#eff6ff;color:#1e40af;
+ border-radius:13px;padding:15px;
+ font-size:13px;line-height:1.7;margin-top:20px;
 }
 .error{
-display:none;background:#fef2f2;color:#b91c1c;
-padding:13px;border-radius:12px;margin-bottom:15px;
-line-height:1.5;
+ display:none;background:#fef2f2;color:#b91c1c;
+ padding:14px;border-radius:12px;margin-bottom:20px;
 }
-.success{
-display:none;text-align:center;padding:25px 10px;
+.review-row{
+ padding:16px 0;border-bottom:1px solid #e5eaf1;
 }
+.review-row small{
+ display:block;color:#64748b;margin-bottom:8px;
+}
+.review-row strong{line-height:1.6}
+.success{display:none;text-align:center;padding:25px}
 .success .icon{font-size:60px;margin-bottom:15px}
 .success h2{color:#15803d;margin-bottom:12px}
 .success p{color:#64748b;line-height:1.7}
-.review-row{
-padding:15px 0;border-bottom:1px solid #e5eaf1;
-}
-.review-row small{color:#64748b;display:block;margin-bottom:8px}
-.review-row strong{line-height:1.5}
-footer{
-text-align:center;color:#94a3b8;
-font-size:13px;padding:25px;
-}
 .hidden{display:none!important}
+footer{
+ text-align:center;color:#64748b;
+ padding:25px;font-size:13px;
+}
 @media(max-width:600px){
-main{margin:15px auto}
-.card{padding:20px}
-.hero h1{font-size:25px}
-.actions{flex-direction:column}
-.nav{gap:10px}
-.tag{text-align:right}
+ main{margin:12px auto}
+ .card{padding:20px}
+ .hero h1{font-size:25px}
+ .actions{flex-direction:column}
+ .school-title h1{letter-spacing:4px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<div class="nav">
-<div class="logo">SAVOL<span style="color:#111827">.</span></div>
-<div class="tag">Maktab so‘rovnoma platformasi</div>
+<div id="bookRain"></div>
+
+<div class="school-title">
+ <h1>13-MAKTAB</h1>
+ <p>SO‘ROVNOMA</p>
 </div>
+
+<div class="page">
+
+<header>
+ <div class="nav">
+  <div class="logo">13-MAKTAB</div>
+  <div class="nav-info">Maktab maslahatchisi<br>So‘rovnoma platformasi</div>
+ </div>
 </header>
 
 <main>
@@ -174,24 +219,28 @@ main{margin:15px auto}
 <div id="formArea">
 
 <div class="hero">
-<div class="hero-icon">📋</div>
-<h1>Maktab so‘rovnomasi</h1>
-<p>Fikringiz biz uchun muhim. Savollarga samimiy javob bering.</p>
-<div class="badges">
-<div class="badge">🔒 Maxfiylik</div>
-<div class="badge">⚡ Tezkor</div>
-<div class="badge">📱 Qulay</div>
-</div>
+ <div class="hero-icon">📚</div>
+ <h1>Maktab so‘rovnomasi</h1>
+ <p>
+ Sizning fikringiz muhim! Ushbu so‘rovnoma
+ maktab muhitini yaxshilash va o‘quvchilarni
+ qo‘llab-quvvatlash uchun mo‘ljallangan.
+ </p>
+ <div class="badges">
+  <div class="badge">📚 13-maktab</div>
+  <div class="badge">📝 32 ta savol</div>
+  <div class="badge">💙 Sizning fikringiz muhim</div>
+ </div>
 </div>
 
 <div class="progress-wrap">
-<div class="progress-text">
-<span>So‘rovnoma to‘ldirilishi</span>
-<span id="progressText">0%</span>
-</div>
-<div class="progress">
-<div class="progress-bar" id="progressBar"></div>
-</div>
+ <div class="progress-text">
+  <span>To‘ldirilgan savollar</span>
+  <span id="progressText">0%</span>
+ </div>
+ <div class="progress">
+  <div class="progress-bar" id="progressBar"></div>
+ </div>
 </div>
 
 <div id="errorBox" class="error"></div>
@@ -201,165 +250,58 @@ main{margin:15px auto}
 <h2 class="section-title">O‘quvchi ma'lumotlari</h2>
 
 <div class="field">
-<label for="studentName">Ism va familiya <span class="required">*</span></label>
-<input type="text" id="studentName"
-maxlength="100" autocomplete="name"
+<label for="studentName">Ism va familiya *</label>
+<input id="studentName" type="text" maxlength="100"
 placeholder="Ism va familiyangiz" required>
 </div>
 
 <div class="field">
-<label for="studentClass">Sinf <span class="required">*</span></label>
-<select id="studentClass" required>
+<label for="grade">Sinfingiz *</label>
+<select id="grade" required>
 <option value="">Sinfni tanlang</option>
-<option>1-sinf</option><option>2-sinf</option>
-<option>3-sinf</option><option>4-sinf</option>
-<option>5-sinf</option><option>6-sinf</option>
-<option>7-sinf</option><option>8-sinf</option>
-<option>9-sinf</option><option>10-sinf</option>
-<option>11-sinf</option>
+<option value="1">1-sinf</option>
+<option value="2">2-sinf</option>
+<option value="3">3-sinf</option>
+<option value="4">4-sinf</option>
+<option value="5">5-sinf</option>
+<option value="6">6-sinf</option>
+<option value="7">7-sinf</option>
+<option value="8">8-sinf</option>
+<option value="9">9-sinf</option>
+<option value="10">10-sinf</option>
+<option value="11">11-sinf</option>
+</select>
+</div>
+
+<div class="field">
+<label for="letter">Sinf harfi *</label>
+<select id="letter" required>
+<option value="">Harfni tanlang</option>
+<option value="A">A</option>
+<option value="B">B</option>
+<option value="V">V</option>
+<option value="D">D</option>
+<option value="G">G</option>
+<option value="E">E</option>
 </select>
 </div>
 
 <h2 class="section-title">So‘rovnoma savollari</h2>
 
-<div class="question">
-<div class="qnum">1-SAVOL</div>
-<div class="question-title">
-Maktabdagi darslar sizga yoqadimi?
-<span class="required">*</span>
-</div>
-<label class="option">
-<input type="radio" name="q1" value="Ha" required>
-<span>Ha</span>
-</label>
-<label class="option">
-<input type="radio" name="q1" value="O‘rtacha">
-<span>O‘rtacha</span>
-</label>
-<label class="option">
-<input type="radio" name="q1" value="Yo‘q">
-<span>Yo‘q</span>
-</label>
-</div>
-
-<div class="question">
-<div class="qnum">2-SAVOL</div>
-<div class="question-title">
-Maktabda o‘zingizni yaxshi his qilasizmi?
-<span class="required">*</span>
-</div>
-<label class="option">
-<input type="radio" name="q2" value="Ha" required>
-<span>Ha</span>
-</label>
-<label class="option">
-<input type="radio" name="q2" value="Ba'zida">
-<span>Ba'zida</span>
-</label>
-<label class="option">
-<input type="radio" name="q2" value="Yo‘q">
-<span>Yo‘q</span>
-</label>
-</div>
-
-<div class="question">
-<div class="qnum">3-SAVOL</div>
-<div class="question-title">
-O‘qituvchilar o‘quvchilarga hurmat bilan munosabatda bo‘ladimi?
-<span class="required">*</span>
-</div>
-<label class="option">
-<input type="radio" name="q3" value="Doimo" required>
-<span>Doimo</span>
-</label>
-<label class="option">
-<input type="radio" name="q3" value="Ba'zida">
-<span>Ba'zida</span>
-</label>
-<label class="option">
-<input type="radio" name="q3" value="Kamdan-kam">
-<span>Kamdan-kam</span>
-</label>
-</div>
-
-<div class="question">
-<div class="qnum">4-SAVOL</div>
-<div class="question-title">
-Maktabdagi xavfsizlikni qanday baholaysiz?
-<span class="required">*</span>
-</div>
-<div class="scale">
-<label><input type="radio" name="q4" value="1" required><span>1</span></label>
-<label><input type="radio" name="q4" value="2"><span>2</span></label>
-<label><input type="radio" name="q4" value="3"><span>3</span></label>
-<label><input type="radio" name="q4" value="4"><span>4</span></label>
-<label><input type="radio" name="q4" value="5"><span>5</span></label>
-</div>
-<p style="color:#64748b;font-size:12px;margin-top:10px">
-1 — juda yomon, 5 — juda yaxshi
-</p>
-</div>
-
-<div class="question">
-<div class="qnum">5-SAVOL</div>
-<div class="question-title">
-Qaysi fanlar sizga ko‘proq yoqadi?
-<span class="required">*</span>
-</div>
-<label class="option">
-<input type="checkbox" name="q5" value="Matematika">
-<span>Matematika</span>
-</label>
-<label class="option">
-<input type="checkbox" name="q5" value="Informatika">
-<span>Informatika</span>
-</label>
-<label class="option">
-<input type="checkbox" name="q5" value="Ingliz tili">
-<span>Ingliz tili</span>
-</label>
-<label class="option">
-<input type="checkbox" name="q5" value="Tarix">
-<span>Tarix</span>
-</label>
-<label class="option">
-<input type="checkbox" name="q5" value="Biologiya">
-<span>Biologiya</span>
-</label>
-<label class="option">
-<input type="checkbox" name="q5" value="Boshqa fanlar">
-<span>Boshqa fanlar</span>
-</label>
-</div>
-
-<div class="question">
-<div class="qnum">6-SAVOL</div>
-<div class="question-title">
-Maktabda nimani yaxshilash kerak deb o‘ylaysiz?
-<span class="required">*</span>
-</div>
-<textarea id="q6" rows="4" maxlength="1500"
-placeholder="Fikringizni yozing..." required></textarea>
-</div>
-
-<div class="question">
-<div class="qnum">7-SAVOL</div>
-<div class="question-title">
-Qo‘shimcha fikr yoki takliflaringiz
-</div>
-<textarea id="q7" rows="4" maxlength="1500"
-placeholder="Istasangiz, fikringizni yozing..."></textarea>
-</div>
+<div id="questions"></div>
 
 <div class="notice">
-Yuborishdan oldin javoblaringizni tekshiring.
-Ism va javoblaringiz faqat so‘rovnoma natijalariga
-ruxsatli tarzda ishlov berish uchun saqlanadi.
+ So‘rovnomada ishtirok etish orqali javoblaringiz
+ maktab maslahatchisi tomonidan tahlil qilinishi mumkin.
+ Sizni xavotirga soladigan savolga javob berishni
+ istamasangiz, uni o‘tkazib yuborishingiz mumkin.
+ Agar javoblaringiz maxfiyligi haqida savolingiz bo‘lsa,
+ maslahatchidan ma'lumot olishingiz mumkin.
 </div>
 
 <div class="actions">
-<button type="submit" class="btn btn-primary">
-Javoblarni tekshirish →
+<button class="btn primary" type="submit">
+ Javoblarni tekshirish →
 </button>
 </div>
 
@@ -368,170 +310,238 @@ Javoblarni tekshirish →
 
 <div id="reviewArea" class="hidden">
 <h2>Javoblaringizni tekshiring</h2>
-<p style="color:#64748b;margin:12px 0 20px">
-Yuborishdan oldin barcha javoblaringizni ko‘rib chiqing.
+<p style="color:#64748b;margin:15px 0">
+ Yuborishdan oldin javoblaringizni tekshirib chiqing.
 </p>
 <div id="reviewContent"></div>
 <div class="actions">
-<button type="button" class="btn btn-secondary" id="editBtn">
+<button class="btn secondary" id="editBtn" type="button">
 ← Tahrirlash
 </button>
-<button type="button" class="btn btn-primary" id="sendBtn">
-Tasdiqlash va yuborish
+<button class="btn primary" id="sendBtn" type="button">
+ Yuborish
 </button>
 </div>
 </div>
 
 <div id="successArea" class="success">
-<div class="icon">✅</div>
-<h2>Javoblaringiz yuborildi!</h2>
-<p>
-So‘rovnomada ishtirok etganingiz uchun rahmat.
-Javoblaringiz muvaffaqiyatli saqlandi.
-</p>
+<div class="icon">🎉</div>
+<h2>Rahmat!</h2>
+<p>So‘rovnomada qatnashganingiz uchun rahmat.</p>
 </div>
 
 </div>
 </main>
 
-<footer>
-Maktab so‘rovnoma platformasi
-</footer>
+<footer>13-Maktab · Maktab maslahatchisi</footer>
 
-<script type="module">
-/* Firebase konfiguratsiyasi keyingi sozlash bosqichida */
+</div>
 
+<script>
+/* KITOBLAR YOMG'IRI */
+const rain=document.getElementById("bookRain");
+const books=["📚","📖","📕","📗","📘","📙","📓","📔"];
+
+function createBook(){
+ const b=document.createElement("div");
+ b.className="book";
+ b.textContent=books[Math.floor(Math.random()*books.length)];
+ b.style.left=Math.random()*100+"%";
+ b.style.fontSize=(22+Math.random()*28)+"px";
+ b.style.animationDuration=(5+Math.random()*9)+"s";
+ rain.appendChild(b);
+ setTimeout(()=>b.remove(),14000);
+}
+setInterval(createBook,350);
+
+/* SAVOLLAR */
+const data=[
+["Maktabga kelish sizga yoqadimi?","radio",["Doimo","Ko‘pincha","Ba'zida","Kamdan-kam","Hech qachon"]],
+["Maktabda o‘zingizni qulay his qilasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Maktabda o‘zingizni xavfsiz his qilasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Sinfdoshlaringiz sizga hurmat bilan munosabatda bo‘ladimi?","radio",["Doimo","Ko‘pincha","Ba'zida","Kamdan-kam","Hech qachon"]],
+["Maktabda do‘stlaringiz bormi?","radio",["Ha","Bir nechta","Yo‘q"]],
+["Sinfdoshlaringiz sizga yordam beradimi?","radio",["Doimo","Ba'zida","Kamdan-kam","Hech qachon"]],
+["Siz boshqalarga yordam berishga harakat qilasizmi?","radio",["Doimo","Ko‘pincha","Ba'zida","Kamdan-kam"]],
+["Maktabda o‘zingizni jamoaning bir qismi deb his qilasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["O‘qituvchilar sizning fikringizni tinglaydimi?","radio",["Doimo","Ko‘pincha","Ba'zida","Kamdan-kam"]],
+["Darslarda savol berishdan qo‘rqmaysizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Darslarni tushunishda qiynalganingizda yordam olasizmi?","radio",["Doimo","Ba'zida","Kamdan-kam","Hech qachon"]],
+["Maktabdagi yuklama siz uchun qanchalik qulay?","radio",["Juda qulay","Qulay","O‘rtacha","Og‘ir"]],
+["O‘qish bilan bog‘liq stressni his qilasizmi?","radio",["Ko‘pincha","Ba'zida","Kamdan-kam","Hech qachon"]],
+["Maktabda kayfiyatingiz ko‘pincha qanday bo‘ladi?","radio",["Yaxshi","O‘rtacha","Yomon","Har xil"]],
+["Maktabda sizni tinglaydigan kattalar bor deb hisoblaysizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Muammo bo‘lsa, maktabdagi kattalardan yordam so‘ray olasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Maktabdagi muammolar haqida gapirish imkoniyati bormi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Maktabda bullying yoki mazax qilish holatlariga duch kelganmisiz?","radio",["Ha","Yo‘q","Javob bermayman"]],
+["Maktabda boshqalarning mazax qilinishi yoki bezovta qilinishini ko‘rganmisiz?","radio",["Ha","Yo‘q","Javob bermayman"]],
+["Maktabda o‘zingizni boshqalar tomonidan chetga surilgan deb his qilganmisiz?","radio",["Ha","Ba'zida","Yo‘q","Javob bermayman"]],
+["Maktabda nizolar yuzaga kelganda ularni hal qilishga yordam beriladimi?","radio",["Doimo","Ba'zida","Kamdan-kam","Bilmayman"]],
+["Maktabda barcha o‘quvchilarga teng munosabatda bo‘linadi deb o‘ylaysizmi?","radio",["Ha","Ba'zida","Yo‘q","Bilmayman"]],
+["Maktabdagi tanaffuslar siz uchun yetarlimi?","radio",["Ha","O‘rtacha","Yo‘q"]],
+["Maktabdagi tozalikdan mamnunmisiz?","radio",["Ha","O‘rtacha","Yo‘q"]],
+["Maktabdagi ovqatlanish sharoitidan mamnunmisiz?","radio",["Ha","O‘rtacha","Yo‘q","Ovqatlanmayman"]],
+["Maktabdagi sport yoki to‘garaklar sizga yoqadimi?","radio",["Ha","O‘rtacha","Yo‘q","Qatnashmayman"]],
+["Maktabda qaysi faoliyatlar ko‘proq bo‘lishini xohlaysiz?","checkbox",["Sport","Tanlovlar","Ijodiy mashg‘ulotlar","Texnologiya","Kitobxonlik","Psixologik mashg‘ulotlar","Boshqa"]],
+["Maktab maslahatchisi bilan suhbatlashish siz uchun foydali bo‘lishi mumkinmi?","radio",["Ha","Balki","Yo‘q"]],
+["Maktab maslahatchisiga murojaat qilish yo‘li sizga tushunarlimi?","radio",["Ha","Yo‘q","Bilmayman"]],
+["Maktabda o‘quvchilar uchun ko‘proq qanday yordam bo‘lishini xohlaysiz?","checkbox",["Do‘stlik va munosabatlar","Stressni boshqarish","O‘qishga yordam","Kasb tanlash","Konfliktlarni hal qilish","O‘ziga ishonch","Boshqa"]],
+["Maktabda o‘zingizni yaxshi his qilishingiz uchun nimalar yordam beradi?","textarea"],
+["Maktabni yaxshilash bo‘yicha taklifingiz bormi?","textarea"]
+];
+
+const questions=document.getElementById("questions");
+
+data.forEach((item,i)=>{
+ const div=document.createElement("div");
+ div.className="question";
+ const num=document.createElement("div");
+ num.className="qnum";
+ num.textContent=(i+1)+"-SAVOL";
+ const title=document.createElement("div");
+ title.className="question-title";
+ title.textContent=item[0];
+ div.append(num,title);
+
+ if(item[1]==="radio"||item[1]==="checkbox"){
+  item[2].forEach((opt,j)=>{
+   const label=document.createElement("label");
+   label.className="option";
+   const input=document.createElement("input");
+   input.type=item[1];
+   input.name="q"+i;
+   input.value=opt;
+   const span=document.createElement("span");
+   span.textContent=opt;
+   label.append(input,span);
+   div.append(label);
+  });
+ }
+ else{
+  const textarea=document.createElement("textarea");
+  textarea.name="q"+i;
+  textarea.rows=4;
+  textarea.maxLength=1500;
+  textarea.placeholder="Fikringizni yozing...";
+  div.append(textarea);
+ }
+ questions.append(div);
+});
+
+/* PROGRESS */
 const form=document.getElementById("surveyForm");
-const errorBox=document.getElementById("errorBox");
-const formArea=document.getElementById("formArea");
-const reviewArea=document.getElementById("reviewArea");
-const reviewContent=document.getElementById("reviewContent");
-const successArea=document.getElementById("successArea");
-const sendBtn=document.getElementById("sendBtn");
-
-const questionNames={
-q1:"Maktabdagi darslar sizga yoqadimi?",
-q2:"Maktabda o‘zingizni yaxshi his qilasizmi?",
-q3:"O‘qituvchilar o‘quvchilarga hurmat bilan munosabatda bo‘ladimi?",
-q4:"Maktabdagi xavfsizlikni qanday baholaysiz?",
-q5:"Qaysi fanlar sizga ko‘proq yoqadi?",
-q6:"Maktabda nimani yaxshilash kerak?",
-q7:"Qo‘shimcha fikr yoki takliflar"
-};
-
-function selected(name){
-const el=form.querySelector('input[name="'+name+'"]:checked');
-return el?el.value:"";
-}
-
-function getAnswers(){
-return{
-name:document.getElementById("studentName").value.trim(),
-studentClass:document.getElementById("studentClass").value,
-q1:selected("q1"),
-q2:selected("q2"),
-q3:selected("q3"),
-q4:selected("q4"),
-q5:Array.from(form.querySelectorAll('input[name="q5"]:checked')).map(x=>x.value),
-q6:document.getElementById("q6").value.trim(),
-q7:document.getElementById("q7").value.trim()
-};
-}
+const progressBar=document.getElementById("progressBar");
+const progressText=document.getElementById("progressText");
 
 function updateProgress(){
-const required=[
-document.getElementById("studentName").value.trim()!=="",
-document.getElementById("studentClass").value!=="",
-!!selected("q1"),
-!!selected("q2"),
-!!selected("q3"),
-!!selected("q4"),
-form.querySelectorAll('input[name="q5"]:checked').length>0,
-document.getElementById("q6").value.trim()!==""
-];
-const done=required.filter(Boolean).length;
-const percent=Math.round(done/required.length*100);
-document.getElementById("progressBar").style.width=percent+"%";
-document.getElementById("progressText").textContent=percent+"%";
-}
+ const total=data.length+3;
+ let completed=0;
 
+ if(document.getElementById("studentName").value.trim())completed++;
+ if(document.getElementById("grade").value)completed++;
+ if(document.getElementById("letter").value)completed++;
+
+ data.forEach((item,i)=>{
+  const name="q"+i;
+  if(item[1]==="radio"){
+   if(form.querySelector('input[name="'+name+'"]:checked'))completed++;
+  }else if(item[1]==="checkbox"){
+   if(form.querySelectorAll('input[name="'+name+'"]:checked').length)completed++;
+  }else{
+   if(form.querySelector('textarea[name="'+name+'"]').value.trim())completed++;
+  }
+ });
+
+ const pct=Math.round(completed/total*100);
+ progressBar.style.width=pct+"%";
+ progressText.textContent=pct+"%";
+}
 form.addEventListener("input",updateProgress);
 form.addEventListener("change",updateProgress);
 
-function showError(msg){
-errorBox.textContent=msg;
-errorBox.style.display="block";
-errorBox.scrollIntoView({behavior:"smooth",block:"center"});
+/* JAVOBLARNI O'QISH */
+function getAnswer(i){
+ const item=data[i];
+ const name="q"+i;
+
+ if(item[1]==="radio"){
+  const el=form.querySelector('input[name="'+name+'"]:checked');
+  return el?el.value:"";
+ }
+ if(item[1]==="checkbox"){
+  return Array.from(form.querySelectorAll('input[name="'+name+'"]:checked'))
+  .map(x=>x.value);
+ }
+ return form.querySelector('textarea[name="'+name+'"]').value.trim();
 }
 
-function hideError(){
-errorBox.style.display="none";
-}
+/* REVIEW */
+const formArea=document.getElementById("formArea");
+const reviewArea=document.getElementById("reviewArea");
+const reviewContent=document.getElementById("reviewContent");
+const errorBox=document.getElementById("errorBox");
 
-function validate(){
-const a=getAnswers();
-if(a.name.length<2)return"Ism va familiyangizni to‘liq kiriting.";
-if(!a.studentClass)return"Sinfingizni tanlang.";
-if(!a.q1||!a.q2||!a.q3||!a.q4)return"Barcha majburiy savollarga javob bering.";
-if(a.q5.length===0)return"Kamida bitta fan tanlang.";
-if(a.q6.length<3)return"Yaxshilash haqidagi fikringizni yozing.";
-return"";
+function error(msg){
+ errorBox.textContent=msg;
+ errorBox.style.display="block";
+ errorBox.scrollIntoView({behavior:"smooth"});
 }
-
-function review(){
-const a=getAnswers();
-reviewContent.innerHTML="";
-const rows=[
-["Ism va familiya",a.name],
-["Sinf",a.studentClass],
-[questionNames.q1,a.q1],
-[questionNames.q2,a.q2],
-[questionNames.q3,a.q3],
-[questionNames.q4,a.q4],
-[questionNames.q5,a.q5.join(", ")],
-[questionNames.q6,a.q6],
-[questionNames.q7,a.q7||"Javob berilmadi"]
-];
-
-rows.forEach(([title,value])=>{
-const div=document.createElement("div");
-div.className="review-row";
-const small=document.createElement("small");
-small.textContent=title;
-const strong=document.createElement("strong");
-strong.textContent=value;
-div.append(small,strong);
-reviewContent.appendChild(div);
-});
-}
+function hideError(){errorBox.style.display="none"}
 
 form.addEventListener("submit",function(e){
-e.preventDefault();
-hideError();
-const err=validate();
-if(err){showError(err);return;}
-review();
-formArea.classList.add("hidden");
-reviewArea.classList.remove("hidden");
-reviewArea.scrollIntoView({behavior:"smooth"});
+ e.preventDefault();
+ hideError();
+
+ if(document.getElementById("studentName").value.trim().length<2){
+  error("Ism va familiyangizni kiriting.");return;
+ }
+ if(!document.getElementById("grade").value){
+  error("Sinfingizni tanlang.");return;
+ }
+ if(!document.getElementById("letter").value){
+  error("Sinf harfini tanlang.");return;
+ }
+
+ reviewContent.innerHTML="";
+
+ const rows=[
+ ["Ism va familiya",document.getElementById("studentName").value.trim()],
+ ["Sinf",document.getElementById("grade").value+"-"+document.getElementById("letter").value]
+ ];
+
+ data.forEach((item,i)=>{
+  let val=getAnswer(i);
+  if(Array.isArray(val))val=val.join(", ");
+  if(!val)val="Javob berilmadi";
+  rows.push([item[0],val]);
+ });
+
+ rows.forEach(row=>{
+  const div=document.createElement("div");
+  div.className="review-row";
+  const small=document.createElement("small");
+  small.textContent=row[0];
+  const strong=document.createElement("strong");
+  strong.textContent=row[1];
+  div.append(small,strong);
+  reviewContent.append(div);
+ });
+
+ formArea.classList.add("hidden");
+ reviewArea.classList.remove("hidden");
+ reviewArea.scrollIntoView({behavior:"smooth"});
 });
 
-document.getElementById("editBtn").addEventListener("click",function(){
-reviewArea.classList.add("hidden");
-formArea.classList.remove("hidden");
+document.getElementById("editBtn").addEventListener("click",()=>{
+ reviewArea.classList.add("hidden");
+ formArea.classList.remove("hidden");
 });
 
-sendBtn.addEventListener("click",async function(){
-showError("");
-const err=validate();
-if(err){showError(err);return;}
-
-/* Firebase ulanishi hali sozlanmagan */
-showError("Ma'lumotlarni saqlash bazasi hali ulanmagan. Firebase sozlamasi keyingi bosqichda amalga oshiriladi.");
+document.getElementById("sendBtn").addEventListener("click",()=>{
+ error("Javoblarni saqlash bazasi hali ulanmagan. Firebase ulanishi keyingi bosqichda amalga oshiriladi.");
 });
 
 updateProgress();
 </script>
-
 </body>
 </html>
