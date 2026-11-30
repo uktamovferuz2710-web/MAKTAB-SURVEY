@@ -1,1 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maktab so‘rovnomasi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#f3f6fb;
+ color:#172033;
+ padding:20px;
+}
+.container{
+ max-width:700px;
+ margin:40px auto;
+ background:white;
+ padding:30px;
+ border-radius:20px;
+ box-shadow:0 10px 40px rgba(0,0,0,.06);
+}
+.header{
+ text-align:center;
+ margin-bottom:25px;
+}
+.header h1{
+ color:#2563eb;
+ margin-bottom:10px;
+}
+.header p{color:#64748b}
+label{
+ display:block;
+ margin:18px 0 8px;
+ font-weight:bold;
+}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #dbe2ea;
+ border-radius:10px;
+ font-size:16px;
+ outline:none;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#2563eb;
+}
+.question{
+ margin-top:25px;
+ padding:18px;
+ background:#f8fafc;
+ border-radius:14px;
+}
+.question p{
+ font-weight:bold;
+ margin-bottom:14px;
+}
+.option{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ margin:12px 0;
+ cursor:pointer;
+ font-weight:normal;
+}
+.option input{
+ width:auto;
+}
+button{
+ width:100%;
+ padding:15px;
+ background:#2563eb;
+ color:white;
+ border:none;
+ border-radius:12px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:25px;
+}
+button:hover{background:#1d4ed8}
+.note{
+ text-align:center;
+ color:#64748b;
+ font-size:13px;
+ margin-top:20px;
+}
+</style>
+</head>
+<body>
 
+<div class="container">
+
+<div class="header">
+<h1>Maktab so‘rovnomasi</h1>
+<p>Quyidagi savollarga samimiy javob bering.</p>
+</div>
+
+<form id="survey">
+
+<label>Ism va familiyangiz</label>
+<input type="text" id="name" placeholder="Ism va familiya" required>
+
+<label>Sinfingiz</label>
+<select id="class" required>
+<option value="">Sinfni tanlang</option>
+<option>1-sinf</option>
+<option>2-sinf</option>
+<option>3-sinf</option>
+<option>4-sinf</option>
+<option>5-sinf</option>
+<option>6-sinf</option>
+<option>7-sinf</option>
+<option>8-sinf</option>
+<option>9-sinf</option>
+<option>10-sinf</option>
+<option>11-sinf</option>
+</select>
+
+<div class="question">
+<p>1. Maktabdagi darslar sizga yoqadimi?</p>
+<label class="option"><input type="radio" name="q1" value="Ha" required> Ha</label>
+<label class="option"><input type="radio" name="q1" value="Yo'q"> Yo‘q</label>
+<label class="option"><input type="radio" name="q1" value="O'rtacha"> O‘rtacha</label>
+</div>
+
+<div class="question">
+<p>2. Maktabda o‘zingizni yaxshi his qilasizmi?</p>
+<label class="option"><input type="radio" name="q2" value="Ha" required> Ha</label>
+<label class="option"><input type="radio" name="q2" value="Yo'q"> Yo‘q</label>
+<label class="option"><input type="radio" name="q2" value="Ba'zida"> Ba’zida</label>
+</div>
+
+<div class="question">
+<p>3. O‘qituvchilar o‘quvchilarga yaxshi munosabatda bo‘ladimi?</p>
+<label class="option"><input type="radio" name="q3" value="Ha" required> Ha</label>
+<label class="option"><input type="radio" name="q3" value="Yo'q"> Yo‘q</label>
+<label class="option"><input type="radio" name="q3" value="Ba'zida"> Ba’zida</label>
+</div>
+
+<div class="question">
+<p>4. Maktabda nimalarni yaxshilash kerak deb o‘ylaysiz?</p>
+<textarea id="q4" rows="4" placeholder="Fikringizni yozing..." required></textarea>
+</div>
+
+<button type="submit">Javoblarni yuborish</button>
+
+</form>
+
+<p class="note">Maktab so‘rovnoma tizimi</p>
+
+</div>
+
+<script>
+document.getElementById("survey").addEventListener("submit",function(e){
+ e.preventDefault();
+ alert("So‘rovnoma interfeysi tayyor. Javoblarni saqlash tizimi keyingi bosqichda ulanadi.");
+});
+</script>
+
+</body>
+</html>
