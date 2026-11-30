@@ -4,179 +4,278 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<title>13-Maktab | O‘quvchilar so‘rovnomasi</title>
+<title>13-MAKTAB | So‘rovnoma</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
 body{
  font-family:Arial,sans-serif;
- color:#1e293b;
- background:#f8fafc;
- min-height:100vh;
- overflow-x:hidden
+ background:#f4f8ff;color:#1e293b;
+ min-height:100vh
 }
-#animation{
- position:fixed;inset:0;width:100%;height:100%;
- pointer-events:none;z-index:0
-}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
 header{
- position:relative;z-index:2;
- background:rgba(255,255,255,.94);
- border-bottom:1px solid #e2e8f0;
- padding:20px;text-align:center
+ background:white;border-bottom:1px solid #e2e8f0;
+ padding:17px 20px;position:sticky;top:0;z-index:20
 }
-header h1{color:#2563eb;font-size:26px}
-header p{margin-top:8px;color:#64748b}
-.container{
- position:relative;z-index:2;
- width:min(850px,94%);margin:30px auto;
+.header-inner{
+ max-width:1100px;margin:auto;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap
+}
+.logo{
+ font-size:24px;font-weight:900;color:#2563eb;
+ letter-spacing:1px
+}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav button{
+ border:0;border-radius:12px;padding:11px 16px;
+ font-weight:bold;transition:.25s
+}
+.nav button:hover{transform:translateY(-2px)}
+.student-btn{background:#2563eb;color:white}
+.teacher-btn{background:#e0edff;color:#1d4ed8}
+main{max-width:1050px;margin:25px auto;padding:0 12px}
+.panel{
  background:white;border:1px solid #e2e8f0;
- border-radius:22px;padding:28px;
- box-shadow:0 10px 35px rgba(0,0,0,.06)
+ border-radius:22px;padding:25px;
+ box-shadow:0 8px 30px rgba(15,23,42,.05)
 }
-.intro{text-align:center;margin-bottom:24px}
-.intro h2{font-size:24px;margin-bottom:10px}
-.intro p{color:#64748b;line-height:1.6}
-.form-row{
- display:grid;grid-template-columns:1fr 1fr;
- gap:15px;margin-bottom:20px
-}
+.hidden{display:none!important}
+h2{font-size:24px;margin-bottom:12px}
+h3{line-height:1.5}
+.subtitle{color:#64748b;line-height:1.6;margin-bottom:20px}
 .field{margin-bottom:18px}
-.field label{
- display:block;font-weight:bold;margin-bottom:8px
-}
+.field label{display:block;font-weight:bold;margin-bottom:8px}
 input,select,textarea{
- width:100%;padding:13px;
- border:1px solid #cbd5e1;border-radius:12px;
- font-size:15px;background:white;color:#1e293b;
- outline:none;transition:.25s
+ width:100%;padding:13px;border:1px solid #cbd5e1;
+ border-radius:12px;background:white;color:#1e293b;
+ outline:none;font-size:15px;transition:.25s
 }
 input:focus,select:focus,textarea:focus{
- border-color:#3b82f6;
- box-shadow:0 0 0 4px rgba(59,130,246,.12)
+ border-color:#3b82f6;box-shadow:0 0 0 3px #dbeafe
 }
-.progress-area{margin:20px 0}
-.progress-label{
+.form-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:15px
+}
+.progress-info{
  display:flex;justify-content:space-between;
- color:#64748b;font-size:13px;margin-bottom:8px
+ color:#64748b;font-size:13px;margin:20px 0 8px
 }
 .progress{
  height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden
 }
-.progress div{
- height:100%;width:0%;background:#3b82f6;
- transition:width .3s;border-radius:20px
+.progress-fill{
+ width:0;height:100%;background:#2563eb;
+ transition:width .3s
 }
 .question{
- padding:19px 16px;margin:17px 0;
  border:1px solid #e2e8f0;border-radius:16px;
- background:white;transition:.3s
+ padding:18px;margin:17px 0;background:white
 }
-.question h3{
- font-size:16px;margin-bottom:14px;line-height:1.5
-}
-.options{display:grid;gap:9px}
+.question h3{font-size:16px;margin-bottom:13px}
+.options{display:grid;gap:10px}
 .option{
- display:flex;align-items:center;gap:11px;
+ display:flex;align-items:center;gap:12px;
  border:1px solid #e2e8f0;border-radius:12px;
- padding:12px;cursor:pointer;
- transition:background .25s,border .25s,transform .25s,box-shadow .25s;
- background:#fff
+ padding:13px;transition:.25s;background:white
 }
 .option:hover{
  border-color:#93c5fd;background:#f8fbff
 }
 .option input{
- width:19px;height:19px;flex-shrink:0;
- accent-color:#2563eb
+ width:18px;height:18px;accent-color:#2563eb;
+ flex-shrink:0
 }
 .option:has(input:checked){
- background:#eff6ff;border-color:#3b82f6;
- box-shadow:0 0 0 2px rgba(59,130,246,.10);
- animation:selectPop .32s ease
+ border-color:#3b82f6;background:#eff6ff;
+ box-shadow:0 3px 12px rgba(37,99,235,.12);
+ animation:answerPop .35s ease
 }
 .option:has(input:checked)::after{
- content:"✓";color:#2563eb;font-weight:bold;
- margin-left:auto;animation:checkIn .3s ease
+ content:"✓";color:#2563eb;font-size:19px;
+ font-weight:bold;margin-left:auto;
+ animation:checkPop .3s ease
 }
-@keyframes selectPop{
+@keyframes answerPop{
  0%{transform:scale(.97)}
- 60%{transform:scale(1.015)}
+ 65%{transform:scale(1.02)}
  100%{transform:scale(1)}
 }
-@keyframes checkIn{
- from{opacity:0;transform:scale(.4) rotate(-30deg)}
- to{opacity:1;transform:scale(1) rotate(0)}
+@keyframes checkPop{
+ 0%{transform:scale(0) rotate(-35deg)}
+ 100%{transform:scale(1) rotate(0)}
 }
-.question textarea{min-height:100px;resize:vertical}
-.buttons{
- display:flex;gap:12px;flex-wrap:wrap;margin-top:25px
+textarea{min-height:110px;resize:vertical}
+.btn{
+ border:0;padding:13px 19px;border-radius:12px;
+ font-weight:bold;transition:.25s
 }
-button{
- border:none;border-radius:13px;padding:14px 20px;
- cursor:pointer;font-weight:bold;font-size:15px;
- transition:.25s
-}
-button:hover{transform:translateY(-2px)}
-.primary{
- background:#2563eb;color:white;
- box-shadow:0 5px 15px rgba(37,99,235,.18)
-}
-.secondary{background:#e2e8f0;color:#334155}
+.btn:hover{transform:translateY(-2px)}
+.blue{background:#2563eb;color:white}
+.gray{background:#e2e8f0;color:#334155}
+.green{background:#dcfce7;color:#166534}
+.red{background:#fee2e2;color:#b91c1c}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .notice{
- display:none;margin-top:18px;padding:15px;
- border-radius:12px;background:#fef2f2;color:#b91c1c
+ display:none;padding:14px;border-radius:12px;
+ background:#fef2f2;color:#b91c1c;margin:15px 0
 }
-#success{
- display:none;text-align:center;padding:35px 15px
+
+/* KITOB ANIMATSIYASI - SAVOLLAR OSTIDA */
+.book-stage{
+ margin-top:30px;
+ border:1px solid #bfdbfe;
+ border-radius:20px;overflow:hidden;
+ background:linear-gradient(180deg,#eff6ff,#dbeafe);
+ position:relative;height:260px;
+ isolation:isolate
 }
-#success h2{color:#16a34a;margin-bottom:15px}
-#success p{line-height:1.7;color:#64748b}
-footer{
- text-align:center;padding:20px;
- color:#64748b;font-size:13px;position:relative;z-index:2
+.stage-title{
+ position:absolute;top:15px;left:0;right:0;
+ text-align:center;color:#64748b;font-size:13px;
+ z-index:2
 }
-@media(max-width:600px){
- .container{padding:18px}
- .form-row{grid-template-columns:1fr}
- header h1{font-size:22px}
- .question{padding:15px 12px}
+#bookCanvas{
+ position:absolute;inset:0;width:100%;height:100%;
+ display:block
+}
+.book-stage-caption{
+ text-align:center;color:#64748b;font-size:13px;
+ margin-top:10px
+}
+
+/* O‘QITUVCHI */
+.login-panel{
+ max-width:460px;margin:30px auto;text-align:center
+}
+.login-panel .field{text-align:left;margin-top:22px}
+.teacher-heading{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;flex-wrap:wrap;
+ margin-bottom:20px
+}
+.teacher-heading p{color:#64748b;margin-top:5px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin:20px 0
+}
+.stat{
+ background:linear-gradient(135deg,#eff6ff,#f0f9ff);
+ border:1px solid #dbeafe;border-radius:16px;
+ padding:17px;text-align:center
+}
+.stat strong{font-size:26px;color:#2563eb;display:block}
+.stat span{font-size:13px;color:#64748b}
+.class-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px
+}
+.class-card{
+ border:1px solid #dbeafe;
+ background:linear-gradient(145deg,#fff,#eff6ff);
+ color:#1e40af;border-radius:17px;
+ padding:19px 12px;text-align:center;
+ font-weight:bold;position:relative;
+ overflow:hidden;transition:transform .3s,box-shadow .3s;
+ animation:cardFloat 4s ease-in-out infinite;
+ animation-delay:calc(var(--i)*.07s)
+}
+.class-card:nth-child(3n){
+ background:linear-gradient(145deg,#fff,#f0fdf4);
+ border-color:#bbf7d0;color:#166534
+}
+.class-card:nth-child(4n){
+ background:linear-gradient(145deg,#fff,#fff7ed);
+ border-color:#fed7aa;color:#9a3412
+}
+.class-card:hover{
+ transform:translateY(-7px) scale(1.03)!important;
+ box-shadow:0 12px 25px rgba(59,130,246,.15)
+}
+.class-card:active{transform:scale(.96)!important}
+.class-card small{
+ display:block;margin-top:8px;font-weight:normal;
+ color:#64748b;font-size:12px
+}
+@keyframes cardFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-3px)}
+}
+.student-list{display:grid;gap:10px;margin-top:15px}
+.student-card{
+ border:1px solid #e2e8f0;background:white;
+ padding:15px;border-radius:14px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+ cursor:pointer;transition:.25s
+}
+.student-card:hover{
+ background:#eff6ff;border-color:#93c5fd;
+ transform:translateX(4px)
+}
+.student-card small{color:#64748b}
+.answer-box{
+ border:1px solid #e2e8f0;border-radius:14px;
+ padding:16px;margin:12px 0
+}
+.answer-box .question-text{
+ color:#64748b;font-size:13px;margin-bottom:9px
+}
+.answer-box .answer-text{
+ font-weight:bold;line-height:1.6;
+ white-space:pre-wrap;overflow-wrap:anywhere
+}
+.back-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.empty{
+ text-align:center;color:#64748b;padding:30px 10px
+}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
+@media(max-width:700px){
+ .class-grid{grid-template-columns:repeat(3,1fr)}
+ .stats{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .panel{padding:18px}
+ .logo{font-size:20px}
+}
+@media(max-width:400px){
+ .class-grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="animation"></canvas>
-
 <header>
-<h1>13-MAKTAB</h1>
-<p>O‘quvchilar uchun anonim fikr va so‘rovnoma</p>
+<div class="header-inner">
+<div class="logo">13-MAKTAB</div>
+<nav class="nav">
+<button class="student-btn" onclick="showStudent()">O‘quvchilar</button>
+<button class="teacher-btn" onclick="showTeacher()">O‘qituvchilar</button>
+</nav>
+</div>
 </header>
 
-<div class="container">
+<main>
 
-<div id="survey">
+<!-- O‘QUVCHILAR -->
+<section id="studentSection" class="panel">
 
-<div class="intro">
+<div id="surveyView">
 <h2>O‘quvchilar so‘rovnomasi</h2>
-<p>
-Ushbu so‘rovnoma maktabdagi muhit, o‘quvchilarning
-kayfiyati, munosabatlari va takliflarini o‘rganish
-uchun maktab maslahatchisi tomonidan tashkil etilgan.
-O‘zingizga mos javoblarni tanlang.
+<p class="subtitle">
+13-maktab o‘quvchilari uchun maktab muhiti, munosabatlar,
+kayfiyat va takliflarni o‘rganish so‘rovnomasi.
 </p>
-</div>
 
-<div class="form-row">
-
+<div class="form-grid">
 <div class="field">
-<label for="fullname">Ism va familiyangiz</label>
+<label for="fullname">Ism va familiya</label>
 <input id="fullname" placeholder="Ism Familiya" autocomplete="off">
 </div>
-
 <div class="field">
-<label for="grade">Sinfingiz</label>
+<label for="grade">Sinf</label>
 <select id="grade">
 <option value="">Sinfni tanlang</option>
 <option>1</option><option>2</option><option>3</option>
@@ -185,7 +284,6 @@ O‘zingizga mos javoblarni tanlang.
 <option>10</option><option>11</option>
 </select>
 </div>
-
 </div>
 
 <div class="field">
@@ -197,44 +295,118 @@ O‘zingizga mos javoblarni tanlang.
 </select>
 </div>
 
-<div class="progress-area">
-<div class="progress-label">
-<span>So‘rovnoma jarayoni</span>
+<div class="progress-info">
+<span>So‘rovnoma progressi</span>
 <span id="progressText">0 / 32</span>
 </div>
-<div class="progress"><div id="progressBar"></div></div>
+<div class="progress">
+<div class="progress-fill" id="progressFill"></div>
 </div>
 
 <div id="questions"></div>
 
-<div class="buttons">
-<button class="primary" onclick="submitSurvey()">Javoblarni yuborish</button>
-<button class="secondary" onclick="clearSurvey()">Tozalash</button>
+<div class="btn-row">
+<button class="btn blue" onclick="submitSurvey()">So‘rovnomani yakunlash</button>
+<button class="btn gray" onclick="clearSurvey()">Tozalash</button>
 </div>
+<div id="studentNotice" class="notice"></div>
 
-<div class="notice" id="notice"></div>
-
+<!-- KITOB ANIMATSIYASI SO‘ROVNOMA OSTIDA -->
+<div class="book-stage" id="bookStage">
+<div class="stage-title">13-MAKTAB</div>
+<canvas id="bookCanvas"></canvas>
 </div>
-
-<div id="success">
-<h2>✓ So‘rovnoma yakunlandi!</h2>
-<p>
-Javoblaringiz tekshirildi.<br>
-Saytning ma'lumotlar bazasi hali ulanmagan.
-Javoblar hozircha serverga yuborilmaydi.
+<p class="book-stage-caption">
+Kitoblar harakati va 13-MAKTAB animatsiyasi
 </p>
-<button class="secondary" onclick="backSurvey()" style="margin-top:20px">
-So‘rovnomaga qaytish
-</button>
+</div>
+
+<div id="studentSuccess" class="hidden" style="text-align:center;padding:30px">
+<h2 style="color:#16a34a">✓ So‘rovnoma yakunlandi</h2>
+<p class="subtitle">
+Javoblaringiz ushbu brauzerda saqlandi.
+Rahmat!
+</p>
+<button class="btn blue" onclick="newSurvey()">Yangi so‘rovnoma</button>
+</div>
+
+</section>
+
+<!-- O‘QITUVCHI LOGIN -->
+<section id="teacherSection" class="panel hidden">
+
+<div id="teacherLogin" class="login-panel">
+<div style="font-size:50px;margin-bottom:12px">🔐</div>
+<h2>O‘qituvchilar bo‘limi</h2>
+<p class="subtitle">Kirish kodini kiriting</p>
+<div class="field">
+<label for="teacherCode">Kirish kodi</label>
+<input id="teacherCode" type="password" placeholder="Kodni kiriting">
+</div>
+<div id="loginNotice" class="notice"></div>
+<button class="btn blue" style="width:100%" onclick="teacherLogin()">Kirish</button>
+</div>
+
+<div id="teacherDashboard" class="hidden">
+
+<div id="classView">
+<div class="teacher-heading">
+<div>
+<h2>O‘qituvchilar paneli</h2>
+<p>Kerakli sinfni tanlang</p>
+</div>
+<button class="btn gray" onclick="teacherLogout()">Chiqish</button>
+</div>
+
+<div class="stats">
+<div class="stat">
+<strong id="totalStudents">0</strong>
+<span>Jami so‘rovnomalar</span>
+</div>
+<div class="stat">
+<strong>11</strong>
+<span>Sinflar</span>
+</div>
+<div class="stat">
+<strong>66</strong>
+<span>Sinf guruhlari</span>
+</div>
+</div>
+
+<div class="class-grid" id="classGrid"></div>
+</div>
+
+<div id="studentListView" class="hidden">
+<div class="back-row">
+<button class="btn gray" onclick="backClasses()">← Sinflarga</button>
+<button class="btn gray" onclick="teacherLogout()">Chiqish</button>
+</div>
+<h2 id="selectedClassTitle"></h2>
+<p class="subtitle">So‘rovnomani to‘ldirgan o‘quvchilar</p>
+<div id="studentList" class="student-list"></div>
+</div>
+
+<div id="responseView" class="hidden">
+<div class="back-row">
+<button class="btn gray" onclick="backStudents()">← O‘quvchilar</button>
+<button class="btn gray" onclick="teacherLogout()">Chiqish</button>
+</div>
+<h2 id="responseName"></h2>
+<p class="subtitle" id="responseClass"></p>
+<div id="responseAnswers"></div>
 </div>
 
 </div>
+</section>
 
-<footer>
-13-MAKTAB | O‘quvchilar fikri muhim
-</footer>
+</main>
+
+<footer>13-MAKTAB | O‘quvchilar so‘rovnomasi</footer>
 
 <script>
+
+/* SAVOLLAR */
+
 const questions=[
 ["Maktabga kelganingizda o‘zingizni qanday his qilasiz?","radio",["Juda yaxshi","Yaxshi","O‘rtacha","Yomon","Juda yomon"]],
 ["Maktabda o‘zingizni xavfsiz his qilasizmi?","radio",["Ha","Ko‘pincha","Ba'zida","Yo‘q"]],
@@ -270,37 +442,34 @@ const questions=[
 ["Maktabni yaxshilash uchun qanday fikr yoki takliflaringiz bor?","text",[]]
 ];
 
+/* SAVOLLARNI CHIZISH */
+
 const qbox=document.getElementById("questions");
 
 questions.forEach((q,i)=>{
  const div=document.createElement("div");
  div.className="question";
- div.innerHTML=`<h3>${i+1}. ${q[0]}</h3>`;
+ const h=document.createElement("h3");
+ h.textContent=(i+1)+". "+q[0];
+ div.appendChild(h);
 
  if(q[1]==="radio"||q[1]==="checkbox"){
-  const options=document.createElement("div");
-  options.className="options";
-
-  q[2].forEach((option,j)=>{
+  const opts=document.createElement("div");
+  opts.className="options";
+  q[2].forEach(option=>{
    const label=document.createElement("label");
    label.className="option";
-
    const input=document.createElement("input");
    input.type=q[1];
    input.name="q"+i;
    input.value=option;
-
    input.addEventListener("change",updateProgress);
-
-   label.appendChild(input);
    const span=document.createElement("span");
    span.textContent=option;
-   label.appendChild(span);
-
-   options.appendChild(label);
+   label.append(input,span);
+   opts.appendChild(label);
   });
-
-  div.appendChild(options);
+  div.appendChild(opts);
  }else{
   const textarea=document.createElement("textarea");
   textarea.name="q"+i;
@@ -311,55 +480,85 @@ questions.forEach((q,i)=>{
  qbox.appendChild(div);
 });
 
+/* PROGRESS */
+
 function updateProgress(){
- let answered=0;
+ let count=0;
  questions.forEach((q,i)=>{
-  const inputs=document.querySelectorAll(`[name="q${i}"]`);
-  if(q[1]==="radio"){
-   if([...inputs].some(x=>x.checked))answered++;
-  }
-  if(q[1]==="checkbox"){
-   if([...inputs].some(x=>x.checked))answered++;
-  }
-  if(q[1]==="text"){
-   if([...inputs].some(x=>x.value.trim()))answered++;
-  }
+  const elements=document.querySelectorAll('[name="q'+i+'"]');
+  if(q[1]==="radio"&&[...elements].some(x=>x.checked))count++;
+  if(q[1]==="checkbox"&&[...elements].some(x=>x.checked))count++;
+  if(q[1]==="text"&&[...elements].some(x=>x.value.trim()))count++;
  });
- document.getElementById("progressText").textContent=answered+" / "+questions.length;
- document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
+ document.getElementById("progressText").textContent=count+" / "+questions.length;
+ document.getElementById("progressFill").style.width=(count/questions.length*100)+"%";
+}
+
+/* SAQLASH */
+
+const STORAGE_KEY="maktab13_survey_data_v1";
+
+function getData(){
+ try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]")}
+ catch(e){return []}
+}
+
+function saveData(data){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 }
 
 function submitSurvey(){
  const name=document.getElementById("fullname").value.trim();
  const grade=document.getElementById("grade").value;
  const letter=document.getElementById("letter").value;
- const notice=document.getElementById("notice");
+ const notice=document.getElementById("studentNotice");
 
  notice.style.display="none";
 
  if(!name||!grade||!letter){
-  notice.textContent="Iltimos, ism-familiya, sinf va sinf harfini kiriting.";
+  notice.textContent="Ism-familiya, sinf va sinf harfini kiriting.";
   notice.style.display="block";
   window.scrollTo({top:0,behavior:"smooth"});
   return;
  }
 
- if(!confirm("Javoblaringizni yakunlashni xohlaysizmi?")){
-  return;
- }
+ if(!confirm("So‘rovnomani yakunlashni xohlaysizmi?"))return;
 
- document.getElementById("survey").style.display="none";
- document.getElementById("success").style.display="block";
- window.scrollTo({top:0,behavior:"smooth"});
-}
+ const answers=questions.map((q,i)=>{
+  const els=document.querySelectorAll('[name="q'+i+'"]');
+  let answer="";
+  if(q[1]==="radio"){
+   const chosen=[...els].find(x=>x.checked);
+   answer=chosen?chosen.value:"Javob berilmagan";
+  }else if(q[1]==="checkbox"){
+   answer=[...els].filter(x=>x.checked).map(x=>x.value).join(", ");
+   if(!answer)answer="Javob berilmagan";
+  }else{
+   answer=[...els].map(x=>x.value.trim()).find(x=>x!=="")||"Javob berilmagan";
+  }
+  return{question:q[0],answer:answer};
+ });
 
-function backSurvey(){
- document.getElementById("success").style.display="none";
- document.getElementById("survey").style.display="block";
+ const submission={
+  id:Date.now()+"_"+Math.random().toString(36).slice(2,8),
+  name:name,
+  grade:grade,
+  letter:letter,
+  className:grade+"-"+letter,
+  answers:answers,
+  date:new Date().toLocaleString("uz-UZ")
+ };
+
+ const data=getData();
+ data.push(submission);
+ saveData(data);
+
+ document.getElementById("surveyView").classList.add("hidden");
+ document.getElementById("studentSuccess").classList.remove("hidden");
 }
 
 function clearSurvey(){
- if(!confirm("Barcha javoblarni tozalashni xohlaysizmi?"))return;
+ if(!confirm("Barcha javoblarni tozalaysizmi?"))return;
  document.getElementById("fullname").value="";
  document.getElementById("grade").value="";
  document.getElementById("letter").value="";
@@ -369,168 +568,358 @@ function clearSurvey(){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* KITOBLAR ANIMATSIYASI */
-
-const canvas=document.getElementById("animation");
-const ctx=canvas.getContext("2d");
-
-let W,H;
-let books=[];
-let particles=[];
-let phase="rain";
-let phaseStart=Date.now();
-let textOpacity=0;
-
-function resize(){
- W=canvas.width=window.innerWidth;
- H=canvas.height=window.innerHeight;
+function newSurvey(){
+ document.getElementById("studentSuccess").classList.add("hidden");
+ document.getElementById("surveyView").classList.remove("hidden");
+ clearSurveyWithoutConfirm();
 }
-window.addEventListener("resize",resize);
-resize();
 
-const bookEmojis=["📚","📕","📗","📘","📙","📖","📓"];
+function clearSurveyWithoutConfirm(){
+ document.getElementById("fullname").value="";
+ document.getElementById("grade").value="";
+ document.getElementById("letter").value="";
+ document.querySelectorAll("#questions input").forEach(x=>x.checked=false);
+ document.querySelectorAll("#questions textarea").forEach(x=>x.value="");
+ updateProgress();
+}
 
-function makeBook(){
+/* NAVIGATSIYA */
+
+function showStudent(){
+ document.getElementById("studentSection").classList.remove("hidden");
+ document.getElementById("teacherSection").classList.add("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showTeacher(){
+ document.getElementById("studentSection").classList.add("hidden");
+ document.getElementById("teacherSection").classList.remove("hidden");
+ document.getElementById("teacherLogin").classList.remove("hidden");
+ document.getElementById("teacherDashboard").classList.add("hidden");
+ document.getElementById("teacherCode").value="";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* O‘QITUVCHI */
+
+function teacherLogin(){
+ const code=document.getElementById("teacherCode").value;
+ const notice=document.getElementById("loginNotice");
+ notice.style.display="none";
+
+ if(code!=="13maktab"){
+  notice.textContent="Kodni noto‘g‘ri kiritdingiz.";
+  notice.style.display="block";
+  return;
+ }
+
+ document.getElementById("teacherLogin").classList.add("hidden");
+ document.getElementById("teacherDashboard").classList.remove("hidden");
+ document.getElementById("classView").classList.remove("hidden");
+ document.getElementById("studentListView").classList.add("hidden");
+ document.getElementById("responseView").classList.add("hidden");
+
+ buildClasses();
+}
+
+document.getElementById("teacherCode").addEventListener("keydown",e=>{
+ if(e.key==="Enter")teacherLogin();
+});
+
+function teacherLogout(){
+ document.getElementById("teacherLogin").classList.remove("hidden");
+ document.getElementById("teacherDashboard").classList.add("hidden");
+ document.getElementById("teacherCode").value="";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function buildClasses(){
+ const grid=document.getElementById("classGrid");
+ grid.innerHTML="";
+ const letters=["A","B","V","D","G","E"];
+ const data=getData();
+
+ document.getElementById("totalStudents").textContent=data.length;
+
+ let index=0;
+ for(let grade=1;grade<=11;grade++){
+  letters.forEach(letter=>{
+   const className=grade+"-"+letter;
+   const count=data.filter(x=>x.className===className).length;
+   const button=document.createElement("button");
+   button.className="class-card";
+   button.style.setProperty("--i",index++);
+   button.innerHTML="<div>"+className+"</div><small>"+count+" ta so‘rovnoma</small>";
+   button.onclick=()=>openClass(className);
+   grid.appendChild(button);
+  });
+ }
+}
+
+function openClass(className){
+ document.getElementById("classView").classList.add("hidden");
+ document.getElementById("studentListView").classList.remove("hidden");
+ document.getElementById("responseView").classList.add("hidden");
+ document.getElementById("selectedClassTitle").textContent=className+" sinf";
+ const list=document.getElementById("studentList");
+ list.innerHTML="";
+
+ const data=getData().filter(x=>x.className===className);
+
+ if(!data.length){
+  list.innerHTML='<div class="empty">Bu sinfda hali so‘rovnomani to‘ldirgan o‘quvchi yo‘q.</div>';
+  return;
+ }
+
+ data.forEach(student=>{
+  const card=document.createElement("div");
+  card.className="student-card";
+
+  const left=document.createElement("div");
+  const name=document.createElement("strong");
+  name.textContent=student.name;
+  const date=document.createElement("small");
+  date.textContent=student.date;
+  date.style.display="block";
+  date.style.marginTop="5px";
+  left.append(name,date);
+
+  const right=document.createElement("span");
+  right.textContent="›";
+  right.style.fontSize="25px";
+  right.style.color="#2563eb";
+
+  card.append(left,right);
+  card.onclick=()=>openResponse(student.id);
+  list.appendChild(card);
+ });
+}
+
+function openResponse(id){
+ const student=getData().find(x=>x.id===id);
+ if(!student)return;
+
+ document.getElementById("studentListView").classList.add("hidden");
+ document.getElementById("responseView").classList.remove("hidden");
+
+ document.getElementById("responseName").textContent=student.name;
+ document.getElementById("responseClass").textContent=
+  student.className+" sinf | "+student.date;
+
+ const area=document.getElementById("responseAnswers");
+ area.innerHTML="";
+
+ student.answers.forEach((a,i)=>{
+  const box=document.createElement("div");
+  box.className="answer-box";
+
+  const q=document.createElement("div");
+  q.className="question-text";
+  q.textContent=(i+1)+". "+a.question;
+
+  const ans=document.createElement("div");
+  ans.className="answer-text";
+  ans.textContent=a.answer;
+
+  box.append(q,ans);
+  area.appendChild(box);
+ });
+}
+
+function backClasses(){
+ document.getElementById("studentListView").classList.add("hidden");
+ document.getElementById("responseView").classList.add("hidden");
+ document.getElementById("classView").classList.remove("hidden");
+ buildClasses();
+}
+
+function backStudents(){
+ document.getElementById("responseView").classList.add("hidden");
+ document.getElementById("studentListView").classList.remove("hidden");
+}
+
+/* KITOBLAR ANIMATSIYASI - SO‘ROVNOMA OSTIDAGI MAYDON */
+
+const bookCanvas=document.getElementById("bookCanvas");
+const bctx=bookCanvas.getContext("2d");
+const stage=document.getElementById("bookStage");
+
+let BW,BH;
+let falling=[];
+let pile=[];
+let textBooks=[];
+let animationPhase="fall";
+let phaseTime=0;
+let opacity=0;
+
+const emojis=["📚","📕","📗","📘","📙","📖","📓"];
+
+function resizeBookCanvas(){
+ const rect=stage.getBoundingClientRect();
+ BW=rect.width;
+ BH=rect.height;
+ bookCanvas.width=BW*devicePixelRatio;
+ bookCanvas.height=BH*devicePixelRatio;
+ bctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+window.addEventListener("resize",resizeBookCanvas);
+resizeBookCanvas();
+
+function randomEmoji(){
+ return emojis[Math.floor(Math.random()*emojis.length)];
+}
+
+function newFallingBook(){
  return{
-  x:Math.random()*W,
-  y:-40-Math.random()*H,
-  size:20+Math.random()*18,
-  speed:1.2+Math.random()*2.4,
+  x:Math.random()*BW,
+  y:-30-Math.random()*BH,
+  size:19+Math.random()*13,
+  speed:1.2+Math.random()*2,
   rotation:Math.random()*6,
   rotSpeed:(Math.random()-.5)*.04,
-  emoji:bookEmojis[Math.floor(Math.random()*bookEmojis.length)]
+  emoji:randomEmoji(),
+  settled:false
  };
 }
 
-for(let i=0;i<55;i++)books.push(makeBook());
+for(let i=0;i<22;i++)falling.push(newFallingBook());
 
-function createTextParticles(){
- particles=[];
+function bookTextParticles(){
+ textBooks=[];
  const temp=document.createElement("canvas");
- temp.width=W;temp.height=H;
- const tctx=temp.getContext("2d");
+ temp.width=BW;
+ temp.height=BH;
+ const tc=temp.getContext("2d");
+ tc.font="bold "+Math.min(BW*.12,55)+"px Arial";
+ tc.textAlign="center";
+ tc.textBaseline="middle";
+ tc.fillStyle="#000";
+ tc.fillText("13-MAKTAB",BW/2,BH*.48);
 
- const fontSize=Math.min(W*.12,110);
- tctx.font="bold "+fontSize+"px Arial";
- tctx.textAlign="center";
- tctx.textBaseline="middle";
- tctx.fillStyle="white";
- tctx.fillText("13-MAKTAB",W/2,H*.65);
-
- const data=tctx.getImageData(0,0,W,H).data;
- const targets=[];
-
- for(let y=0;y<H;y+=9){
-  for(let x=0;x<W;x+=8){
-   if(data[(y*W+x)*4+3]>100){
-    targets.push({x,y});
+ const pixels=tc.getImageData(0,0,BW,BH).data;
+ for(let y=0;y<BH;y+=6){
+  for(let x=0;x<BW;x+=6){
+   if(pixels[(y*BW+x)*4+3]>120){
+    textBooks.push({
+     x:Math.random()*BW,
+     y:BH+Math.random()*60,
+     tx:x,ty:y,
+     size:12+Math.random()*6,
+     emoji:randomEmoji()
+    });
    }
   }
  }
-
- targets.forEach(t=>{
-  particles.push({
-   x:Math.random()*W,
-   y:H+Math.random()*100,
-   tx:t.x,ty:t.y,
-   size:16+Math.random()*5,
-   emoji:bookEmojis[Math.floor(Math.random()*bookEmojis.length)],
-   speed:2+Math.random()*3
-  });
- });
 }
 
-function startText(){
- createTextParticles();
- phase="forming";
- phaseStart=Date.now();
-}
+function drawFalling(){
+ falling.forEach(b=>{
+  bctx.save();
+  bctx.translate(b.x,b.y);
+  bctx.rotate(b.rotation);
+  bctx.font=b.size+"px Arial";
+  bctx.textAlign="center";
+  bctx.fillText(b.emoji,0,0);
+  bctx.restore();
 
-function drawBooks(){
- books.forEach(b=>{
-  ctx.save();
-  ctx.translate(b.x,b.y);
-  ctx.rotate(b.rotation);
-  ctx.font=b.size+"px Arial";
-  ctx.fillText(b.emoji,0,0);
-  ctx.restore();
-
-  b.y+=b.speed;
-  b.rotation+=b.rotSpeed;
-
-  if(b.y>H-40){
-   b.y=H-40;
-   b.speed=0;
+  if(!b.settled){
+   b.y+=b.speed;
+   b.rotation+=b.rotSpeed;
+   if(b.y>BH-30){
+    b.y=BH-30;
+    b.settled=true;
+    pile.push({
+     x:b.x,y:b.y,
+     size:b.size,emoji:b.emoji,
+     rotation:b.rotation
+    });
+   }
   }
  });
 }
 
-function drawTextParticles(){
- particles.forEach(p=>{
-  if(phase==="forming"){
-   p.x+=(p.tx-p.x)*.045;
-   p.y+=(p.ty-p.y)*.045;
-  }
-
-  ctx.globalAlpha=textOpacity;
-  ctx.font=p.size+"px Arial";
-  ctx.fillText(p.emoji,p.x,p.y);
+function drawPile(){
+ pile.forEach(b=>{
+  bctx.save();
+  bctx.translate(b.x,b.y);
+  bctx.rotate(b.rotation);
+  bctx.font=b.size+"px Arial";
+  bctx.textAlign="center";
+  bctx.fillText(b.emoji,0,0);
+  bctx.restore();
  });
- ctx.globalAlpha=1;
 }
 
-function animate(){
- ctx.clearRect(0,0,W,H);
- ctx.globalAlpha=1;
-
- if(phase==="rain"){
-  drawBooks();
-
-  if(Date.now()-phaseStart>7000){
-   startText();
-  }
- }
-
- if(phase==="forming"){
-  drawBooks();
-  textOpacity=Math.min(1,(Date.now()-phaseStart)/3500);
-  drawTextParticles();
-
-  if(Date.now()-phaseStart>3500){
-   phase="show";
-   phaseStart=Date.now();
-  }
- }
-
- if(phase==="show"){
-  drawBooks();
-  textOpacity=1;
-  drawTextParticles();
-
-  if(Date.now()-phaseStart>10000){
-   phase="fade";
-   phaseStart=Date.now();
-  }
- }
-
- if(phase==="fade"){
-  drawBooks();
-  textOpacity=Math.max(0,1-(Date.now()-phaseStart)/3000);
-  drawTextParticles();
-
-  if(Date.now()-phaseStart>3000){
-   phase="rain";
-   phaseStart=Date.now();
-   books=[];
-   for(let i=0;i<55;i++)books.push(makeBook());
-  }
- }
-
- requestAnimationFrame(animate);
+function drawFormingBooks(){
+ textBooks.forEach(p=>{
+  p.x+=(p.tx-p.x)*.07;
+  p.y+=(p.ty-p.y)*.07;
+  bctx.globalAlpha=opacity;
+  bctx.font=p.size+"px Arial";
+  bctx.textAlign="center";
+  bctx.fillText(p.emoji,p.x,p.y);
+ });
+ bctx.globalAlpha=1;
 }
 
-ctx.textAlign="center";
-animate();
+function bookAnimation(){
+ bctx.clearRect(0,0,BW,BH);
+ bctx.globalAlpha=1;
+
+ if(animationPhase==="fall"){
+  drawFalling();
+  drawPile();
+
+  if(Date.now()-phaseTime>5000){
+   bookTextParticles();
+   animationPhase="form";
+   phaseTime=Date.now();
+  }
+ }
+
+ if(animationPhase==="form"){
+  drawPile();
+  opacity=Math.min(1,(Date.now()-phaseTime)/2200);
+  drawFormingBooks();
+
+  if(Date.now()-phaseTime>2200){
+   animationPhase="hold";
+   phaseTime=Date.now();
+  }
+ }
+
+ if(animationPhase==="hold"){
+  drawPile();
+  opacity=1;
+  drawFormingBooks();
+
+  if(Date.now()-phaseTime>10000){
+   animationPhase="fade";
+   phaseTime=Date.now();
+  }
+ }
+
+ if(animationPhase==="fade"){
+  drawPile();
+  opacity=Math.max(0,1-(Date.now()-phaseTime)/2500);
+  drawFormingBooks();
+
+  if(Date.now()-phaseTime>2500){
+   animationPhase="fall";
+   phaseTime=Date.now();
+   falling=[];
+   pile=[];
+   textBooks=[];
+   for(let i=0;i<22;i++)falling.push(newFallingBook());
+  }
+ }
+
+ requestAnimationFrame(bookAnimation);
+}
+
+phaseTime=Date.now();
+bookAnimation();
+
 </script>
 </body>
 </html>
