@@ -2,546 +2,535 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#0f172a">
-<title>13-Maktab | So‘rovnoma</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>13-Maktab | O‘quvchilar so‘rovnomasi</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- font-family:Arial,Helvetica,sans-serif;
- background:#f1f5f9;color:#172033;
- overflow-x:hidden;
+ font-family:Arial,sans-serif;
+ color:#1e293b;
+ background:#f8fafc;
+ min-height:100vh;
+ overflow-x:hidden
 }
-#bookRain{
- position:fixed;inset:0;z-index:0;pointer-events:none;
- overflow:hidden;background:linear-gradient(180deg,#0f172a,#1e3a5f,#eaf2ff);
-}
-.book{
- position:absolute;top:-100px;
- animation:fall linear forwards;
- opacity:.85;
- filter:drop-shadow(0 8px 8px rgba(0,0,0,.2));
-}
-@keyframes fall{
- 0%{transform:translateY(-100px) rotate(0deg)}
- 100%{transform:translateY(115vh) rotate(360deg)}
-}
-.school-title{
- position:absolute;top:40%;left:50%;
- transform:translate(-50%,-50%);
- color:white;text-align:center;
- width:100%;opacity:0;
- text-shadow:0 0 25px #60a5fa,0 0 55px #2563eb;
- animation:schoolCycle 18s infinite;
-}
-.school-title h1{
- font-size:clamp(45px,10vw,110px);
- letter-spacing:8px;
-}
-.school-title p{
- font-size:clamp(16px,3vw,28px);
- letter-spacing:5px;margin-top:12px;
-}
-@keyframes schoolCycle{
- 0%,10%{opacity:0;transform:translate(-50%,-40%)}
- 15%,55%{opacity:1;transform:translate(-50%,-50%)}
- 65%,100%{opacity:0;transform:translate(-50%,-60%)}
-}
-.page{
- position:relative;z-index:2;
+#animation{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:0
 }
 header{
- background:rgba(255,255,255,.95);
- backdrop-filter:blur(10px);
- padding:17px 20px;
- box-shadow:0 3px 20px rgba(0,0,0,.06);
+ position:relative;z-index:2;
+ background:rgba(255,255,255,.94);
+ border-bottom:1px solid #e2e8f0;
+ padding:20px;text-align:center
 }
-.nav{
- max-width:950px;margin:auto;
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
+header h1{color:#2563eb;font-size:26px}
+header p{margin-top:8px;color:#64748b}
+.container{
+ position:relative;z-index:2;
+ width:min(850px,94%);margin:30px auto;
+ background:white;border:1px solid #e2e8f0;
+ border-radius:22px;padding:28px;
+ box-shadow:0 10px 35px rgba(0,0,0,.06)
 }
-.logo{font-size:23px;font-weight:800;color:#2563eb}
-.nav-info{font-size:12px;color:#64748b;text-align:right}
-main{max-width:800px;margin:30px auto;padding:12px}
-.card{
- background:white;border-radius:22px;
- padding:30px;
- box-shadow:0 12px 45px rgba(15,23,42,.1);
+.intro{text-align:center;margin-bottom:24px}
+.intro h2{font-size:24px;margin-bottom:10px}
+.intro p{color:#64748b;line-height:1.6}
+.form-row{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:15px;margin-bottom:20px
 }
-.hero{text-align:center;margin-bottom:30px}
-.hero-icon{
- width:75px;height:75px;margin:0 auto 18px;
- background:#eff6ff;border-radius:23px;
- display:flex;align-items:center;justify-content:center;
- font-size:38px;
-}
-.hero h1{font-size:29px;margin-bottom:10px}
-.hero p{color:#64748b;line-height:1.7}
-.badges{
- display:flex;gap:8px;justify-content:center;
- flex-wrap:wrap;margin-top:18px;
-}
-.badge{
- padding:8px 12px;border-radius:30px;
- background:#eff6ff;color:#2563eb;font-size:12px;
-}
-.progress-wrap{margin:20px 0 28px}
-.progress-text{
- display:flex;justify-content:space-between;
- color:#64748b;font-size:13px;margin-bottom:8px;
-}
-.progress{
- height:9px;background:#e9eef5;
- border-radius:20px;overflow:hidden;
-}
-.progress-bar{
- height:100%;width:0;
- background:linear-gradient(90deg,#2563eb,#60a5fa);
- transition:width .3s;
-}
-.section-title{
- font-size:19px;margin:28px 0 17px;
-}
-.field{margin-bottom:20px}
+.field{margin-bottom:18px}
 .field label{
- display:block;font-weight:600;margin-bottom:9px;
+ display:block;font-weight:bold;margin-bottom:8px
 }
-input[type=text],select,textarea{
- width:100%;padding:14px;
- border:1px solid #dbe3ed;border-radius:12px;
- font-size:16px;outline:none;background:#fff;
+input,select,textarea{
+ width:100%;padding:13px;
+ border:1px solid #cbd5e1;border-radius:12px;
+ font-size:15px;background:white;color:#1e293b;
+ outline:none;transition:.25s
 }
 input:focus,select:focus,textarea:focus{
- border-color:#2563eb;
- box-shadow:0 0 0 3px rgba(37,99,235,.08);
+ border-color:#3b82f6;
+ box-shadow:0 0 0 4px rgba(59,130,246,.12)
+}
+.progress-area{margin:20px 0}
+.progress-label{
+ display:flex;justify-content:space-between;
+ color:#64748b;font-size:13px;margin-bottom:8px
+}
+.progress{
+ height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden
+}
+.progress div{
+ height:100%;width:0%;background:#3b82f6;
+ transition:width .3s;border-radius:20px
 }
 .question{
- padding:19px;margin-bottom:16px;
- border:1px solid #edf1f5;
- background:#f8fafc;border-radius:16px;
+ padding:19px 16px;margin:17px 0;
+ border:1px solid #e2e8f0;border-radius:16px;
+ background:white;transition:.3s
 }
-.qnum{
- font-size:12px;font-weight:bold;
- color:#2563eb;margin-bottom:9px;
+.question h3{
+ font-size:16px;margin-bottom:14px;line-height:1.5
 }
-.question-title{
- font-weight:600;line-height:1.6;margin-bottom:13px;
-}
+.options{display:grid;gap:9px}
 .option{
  display:flex;align-items:center;gap:11px;
- background:white;border:1px solid #e5eaf1;
- padding:12px;border-radius:12px;
- margin-top:9px;cursor:pointer;
+ border:1px solid #e2e8f0;border-radius:12px;
+ padding:12px;cursor:pointer;
+ transition:background .25s,border .25s,transform .25s,box-shadow .25s;
+ background:#fff
 }
-.option:hover{border-color:#93b4f5}
-.option input{accent-color:#2563eb}
-.scale{display:flex;gap:8px;flex-wrap:wrap}
-.scale label{flex:1;min-width:42px}
-.scale input{display:none}
-.scale span{
- display:block;text-align:center;padding:13px;
- border:1px solid #e2e8f0;border-radius:10px;
- background:white;cursor:pointer;
+.option:hover{
+ border-color:#93c5fd;background:#f8fbff
 }
-.scale input:checked+span{
- background:#2563eb;color:white;border-color:#2563eb;
+.option input{
+ width:19px;height:19px;flex-shrink:0;
+ accent-color:#2563eb
 }
-.hint{font-size:12px;color:#64748b;margin-top:10px}
-.btn{
- border:0;border-radius:13px;padding:15px 18px;
- font-size:16px;font-weight:700;cursor:pointer;
- transition:.2s;
+.option:has(input:checked){
+ background:#eff6ff;border-color:#3b82f6;
+ box-shadow:0 0 0 2px rgba(59,130,246,.10);
+ animation:selectPop .32s ease
 }
-.primary{background:#2563eb;color:white}
-.primary:hover{background:#1d4ed8}
-.secondary{background:#eef2f7;color:#334155}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.actions{display:flex;gap:12px;margin-top:25px}
-.actions button{flex:1}
+.option:has(input:checked)::after{
+ content:"✓";color:#2563eb;font-weight:bold;
+ margin-left:auto;animation:checkIn .3s ease
+}
+@keyframes selectPop{
+ 0%{transform:scale(.97)}
+ 60%{transform:scale(1.015)}
+ 100%{transform:scale(1)}
+}
+@keyframes checkIn{
+ from{opacity:0;transform:scale(.4) rotate(-30deg)}
+ to{opacity:1;transform:scale(1) rotate(0)}
+}
+.question textarea{min-height:100px;resize:vertical}
+.buttons{
+ display:flex;gap:12px;flex-wrap:wrap;margin-top:25px
+}
+button{
+ border:none;border-radius:13px;padding:14px 20px;
+ cursor:pointer;font-weight:bold;font-size:15px;
+ transition:.25s
+}
+button:hover{transform:translateY(-2px)}
+.primary{
+ background:#2563eb;color:white;
+ box-shadow:0 5px 15px rgba(37,99,235,.18)
+}
+.secondary{background:#e2e8f0;color:#334155}
 .notice{
- background:#eff6ff;color:#1e40af;
- border-radius:13px;padding:15px;
- font-size:13px;line-height:1.7;margin-top:20px;
+ display:none;margin-top:18px;padding:15px;
+ border-radius:12px;background:#fef2f2;color:#b91c1c
 }
-.error{
- display:none;background:#fef2f2;color:#b91c1c;
- padding:14px;border-radius:12px;margin-bottom:20px;
+#success{
+ display:none;text-align:center;padding:35px 15px
 }
-.review-row{
- padding:16px 0;border-bottom:1px solid #e5eaf1;
-}
-.review-row small{
- display:block;color:#64748b;margin-bottom:8px;
-}
-.review-row strong{line-height:1.6}
-.success{display:none;text-align:center;padding:25px}
-.success .icon{font-size:60px;margin-bottom:15px}
-.success h2{color:#15803d;margin-bottom:12px}
-.success p{color:#64748b;line-height:1.7}
-.hidden{display:none!important}
+#success h2{color:#16a34a;margin-bottom:15px}
+#success p{line-height:1.7;color:#64748b}
 footer{
- text-align:center;color:#64748b;
- padding:25px;font-size:13px;
+ text-align:center;padding:20px;
+ color:#64748b;font-size:13px;position:relative;z-index:2
 }
 @media(max-width:600px){
- main{margin:12px auto}
- .card{padding:20px}
- .hero h1{font-size:25px}
- .actions{flex-direction:column}
- .school-title h1{letter-spacing:4px}
+ .container{padding:18px}
+ .form-row{grid-template-columns:1fr}
+ header h1{font-size:22px}
+ .question{padding:15px 12px}
 }
 </style>
 </head>
 
 <body>
 
-<div id="bookRain"></div>
-
-<div class="school-title">
- <h1>13-MAKTAB</h1>
- <p>SO‘ROVNOMA</p>
-</div>
-
-<div class="page">
+<canvas id="animation"></canvas>
 
 <header>
- <div class="nav">
-  <div class="logo">13-MAKTAB</div>
-  <div class="nav-info">Maktab maslahatchisi<br>So‘rovnoma platformasi</div>
- </div>
+<h1>13-MAKTAB</h1>
+<p>O‘quvchilar uchun anonim fikr va so‘rovnoma</p>
 </header>
 
-<main>
-<div class="card">
+<div class="container">
 
-<div id="formArea">
+<div id="survey">
 
-<div class="hero">
- <div class="hero-icon">📚</div>
- <h1>Maktab so‘rovnomasi</h1>
- <p>
- Sizning fikringiz muhim! Ushbu so‘rovnoma
- maktab muhitini yaxshilash va o‘quvchilarni
- qo‘llab-quvvatlash uchun mo‘ljallangan.
- </p>
- <div class="badges">
-  <div class="badge">📚 13-maktab</div>
-  <div class="badge">📝 32 ta savol</div>
-  <div class="badge">💙 Sizning fikringiz muhim</div>
- </div>
+<div class="intro">
+<h2>O‘quvchilar so‘rovnomasi</h2>
+<p>
+Ushbu so‘rovnoma maktabdagi muhit, o‘quvchilarning
+kayfiyati, munosabatlari va takliflarini o‘rganish
+uchun maktab maslahatchisi tomonidan tashkil etilgan.
+O‘zingizga mos javoblarni tanlang.
+</p>
 </div>
 
-<div class="progress-wrap">
- <div class="progress-text">
-  <span>To‘ldirilgan savollar</span>
-  <span id="progressText">0%</span>
- </div>
- <div class="progress">
-  <div class="progress-bar" id="progressBar"></div>
- </div>
-</div>
-
-<div id="errorBox" class="error"></div>
-
-<form id="surveyForm">
-
-<h2 class="section-title">O‘quvchi ma'lumotlari</h2>
+<div class="form-row">
 
 <div class="field">
-<label for="studentName">Ism va familiya *</label>
-<input id="studentName" type="text" maxlength="100"
-placeholder="Ism va familiyangiz" required>
+<label for="fullname">Ism va familiyangiz</label>
+<input id="fullname" placeholder="Ism Familiya" autocomplete="off">
 </div>
 
 <div class="field">
-<label for="grade">Sinfingiz *</label>
-<select id="grade" required>
+<label for="grade">Sinfingiz</label>
+<select id="grade">
 <option value="">Sinfni tanlang</option>
-<option value="1">1-sinf</option>
-<option value="2">2-sinf</option>
-<option value="3">3-sinf</option>
-<option value="4">4-sinf</option>
-<option value="5">5-sinf</option>
-<option value="6">6-sinf</option>
-<option value="7">7-sinf</option>
-<option value="8">8-sinf</option>
-<option value="9">9-sinf</option>
-<option value="10">10-sinf</option>
-<option value="11">11-sinf</option>
+<option>1</option><option>2</option><option>3</option>
+<option>4</option><option>5</option><option>6</option>
+<option>7</option><option>8</option><option>9</option>
+<option>10</option><option>11</option>
 </select>
+</div>
+
 </div>
 
 <div class="field">
-<label for="letter">Sinf harfi *</label>
-<select id="letter" required>
-<option value="">Harfni tanlang</option>
-<option value="A">A</option>
-<option value="B">B</option>
-<option value="V">V</option>
-<option value="D">D</option>
-<option value="G">G</option>
-<option value="E">E</option>
+<label for="letter">Sinf harfi</label>
+<select id="letter">
+<option value="">Sinf harfini tanlang</option>
+<option>A</option><option>B</option><option>V</option>
+<option>D</option><option>G</option><option>E</option>
 </select>
 </div>
 
-<h2 class="section-title">So‘rovnoma savollari</h2>
+<div class="progress-area">
+<div class="progress-label">
+<span>So‘rovnoma jarayoni</span>
+<span id="progressText">0 / 32</span>
+</div>
+<div class="progress"><div id="progressBar"></div></div>
+</div>
 
 <div id="questions"></div>
 
-<div class="notice">
- So‘rovnomada ishtirok etish orqali javoblaringiz
- maktab maslahatchisi tomonidan tahlil qilinishi mumkin.
- Sizni xavotirga soladigan savolga javob berishni
- istamasangiz, uni o‘tkazib yuborishingiz mumkin.
- Agar javoblaringiz maxfiyligi haqida savolingiz bo‘lsa,
- maslahatchidan ma'lumot olishingiz mumkin.
+<div class="buttons">
+<button class="primary" onclick="submitSurvey()">Javoblarni yuborish</button>
+<button class="secondary" onclick="clearSurvey()">Tozalash</button>
 </div>
 
-<div class="actions">
-<button class="btn primary" type="submit">
- Javoblarni tekshirish →
-</button>
+<div class="notice" id="notice"></div>
+
 </div>
 
-</form>
-</div>
-
-<div id="reviewArea" class="hidden">
-<h2>Javoblaringizni tekshiring</h2>
-<p style="color:#64748b;margin:15px 0">
- Yuborishdan oldin javoblaringizni tekshirib chiqing.
+<div id="success">
+<h2>✓ So‘rovnoma yakunlandi!</h2>
+<p>
+Javoblaringiz tekshirildi.<br>
+Saytning ma'lumotlar bazasi hali ulanmagan.
+Javoblar hozircha serverga yuborilmaydi.
 </p>
-<div id="reviewContent"></div>
-<div class="actions">
-<button class="btn secondary" id="editBtn" type="button">
-← Tahrirlash
-</button>
-<button class="btn primary" id="sendBtn" type="button">
- Yuborish
+<button class="secondary" onclick="backSurvey()" style="margin-top:20px">
+So‘rovnomaga qaytish
 </button>
 </div>
-</div>
-
-<div id="successArea" class="success">
-<div class="icon">🎉</div>
-<h2>Rahmat!</h2>
-<p>So‘rovnomada qatnashganingiz uchun rahmat.</p>
-</div>
 
 </div>
-</main>
 
-<footer>13-Maktab · Maktab maslahatchisi</footer>
-
-</div>
+<footer>
+13-MAKTAB | O‘quvchilar fikri muhim
+</footer>
 
 <script>
-/* KITOBLAR YOMG'IRI */
-const rain=document.getElementById("bookRain");
-const books=["📚","📖","📕","📗","📘","📙","📓","📔"];
-
-function createBook(){
- const b=document.createElement("div");
- b.className="book";
- b.textContent=books[Math.floor(Math.random()*books.length)];
- b.style.left=Math.random()*100+"%";
- b.style.fontSize=(22+Math.random()*28)+"px";
- b.style.animationDuration=(5+Math.random()*9)+"s";
- rain.appendChild(b);
- setTimeout(()=>b.remove(),14000);
-}
-setInterval(createBook,350);
-
-/* SAVOLLAR */
-const data=[
-["Maktabga kelish sizga yoqadimi?","radio",["Doimo","Ko‘pincha","Ba'zida","Kamdan-kam","Hech qachon"]],
-["Maktabda o‘zingizni qulay his qilasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Maktabda o‘zingizni xavfsiz his qilasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Sinfdoshlaringiz sizga hurmat bilan munosabatda bo‘ladimi?","radio",["Doimo","Ko‘pincha","Ba'zida","Kamdan-kam","Hech qachon"]],
-["Maktabda do‘stlaringiz bormi?","radio",["Ha","Bir nechta","Yo‘q"]],
-["Sinfdoshlaringiz sizga yordam beradimi?","radio",["Doimo","Ba'zida","Kamdan-kam","Hech qachon"]],
-["Siz boshqalarga yordam berishga harakat qilasizmi?","radio",["Doimo","Ko‘pincha","Ba'zida","Kamdan-kam"]],
-["Maktabda o‘zingizni jamoaning bir qismi deb his qilasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["O‘qituvchilar sizning fikringizni tinglaydimi?","radio",["Doimo","Ko‘pincha","Ba'zida","Kamdan-kam"]],
-["Darslarda savol berishdan qo‘rqmaysizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Darslarni tushunishda qiynalganingizda yordam olasizmi?","radio",["Doimo","Ba'zida","Kamdan-kam","Hech qachon"]],
-["Maktabdagi yuklama siz uchun qanchalik qulay?","radio",["Juda qulay","Qulay","O‘rtacha","Og‘ir"]],
-["O‘qish bilan bog‘liq stressni his qilasizmi?","radio",["Ko‘pincha","Ba'zida","Kamdan-kam","Hech qachon"]],
-["Maktabda kayfiyatingiz ko‘pincha qanday bo‘ladi?","radio",["Yaxshi","O‘rtacha","Yomon","Har xil"]],
-["Maktabda sizni tinglaydigan kattalar bor deb hisoblaysizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Muammo bo‘lsa, maktabdagi kattalardan yordam so‘ray olasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Maktabdagi muammolar haqida gapirish imkoniyati bormi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Maktabda bullying yoki mazax qilish holatlariga duch kelganmisiz?","radio",["Ha","Yo‘q","Javob bermayman"]],
-["Maktabda boshqalarning mazax qilinishi yoki bezovta qilinishini ko‘rganmisiz?","radio",["Ha","Yo‘q","Javob bermayman"]],
-["Maktabda o‘zingizni boshqalar tomonidan chetga surilgan deb his qilganmisiz?","radio",["Ha","Ba'zida","Yo‘q","Javob bermayman"]],
-["Maktabda nizolar yuzaga kelganda ularni hal qilishga yordam beriladimi?","radio",["Doimo","Ba'zida","Kamdan-kam","Bilmayman"]],
-["Maktabda barcha o‘quvchilarga teng munosabatda bo‘linadi deb o‘ylaysizmi?","radio",["Ha","Ba'zida","Yo‘q","Bilmayman"]],
-["Maktabdagi tanaffuslar siz uchun yetarlimi?","radio",["Ha","O‘rtacha","Yo‘q"]],
-["Maktabdagi tozalikdan mamnunmisiz?","radio",["Ha","O‘rtacha","Yo‘q"]],
-["Maktabdagi ovqatlanish sharoitidan mamnunmisiz?","radio",["Ha","O‘rtacha","Yo‘q","Ovqatlanmayman"]],
-["Maktabdagi sport yoki to‘garaklar sizga yoqadimi?","radio",["Ha","O‘rtacha","Yo‘q","Qatnashmayman"]],
-["Maktabda qaysi faoliyatlar ko‘proq bo‘lishini xohlaysiz?","checkbox",["Sport","Tanlovlar","Ijodiy mashg‘ulotlar","Texnologiya","Kitobxonlik","Psixologik mashg‘ulotlar","Boshqa"]],
-["Maktab maslahatchisi bilan suhbatlashish siz uchun foydali bo‘lishi mumkinmi?","radio",["Ha","Balki","Yo‘q"]],
-["Maktab maslahatchisiga murojaat qilish yo‘li sizga tushunarlimi?","radio",["Ha","Yo‘q","Bilmayman"]],
-["Maktabda o‘quvchilar uchun ko‘proq qanday yordam bo‘lishini xohlaysiz?","checkbox",["Do‘stlik va munosabatlar","Stressni boshqarish","O‘qishga yordam","Kasb tanlash","Konfliktlarni hal qilish","O‘ziga ishonch","Boshqa"]],
-["Maktabda o‘zingizni yaxshi his qilishingiz uchun nimalar yordam beradi?","textarea"],
-["Maktabni yaxshilash bo‘yicha taklifingiz bormi?","textarea"]
+const questions=[
+["Maktabga kelganingizda o‘zingizni qanday his qilasiz?","radio",["Juda yaxshi","Yaxshi","O‘rtacha","Yomon","Juda yomon"]],
+["Maktabda o‘zingizni xavfsiz his qilasizmi?","radio",["Ha","Ko‘pincha","Ba'zida","Yo‘q"]],
+["Maktabda o‘zingizni erkin his qilasizmi?","radio",["Ha","Ko‘pincha","Ba'zida","Yo‘q"]],
+["Maktabda sizga hurmat bilan munosabatda bo‘lishadimi?","radio",["Ha","Ko‘pincha","Ba'zida","Yo‘q"]],
+["Sinfdoshlaringiz bilan munosabatingiz qanday?","radio",["Juda yaxshi","Yaxshi","O‘rtacha","Yomon"]],
+["Sizga maktabda do‘st topish osonmi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Sizni sinfdoshlaringiz qo‘llab-quvvatlaydimi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Maktabda o‘zingizni yolg‘iz his qilgan paytlaringiz bo‘ladimi?","radio",["Hech qachon","Ba'zida","Ko‘pincha","Doim"]],
+["Maktabda kimdir sizni masxara qilgan yoki haqorat qilgan holatlar bo‘lganmi?","radio",["Hech qachon","Bir marta","Ba'zida","Ko‘p marta","Javob berishni xohlamayman"]],
+["Siz boshqa o‘quvchini haqorat qilish yoki masxara qilish holatini kuzatganmisiz?","radio",["Ha","Yo‘q","Aniq eslay olmayman"]],
+["Agar sizga noqulay munosabat bo‘lsa, yordam so‘ray olasizmi?","radio",["Ha","Balki","Yo‘q"]],
+["Maktabda o‘qituvchilar sizni tinglaydimi?","radio",["Ha","Ko‘pincha","Ba'zida","Yo‘q"]],
+["O‘qituvchilarga muammolaringizni ayta olasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Maktab maslahatchisi bilan suhbatlashish imkoniyatini bilasizmi?","radio",["Ha","Yo‘q","Aniq bilmayman"]],
+["Maktab maslahatchisiga murojaat qilishni xohlarmidingiz?","radio",["Ha","Balki","Yo‘q"]],
+["Sizni maktabda eng ko‘p nima tashvishlantiradi?","checkbox",["Darslar","Imtihonlar","Do‘stlar bilan munosabat","Oila","Maktabdagi muhit","Boshqa"]],
+["Darslar siz uchun qanchalik qiyin?","radio",["Juda oson","Oson","O‘rtacha","Qiyin","Juda qiyin"]],
+["Uy vazifalarini bajarishda qiynalasizmi?","radio",["Hech qachon","Ba'zida","Ko‘pincha","Doim"]],
+["Maktabda o‘zingizning qobiliyatlaringizni namoyon qila olasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Maktabdagi tadbirlarda qatnashishni yoqtirasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Maktabda sizni rag‘batlantirishadimi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Sizning fikringiz maktabda inobatga olinadimi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Maktabda qanday o‘zgarishlar bo‘lishini xohlaysiz?","checkbox",["Darslar yaxshilanishi","Maktab muhitini yaxshilash","Sport tadbirlari","Ko‘proq to‘garaklar","O‘quvchilar munosabatlarini yaxshilash","Boshqa"]],
+["Sizga maktabda qaysi faoliyat ko‘proq yoqadi?","checkbox",["Darslar","Sport","To‘garaklar","Tadbirlar","Do‘stlar bilan muloqot","Boshqa"]],
+["Maktabda stress yoki xavotir his qilasizmi?","radio",["Hech qachon","Ba'zida","Ko‘pincha","Doim"]],
+["Kayfiyatingiz yomon bo‘lganda kim bilan gaplashasiz?","checkbox",["Do‘stim","Ota-onam","O‘qituvchim","Maktab maslahatchisi","Hech kim","Boshqa"]],
+["Maktabda o‘zingizni qadrlangan deb his qilasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
+["Maktabda biror muammo bo‘lsa, uni hal qilish mumkinligiga ishonasizmi?","radio",["Ha","Balki","Yo‘q"]],
+["Siz maktabdagi muhitdan qanchalik mamnunsiz?","radio",["Juda mamnun","Mamnun","O‘rtacha","Mamnun emas"]],
+["Maktabda o‘quvchilar bir-biriga yordam beradimi?","radio",["Ha","Ko‘pincha","Ba'zida","Yo‘q"]],
+["Maktab maslahatchisiga qanday taklifingiz bor?","text",[]],
+["Maktabni yaxshilash uchun qanday fikr yoki takliflaringiz bor?","text",[]]
 ];
 
-const questions=document.getElementById("questions");
+const qbox=document.getElementById("questions");
 
-data.forEach((item,i)=>{
+questions.forEach((q,i)=>{
  const div=document.createElement("div");
  div.className="question";
- const num=document.createElement("div");
- num.className="qnum";
- num.textContent=(i+1)+"-SAVOL";
- const title=document.createElement("div");
- title.className="question-title";
- title.textContent=item[0];
- div.append(num,title);
+ div.innerHTML=`<h3>${i+1}. ${q[0]}</h3>`;
 
- if(item[1]==="radio"||item[1]==="checkbox"){
-  item[2].forEach((opt,j)=>{
+ if(q[1]==="radio"||q[1]==="checkbox"){
+  const options=document.createElement("div");
+  options.className="options";
+
+  q[2].forEach((option,j)=>{
    const label=document.createElement("label");
    label.className="option";
+
    const input=document.createElement("input");
-   input.type=item[1];
+   input.type=q[1];
    input.name="q"+i;
-   input.value=opt;
+   input.value=option;
+
+   input.addEventListener("change",updateProgress);
+
+   label.appendChild(input);
    const span=document.createElement("span");
-   span.textContent=opt;
-   label.append(input,span);
-   div.append(label);
+   span.textContent=option;
+   label.appendChild(span);
+
+   options.appendChild(label);
   });
- }
- else{
+
+  div.appendChild(options);
+ }else{
   const textarea=document.createElement("textarea");
   textarea.name="q"+i;
-  textarea.rows=4;
-  textarea.maxLength=1500;
-  textarea.placeholder="Fikringizni yozing...";
-  div.append(textarea);
+  textarea.placeholder="Javobingiz (ixtiyoriy)";
+  textarea.addEventListener("input",updateProgress);
+  div.appendChild(textarea);
  }
- questions.append(div);
+ qbox.appendChild(div);
 });
-
-/* PROGRESS */
-const form=document.getElementById("surveyForm");
-const progressBar=document.getElementById("progressBar");
-const progressText=document.getElementById("progressText");
 
 function updateProgress(){
- const total=data.length+3;
- let completed=0;
-
- if(document.getElementById("studentName").value.trim())completed++;
- if(document.getElementById("grade").value)completed++;
- if(document.getElementById("letter").value)completed++;
-
- data.forEach((item,i)=>{
-  const name="q"+i;
-  if(item[1]==="radio"){
-   if(form.querySelector('input[name="'+name+'"]:checked'))completed++;
-  }else if(item[1]==="checkbox"){
-   if(form.querySelectorAll('input[name="'+name+'"]:checked').length)completed++;
-  }else{
-   if(form.querySelector('textarea[name="'+name+'"]').value.trim())completed++;
+ let answered=0;
+ questions.forEach((q,i)=>{
+  const inputs=document.querySelectorAll(`[name="q${i}"]`);
+  if(q[1]==="radio"){
+   if([...inputs].some(x=>x.checked))answered++;
+  }
+  if(q[1]==="checkbox"){
+   if([...inputs].some(x=>x.checked))answered++;
+  }
+  if(q[1]==="text"){
+   if([...inputs].some(x=>x.value.trim()))answered++;
   }
  });
-
- const pct=Math.round(completed/total*100);
- progressBar.style.width=pct+"%";
- progressText.textContent=pct+"%";
-}
-form.addEventListener("input",updateProgress);
-form.addEventListener("change",updateProgress);
-
-/* JAVOBLARNI O'QISH */
-function getAnswer(i){
- const item=data[i];
- const name="q"+i;
-
- if(item[1]==="radio"){
-  const el=form.querySelector('input[name="'+name+'"]:checked');
-  return el?el.value:"";
- }
- if(item[1]==="checkbox"){
-  return Array.from(form.querySelectorAll('input[name="'+name+'"]:checked'))
-  .map(x=>x.value);
- }
- return form.querySelector('textarea[name="'+name+'"]').value.trim();
+ document.getElementById("progressText").textContent=answered+" / "+questions.length;
+ document.getElementById("progressBar").style.width=(answered/questions.length*100)+"%";
 }
 
-/* REVIEW */
-const formArea=document.getElementById("formArea");
-const reviewArea=document.getElementById("reviewArea");
-const reviewContent=document.getElementById("reviewContent");
-const errorBox=document.getElementById("errorBox");
+function submitSurvey(){
+ const name=document.getElementById("fullname").value.trim();
+ const grade=document.getElementById("grade").value;
+ const letter=document.getElementById("letter").value;
+ const notice=document.getElementById("notice");
 
-function error(msg){
- errorBox.textContent=msg;
- errorBox.style.display="block";
- errorBox.scrollIntoView({behavior:"smooth"});
+ notice.style.display="none";
+
+ if(!name||!grade||!letter){
+  notice.textContent="Iltimos, ism-familiya, sinf va sinf harfini kiriting.";
+  notice.style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
+  return;
+ }
+
+ if(!confirm("Javoblaringizni yakunlashni xohlaysizmi?")){
+  return;
+ }
+
+ document.getElementById("survey").style.display="none";
+ document.getElementById("success").style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function hideError(){errorBox.style.display="none"}
 
-form.addEventListener("submit",function(e){
- e.preventDefault();
- hideError();
+function backSurvey(){
+ document.getElementById("success").style.display="none";
+ document.getElementById("survey").style.display="block";
+}
 
- if(document.getElementById("studentName").value.trim().length<2){
-  error("Ism va familiyangizni kiriting.");return;
+function clearSurvey(){
+ if(!confirm("Barcha javoblarni tozalashni xohlaysizmi?"))return;
+ document.getElementById("fullname").value="";
+ document.getElementById("grade").value="";
+ document.getElementById("letter").value="";
+ document.querySelectorAll("#questions input").forEach(x=>x.checked=false);
+ document.querySelectorAll("#questions textarea").forEach(x=>x.value="");
+ updateProgress();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* KITOBLAR ANIMATSIYASI */
+
+const canvas=document.getElementById("animation");
+const ctx=canvas.getContext("2d");
+
+let W,H;
+let books=[];
+let particles=[];
+let phase="rain";
+let phaseStart=Date.now();
+let textOpacity=0;
+
+function resize(){
+ W=canvas.width=window.innerWidth;
+ H=canvas.height=window.innerHeight;
+}
+window.addEventListener("resize",resize);
+resize();
+
+const bookEmojis=["📚","📕","📗","📘","📙","📖","📓"];
+
+function makeBook(){
+ return{
+  x:Math.random()*W,
+  y:-40-Math.random()*H,
+  size:20+Math.random()*18,
+  speed:1.2+Math.random()*2.4,
+  rotation:Math.random()*6,
+  rotSpeed:(Math.random()-.5)*.04,
+  emoji:bookEmojis[Math.floor(Math.random()*bookEmojis.length)]
+ };
+}
+
+for(let i=0;i<55;i++)books.push(makeBook());
+
+function createTextParticles(){
+ particles=[];
+ const temp=document.createElement("canvas");
+ temp.width=W;temp.height=H;
+ const tctx=temp.getContext("2d");
+
+ const fontSize=Math.min(W*.12,110);
+ tctx.font="bold "+fontSize+"px Arial";
+ tctx.textAlign="center";
+ tctx.textBaseline="middle";
+ tctx.fillStyle="white";
+ tctx.fillText("13-MAKTAB",W/2,H*.65);
+
+ const data=tctx.getImageData(0,0,W,H).data;
+ const targets=[];
+
+ for(let y=0;y<H;y+=9){
+  for(let x=0;x<W;x+=8){
+   if(data[(y*W+x)*4+3]>100){
+    targets.push({x,y});
+   }
+  }
  }
- if(!document.getElementById("grade").value){
-  error("Sinfingizni tanlang.");return;
- }
- if(!document.getElementById("letter").value){
-  error("Sinf harfini tanlang.");return;
- }
 
- reviewContent.innerHTML="";
-
- const rows=[
- ["Ism va familiya",document.getElementById("studentName").value.trim()],
- ["Sinf",document.getElementById("grade").value+"-"+document.getElementById("letter").value]
- ];
-
- data.forEach((item,i)=>{
-  let val=getAnswer(i);
-  if(Array.isArray(val))val=val.join(", ");
-  if(!val)val="Javob berilmadi";
-  rows.push([item[0],val]);
+ targets.forEach(t=>{
+  particles.push({
+   x:Math.random()*W,
+   y:H+Math.random()*100,
+   tx:t.x,ty:t.y,
+   size:16+Math.random()*5,
+   emoji:bookEmojis[Math.floor(Math.random()*bookEmojis.length)],
+   speed:2+Math.random()*3
+  });
  });
+}
 
- rows.forEach(row=>{
-  const div=document.createElement("div");
-  div.className="review-row";
-  const small=document.createElement("small");
-  small.textContent=row[0];
-  const strong=document.createElement("strong");
-  strong.textContent=row[1];
-  div.append(small,strong);
-  reviewContent.append(div);
+function startText(){
+ createTextParticles();
+ phase="forming";
+ phaseStart=Date.now();
+}
+
+function drawBooks(){
+ books.forEach(b=>{
+  ctx.save();
+  ctx.translate(b.x,b.y);
+  ctx.rotate(b.rotation);
+  ctx.font=b.size+"px Arial";
+  ctx.fillText(b.emoji,0,0);
+  ctx.restore();
+
+  b.y+=b.speed;
+  b.rotation+=b.rotSpeed;
+
+  if(b.y>H-40){
+   b.y=H-40;
+   b.speed=0;
+  }
  });
+}
 
- formArea.classList.add("hidden");
- reviewArea.classList.remove("hidden");
- reviewArea.scrollIntoView({behavior:"smooth"});
-});
+function drawTextParticles(){
+ particles.forEach(p=>{
+  if(phase==="forming"){
+   p.x+=(p.tx-p.x)*.045;
+   p.y+=(p.ty-p.y)*.045;
+  }
 
-document.getElementById("editBtn").addEventListener("click",()=>{
- reviewArea.classList.add("hidden");
- formArea.classList.remove("hidden");
-});
+  ctx.globalAlpha=textOpacity;
+  ctx.font=p.size+"px Arial";
+  ctx.fillText(p.emoji,p.x,p.y);
+ });
+ ctx.globalAlpha=1;
+}
 
-document.getElementById("sendBtn").addEventListener("click",()=>{
- error("Javoblarni saqlash bazasi hali ulanmagan. Firebase ulanishi keyingi bosqichda amalga oshiriladi.");
-});
+function animate(){
+ ctx.clearRect(0,0,W,H);
+ ctx.globalAlpha=1;
 
-updateProgress();
+ if(phase==="rain"){
+  drawBooks();
+
+  if(Date.now()-phaseStart>7000){
+   startText();
+  }
+ }
+
+ if(phase==="forming"){
+  drawBooks();
+  textOpacity=Math.min(1,(Date.now()-phaseStart)/3500);
+  drawTextParticles();
+
+  if(Date.now()-phaseStart>3500){
+   phase="show";
+   phaseStart=Date.now();
+  }
+ }
+
+ if(phase==="show"){
+  drawBooks();
+  textOpacity=1;
+  drawTextParticles();
+
+  if(Date.now()-phaseStart>10000){
+   phase="fade";
+   phaseStart=Date.now();
+  }
+ }
+
+ if(phase==="fade"){
+  drawBooks();
+  textOpacity=Math.max(0,1-(Date.now()-phaseStart)/3000);
+  drawTextParticles();
+
+  if(Date.now()-phaseStart>3000){
+   phase="rain";
+   phaseStart=Date.now();
+   books=[];
+   for(let i=0;i<55;i++)books.push(makeBook());
+  }
+ }
+
+ requestAnimationFrame(animate);
+}
+
+ctx.textAlign="center";
+animate();
 </script>
 </body>
 </html>
