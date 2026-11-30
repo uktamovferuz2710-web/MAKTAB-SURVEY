@@ -3,159 +3,534 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maktab so‘rovnomasi</title>
+<meta name="theme-color" content="#ffffff">
+<title>Maktab So‘rovnomasi</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- font-family:Arial,sans-serif;
- background:#f3f6fb;
- color:#172033;
- padding:20px;
+font-family:Arial,Helvetica,sans-serif;
+background:#f4f7fb;color:#172033;
 }
-.container{
- max-width:700px;
- margin:40px auto;
- background:white;
- padding:30px;
- border-radius:20px;
- box-shadow:0 10px 40px rgba(0,0,0,.06);
+header{
+padding:22px 20px;
+background:#fff;border-bottom:1px solid #e5eaf1;
 }
-.header{
- text-align:center;
- margin-bottom:25px;
+.nav{
+max-width:950px;margin:auto;
+display:flex;align-items:center;justify-content:space-between;
 }
-.header h1{
- color:#2563eb;
- margin-bottom:10px;
+.logo{font-size:23px;font-weight:800;color:#2563eb}
+.tag{font-size:13px;color:#64748b}
+main{max-width:760px;margin:35px auto;padding:15px}
+.card{
+background:white;border-radius:22px;padding:28px;
+box-shadow:0 10px 40px rgba(30,50,90,.07);
 }
-.header p{color:#64748b}
-label{
- display:block;
- margin:18px 0 8px;
- font-weight:bold;
+.hero{text-align:center;padding:10px 0 25px}
+.hero-icon{
+width:65px;height:65px;margin:auto auto 15px;
+background:#eaf2ff;border-radius:20px;
+display:flex;align-items:center;justify-content:center;
+font-size:30px;
 }
-input,select,textarea{
- width:100%;
- padding:13px;
- border:1px solid #dbe2ea;
- border-radius:10px;
- font-size:16px;
- outline:none;
+.hero h1{font-size:29px;margin-bottom:10px}
+.hero p{color:#64748b;line-height:1.6}
+.badges{
+display:flex;justify-content:center;gap:8px;
+flex-wrap:wrap;margin-top:15px;
+}
+.badge{
+background:#eff6ff;color:#2563eb;
+padding:8px 12px;border-radius:30px;font-size:12px;
+}
+.progress-wrap{margin:20px 0}
+.progress-text{
+display:flex;justify-content:space-between;
+font-size:13px;color:#64748b;margin-bottom:8px;
+}
+.progress{
+width:100%;height:8px;background:#e9eef5;
+border-radius:10px;overflow:hidden;
+}
+.progress-bar{
+width:0;height:100%;background:#2563eb;
+transition:.3s;
+}
+.section-title{
+font-size:18px;margin:25px 0 15px;
+}
+.field{margin-bottom:18px}
+.field label,.question-title{
+display:block;font-weight:600;margin-bottom:9px;
+line-height:1.5;
+}
+input[type=text],select,textarea{
+width:100%;padding:14px;
+border:1px solid #dbe3ed;border-radius:12px;
+background:white;font-size:16px;color:#172033;
+outline:none;
 }
 input:focus,select:focus,textarea:focus{
- border-color:#2563eb;
+border-color:#2563eb;
+box-shadow:0 0 0 3px rgba(37,99,235,.08);
 }
 .question{
- margin-top:25px;
- padding:18px;
- background:#f8fafc;
- border-radius:14px;
+padding:20px;background:#f8fafc;
+border:1px solid #edf1f5;border-radius:16px;
+margin-bottom:17px;
 }
-.question p{
- font-weight:bold;
- margin-bottom:14px;
+.qnum{
+font-size:12px;color:#2563eb;font-weight:bold;
+margin-bottom:10px;
 }
+.required{color:#ef4444}
 .option{
- display:flex;
- align-items:center;
- gap:10px;
- margin:12px 0;
- cursor:pointer;
- font-weight:normal;
+display:flex;align-items:center;gap:12px;
+padding:12px;background:white;
+border:1px solid #e5eaf1;border-radius:12px;
+margin-top:9px;cursor:pointer;
 }
-.option input{
- width:auto;
+.option:hover{border-color:#93b4f5}
+.option input{accent-color:#2563eb}
+.option span{line-height:1.4}
+.scale{
+display:flex;gap:8px;flex-wrap:wrap;
 }
-button{
- width:100%;
- padding:15px;
- background:#2563eb;
- color:white;
- border:none;
- border-radius:12px;
- font-size:16px;
- font-weight:bold;
- cursor:pointer;
- margin-top:25px;
+.scale label{
+flex:1;min-width:45px;text-align:center;
 }
-button:hover{background:#1d4ed8}
-.note{
- text-align:center;
- color:#64748b;
- font-size:13px;
- margin-top:20px;
+.scale input{display:none}
+.scale span{
+display:block;padding:13px 8px;
+background:white;border:1px solid #e2e8f0;
+border-radius:10px;cursor:pointer;
+}
+.scale input:checked+span{
+background:#2563eb;color:white;border-color:#2563eb;
+}
+.btn{
+border:none;border-radius:13px;padding:15px 18px;
+font-size:16px;font-weight:700;cursor:pointer;
+transition:.2s;
+}
+.btn-primary{background:#2563eb;color:white}
+.btn-primary:hover{background:#1d4ed8}
+.btn-secondary{background:#eef2f7;color:#334155}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.actions{
+display:flex;gap:12px;margin-top:25px;
+}
+.actions button{flex:1}
+.notice{
+padding:14px;background:#f0fdf4;
+color:#166534;border-radius:12px;
+font-size:13px;line-height:1.6;margin-top:20px;
+}
+.error{
+display:none;background:#fef2f2;color:#b91c1c;
+padding:13px;border-radius:12px;margin-bottom:15px;
+line-height:1.5;
+}
+.success{
+display:none;text-align:center;padding:25px 10px;
+}
+.success .icon{font-size:60px;margin-bottom:15px}
+.success h2{color:#15803d;margin-bottom:12px}
+.success p{color:#64748b;line-height:1.7}
+.review-row{
+padding:15px 0;border-bottom:1px solid #e5eaf1;
+}
+.review-row small{color:#64748b;display:block;margin-bottom:8px}
+.review-row strong{line-height:1.5}
+footer{
+text-align:center;color:#94a3b8;
+font-size:13px;padding:25px;
+}
+.hidden{display:none!important}
+@media(max-width:600px){
+main{margin:15px auto}
+.card{padding:20px}
+.hero h1{font-size:25px}
+.actions{flex-direction:column}
+.nav{gap:10px}
+.tag{text-align:right}
 }
 </style>
 </head>
+
 <body>
 
-<div class="container">
+<header>
+<div class="nav">
+<div class="logo">SAVOL<span style="color:#111827">.</span></div>
+<div class="tag">Maktab so‘rovnoma platformasi</div>
+</div>
+</header>
 
-<div class="header">
+<main>
+<div class="card">
+
+<div id="formArea">
+
+<div class="hero">
+<div class="hero-icon">📋</div>
 <h1>Maktab so‘rovnomasi</h1>
-<p>Quyidagi savollarga samimiy javob bering.</p>
+<p>Fikringiz biz uchun muhim. Savollarga samimiy javob bering.</p>
+<div class="badges">
+<div class="badge">🔒 Maxfiylik</div>
+<div class="badge">⚡ Tezkor</div>
+<div class="badge">📱 Qulay</div>
+</div>
 </div>
 
-<form id="survey">
+<div class="progress-wrap">
+<div class="progress-text">
+<span>So‘rovnoma to‘ldirilishi</span>
+<span id="progressText">0%</span>
+</div>
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</div>
 
-<label>Ism va familiyangiz</label>
-<input type="text" id="name" placeholder="Ism va familiya" required>
+<div id="errorBox" class="error"></div>
 
-<label>Sinfingiz</label>
-<select id="class" required>
+<form id="surveyForm">
+
+<h2 class="section-title">O‘quvchi ma'lumotlari</h2>
+
+<div class="field">
+<label for="studentName">Ism va familiya <span class="required">*</span></label>
+<input type="text" id="studentName"
+maxlength="100" autocomplete="name"
+placeholder="Ism va familiyangiz" required>
+</div>
+
+<div class="field">
+<label for="studentClass">Sinf <span class="required">*</span></label>
+<select id="studentClass" required>
 <option value="">Sinfni tanlang</option>
-<option>1-sinf</option>
-<option>2-sinf</option>
-<option>3-sinf</option>
-<option>4-sinf</option>
-<option>5-sinf</option>
-<option>6-sinf</option>
-<option>7-sinf</option>
-<option>8-sinf</option>
-<option>9-sinf</option>
-<option>10-sinf</option>
+<option>1-sinf</option><option>2-sinf</option>
+<option>3-sinf</option><option>4-sinf</option>
+<option>5-sinf</option><option>6-sinf</option>
+<option>7-sinf</option><option>8-sinf</option>
+<option>9-sinf</option><option>10-sinf</option>
 <option>11-sinf</option>
 </select>
+</div>
+
+<h2 class="section-title">So‘rovnoma savollari</h2>
 
 <div class="question">
-<p>1. Maktabdagi darslar sizga yoqadimi?</p>
-<label class="option"><input type="radio" name="q1" value="Ha" required> Ha</label>
-<label class="option"><input type="radio" name="q1" value="Yo'q"> Yo‘q</label>
-<label class="option"><input type="radio" name="q1" value="O'rtacha"> O‘rtacha</label>
+<div class="qnum">1-SAVOL</div>
+<div class="question-title">
+Maktabdagi darslar sizga yoqadimi?
+<span class="required">*</span>
+</div>
+<label class="option">
+<input type="radio" name="q1" value="Ha" required>
+<span>Ha</span>
+</label>
+<label class="option">
+<input type="radio" name="q1" value="O‘rtacha">
+<span>O‘rtacha</span>
+</label>
+<label class="option">
+<input type="radio" name="q1" value="Yo‘q">
+<span>Yo‘q</span>
+</label>
 </div>
 
 <div class="question">
-<p>2. Maktabda o‘zingizni yaxshi his qilasizmi?</p>
-<label class="option"><input type="radio" name="q2" value="Ha" required> Ha</label>
-<label class="option"><input type="radio" name="q2" value="Yo'q"> Yo‘q</label>
-<label class="option"><input type="radio" name="q2" value="Ba'zida"> Ba’zida</label>
+<div class="qnum">2-SAVOL</div>
+<div class="question-title">
+Maktabda o‘zingizni yaxshi his qilasizmi?
+<span class="required">*</span>
+</div>
+<label class="option">
+<input type="radio" name="q2" value="Ha" required>
+<span>Ha</span>
+</label>
+<label class="option">
+<input type="radio" name="q2" value="Ba'zida">
+<span>Ba'zida</span>
+</label>
+<label class="option">
+<input type="radio" name="q2" value="Yo‘q">
+<span>Yo‘q</span>
+</label>
 </div>
 
 <div class="question">
-<p>3. O‘qituvchilar o‘quvchilarga yaxshi munosabatda bo‘ladimi?</p>
-<label class="option"><input type="radio" name="q3" value="Ha" required> Ha</label>
-<label class="option"><input type="radio" name="q3" value="Yo'q"> Yo‘q</label>
-<label class="option"><input type="radio" name="q3" value="Ba'zida"> Ba’zida</label>
+<div class="qnum">3-SAVOL</div>
+<div class="question-title">
+O‘qituvchilar o‘quvchilarga hurmat bilan munosabatda bo‘ladimi?
+<span class="required">*</span>
+</div>
+<label class="option">
+<input type="radio" name="q3" value="Doimo" required>
+<span>Doimo</span>
+</label>
+<label class="option">
+<input type="radio" name="q3" value="Ba'zida">
+<span>Ba'zida</span>
+</label>
+<label class="option">
+<input type="radio" name="q3" value="Kamdan-kam">
+<span>Kamdan-kam</span>
+</label>
 </div>
 
 <div class="question">
-<p>4. Maktabda nimalarni yaxshilash kerak deb o‘ylaysiz?</p>
-<textarea id="q4" rows="4" placeholder="Fikringizni yozing..." required></textarea>
+<div class="qnum">4-SAVOL</div>
+<div class="question-title">
+Maktabdagi xavfsizlikni qanday baholaysiz?
+<span class="required">*</span>
+</div>
+<div class="scale">
+<label><input type="radio" name="q4" value="1" required><span>1</span></label>
+<label><input type="radio" name="q4" value="2"><span>2</span></label>
+<label><input type="radio" name="q4" value="3"><span>3</span></label>
+<label><input type="radio" name="q4" value="4"><span>4</span></label>
+<label><input type="radio" name="q4" value="5"><span>5</span></label>
+</div>
+<p style="color:#64748b;font-size:12px;margin-top:10px">
+1 — juda yomon, 5 — juda yaxshi
+</p>
 </div>
 
-<button type="submit">Javoblarni yuborish</button>
+<div class="question">
+<div class="qnum">5-SAVOL</div>
+<div class="question-title">
+Qaysi fanlar sizga ko‘proq yoqadi?
+<span class="required">*</span>
+</div>
+<label class="option">
+<input type="checkbox" name="q5" value="Matematika">
+<span>Matematika</span>
+</label>
+<label class="option">
+<input type="checkbox" name="q5" value="Informatika">
+<span>Informatika</span>
+</label>
+<label class="option">
+<input type="checkbox" name="q5" value="Ingliz tili">
+<span>Ingliz tili</span>
+</label>
+<label class="option">
+<input type="checkbox" name="q5" value="Tarix">
+<span>Tarix</span>
+</label>
+<label class="option">
+<input type="checkbox" name="q5" value="Biologiya">
+<span>Biologiya</span>
+</label>
+<label class="option">
+<input type="checkbox" name="q5" value="Boshqa fanlar">
+<span>Boshqa fanlar</span>
+</label>
+</div>
+
+<div class="question">
+<div class="qnum">6-SAVOL</div>
+<div class="question-title">
+Maktabda nimani yaxshilash kerak deb o‘ylaysiz?
+<span class="required">*</span>
+</div>
+<textarea id="q6" rows="4" maxlength="1500"
+placeholder="Fikringizni yozing..." required></textarea>
+</div>
+
+<div class="question">
+<div class="qnum">7-SAVOL</div>
+<div class="question-title">
+Qo‘shimcha fikr yoki takliflaringiz
+</div>
+<textarea id="q7" rows="4" maxlength="1500"
+placeholder="Istasangiz, fikringizni yozing..."></textarea>
+</div>
+
+<div class="notice">
+Yuborishdan oldin javoblaringizni tekshiring.
+Ism va javoblaringiz faqat so‘rovnoma natijalariga
+ruxsatli tarzda ishlov berish uchun saqlanadi.
+</div>
+
+<div class="actions">
+<button type="submit" class="btn btn-primary">
+Javoblarni tekshirish →
+</button>
+</div>
 
 </form>
-
-<p class="note">Maktab so‘rovnoma tizimi</p>
-
 </div>
 
-<script>
-document.getElementById("survey").addEventListener("submit",function(e){
- e.preventDefault();
- alert("So‘rovnoma interfeysi tayyor. Javoblarni saqlash tizimi keyingi bosqichda ulanadi.");
+<div id="reviewArea" class="hidden">
+<h2>Javoblaringizni tekshiring</h2>
+<p style="color:#64748b;margin:12px 0 20px">
+Yuborishdan oldin barcha javoblaringizni ko‘rib chiqing.
+</p>
+<div id="reviewContent"></div>
+<div class="actions">
+<button type="button" class="btn btn-secondary" id="editBtn">
+← Tahrirlash
+</button>
+<button type="button" class="btn btn-primary" id="sendBtn">
+Tasdiqlash va yuborish
+</button>
+</div>
+</div>
+
+<div id="successArea" class="success">
+<div class="icon">✅</div>
+<h2>Javoblaringiz yuborildi!</h2>
+<p>
+So‘rovnomada ishtirok etganingiz uchun rahmat.
+Javoblaringiz muvaffaqiyatli saqlandi.
+</p>
+</div>
+
+</div>
+</main>
+
+<footer>
+Maktab so‘rovnoma platformasi
+</footer>
+
+<script type="module">
+/* Firebase konfiguratsiyasi keyingi sozlash bosqichida */
+
+const form=document.getElementById("surveyForm");
+const errorBox=document.getElementById("errorBox");
+const formArea=document.getElementById("formArea");
+const reviewArea=document.getElementById("reviewArea");
+const reviewContent=document.getElementById("reviewContent");
+const successArea=document.getElementById("successArea");
+const sendBtn=document.getElementById("sendBtn");
+
+const questionNames={
+q1:"Maktabdagi darslar sizga yoqadimi?",
+q2:"Maktabda o‘zingizni yaxshi his qilasizmi?",
+q3:"O‘qituvchilar o‘quvchilarga hurmat bilan munosabatda bo‘ladimi?",
+q4:"Maktabdagi xavfsizlikni qanday baholaysiz?",
+q5:"Qaysi fanlar sizga ko‘proq yoqadi?",
+q6:"Maktabda nimani yaxshilash kerak?",
+q7:"Qo‘shimcha fikr yoki takliflar"
+};
+
+function selected(name){
+const el=form.querySelector('input[name="'+name+'"]:checked');
+return el?el.value:"";
+}
+
+function getAnswers(){
+return{
+name:document.getElementById("studentName").value.trim(),
+studentClass:document.getElementById("studentClass").value,
+q1:selected("q1"),
+q2:selected("q2"),
+q3:selected("q3"),
+q4:selected("q4"),
+q5:Array.from(form.querySelectorAll('input[name="q5"]:checked')).map(x=>x.value),
+q6:document.getElementById("q6").value.trim(),
+q7:document.getElementById("q7").value.trim()
+};
+}
+
+function updateProgress(){
+const required=[
+document.getElementById("studentName").value.trim()!=="",
+document.getElementById("studentClass").value!=="",
+!!selected("q1"),
+!!selected("q2"),
+!!selected("q3"),
+!!selected("q4"),
+form.querySelectorAll('input[name="q5"]:checked').length>0,
+document.getElementById("q6").value.trim()!==""
+];
+const done=required.filter(Boolean).length;
+const percent=Math.round(done/required.length*100);
+document.getElementById("progressBar").style.width=percent+"%";
+document.getElementById("progressText").textContent=percent+"%";
+}
+
+form.addEventListener("input",updateProgress);
+form.addEventListener("change",updateProgress);
+
+function showError(msg){
+errorBox.textContent=msg;
+errorBox.style.display="block";
+errorBox.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function hideError(){
+errorBox.style.display="none";
+}
+
+function validate(){
+const a=getAnswers();
+if(a.name.length<2)return"Ism va familiyangizni to‘liq kiriting.";
+if(!a.studentClass)return"Sinfingizni tanlang.";
+if(!a.q1||!a.q2||!a.q3||!a.q4)return"Barcha majburiy savollarga javob bering.";
+if(a.q5.length===0)return"Kamida bitta fan tanlang.";
+if(a.q6.length<3)return"Yaxshilash haqidagi fikringizni yozing.";
+return"";
+}
+
+function review(){
+const a=getAnswers();
+reviewContent.innerHTML="";
+const rows=[
+["Ism va familiya",a.name],
+["Sinf",a.studentClass],
+[questionNames.q1,a.q1],
+[questionNames.q2,a.q2],
+[questionNames.q3,a.q3],
+[questionNames.q4,a.q4],
+[questionNames.q5,a.q5.join(", ")],
+[questionNames.q6,a.q6],
+[questionNames.q7,a.q7||"Javob berilmadi"]
+];
+
+rows.forEach(([title,value])=>{
+const div=document.createElement("div");
+div.className="review-row";
+const small=document.createElement("small");
+small.textContent=title;
+const strong=document.createElement("strong");
+strong.textContent=value;
+div.append(small,strong);
+reviewContent.appendChild(div);
 });
+}
+
+form.addEventListener("submit",function(e){
+e.preventDefault();
+hideError();
+const err=validate();
+if(err){showError(err);return;}
+review();
+formArea.classList.add("hidden");
+reviewArea.classList.remove("hidden");
+reviewArea.scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("editBtn").addEventListener("click",function(){
+reviewArea.classList.add("hidden");
+formArea.classList.remove("hidden");
+});
+
+sendBtn.addEventListener("click",async function(){
+showError("");
+const err=validate();
+if(err){showError(err);return;}
+
+/* Firebase ulanishi hali sozlanmagan */
+showError("Ma'lumotlarni saqlash bazasi hali ulanmagan. Firebase sozlamasi keyingi bosqichda amalga oshiriladi.");
+});
+
+updateProgress();
 </script>
 
 </body>
