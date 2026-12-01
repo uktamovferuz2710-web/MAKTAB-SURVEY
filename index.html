@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -22,7 +23,7 @@ cursor:pointer;font-size:15px;font-weight:bold
 button:disabled{opacity:.5;cursor:not-allowed}
 .primary{background:#2563eb;color:white}
 .secondary{background:#e2e8f0;color:#1e293b}
-.lang{display:flex;gap:8px}
+.lang{display:flex;gap:8px;flex-wrap:wrap}
 .lang button{padding:8px 12px}
 .container{max-width:900px;margin:25px auto;padding:15px}
 .card{
@@ -86,9 +87,11 @@ width:100%;max-width:600px;text-align:center
 
 <header>
 <div class="logo">13-MAKTAB</div>
+
 <div class="lang">
 <button class="secondary" onclick="setLang('uz')">🇺🇿 UZ</button>
 <button class="secondary" onclick="setLang('ru')">🇷🇺 RU</button>
+<button class="primary" onclick="openTeacher()">👨‍🏫 O‘qituvchi</button>
 </div>
 </header>
 
@@ -384,6 +387,17 @@ el.addEventListener("input",updateProgress);
 el.addEventListener("change",updateProgress);
 });
 updateProgress();
+}
+
+function openTeacher(){
+document.getElementById("startPage").classList.add("hidden");
+document.getElementById("surveyPage").classList.add("hidden");
+document.getElementById("successPage").classList.add("hidden");
+document.getElementById("teacherPage").classList.remove("hidden");
+document.getElementById("teacherLoginBox").classList.remove("hidden");
+document.getElementById("teacherResults").classList.add("hidden");
+document.getElementById("teacherDetailPage").classList.add("hidden");
+document.getElementById("footer").textContent="13-MAKTAB | O‘qituvchi";
 }
 
 function startSurvey(){
