@@ -156,6 +156,42 @@ width:100%;max-width:600px;text-align:center
 
 <div id="teacherResults" class="card hidden">
 <h2 id="resultsTitle"></h2>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0">
+<select id="teacherGradeFilter">
+<option value="">Barcha sinflar</option>
+<option value="1">1-sinf</option>
+<option value="2">2-sinf</option>
+<option value="3">3-sinf</option>
+<option value="4">4-sinf</option>
+<option value="5">5-sinf</option>
+<option value="6">6-sinf</option>
+<option value="7">7-sinf</option>
+<option value="8">8-sinf</option>
+<option value="9">9-sinf</option>
+<option value="10">10-sinf</option>
+<option value="11">11-sinf</option>
+</select>
+
+<select id="teacherLetterFilter">
+<option value="">Barcha guruhlar</option>
+<option value="A">A</option>
+<option value="B">B</option>
+<option value="V">V</option>
+<option value="D">D</option>
+<option value="G">G</option>
+<option value="E">E</option>
+</select>
+</div>
+
+<button class="primary" onclick="filterTeacherResults()" style="width:100%;margin-bottom:15px">
+Guruhni ko‘rsatish
+</button>
+
+<button class="secondary" onclick="resetTeacherFilter()" style="width:100%;margin-bottom:15px">
+Barcha natijalar
+</button>
+
 <div id="resultsList"></div>
 </div>
 
@@ -615,16 +651,33 @@ alert(t().error);
 }
 }
 
+/* O‘QITUVCHI NATIJALARI: 11 SINF, 66 GURUH FILTRI */
+
 function showResults(data){
+window.teacherData=data||[];
+filterTeacherResults();
+}
+
+function filterTeacherResults(){
+const data=window.teacherData||[];
+
+const grade=document.getElementById("teacherGradeFilter").value;
+const letter=document.getElementById("teacherLetterFilter").value;
+
+const filtered=data.filter(r=>{
+return (!grade||String(r.grade)===grade)&&
+(!letter||String(r.class_letter)===letter);
+});
+
 const list=document.getElementById("resultsList");
 list.innerHTML="";
 
-if(!data||data.length===0){
+if(!filtered.length){
 list.textContent=t().noResults;
 return;
 }
 
-data.forEach((r,i)=>{
+filtered.forEach((r,i)=>{
 const div=document.createElement("div");
 div.className="teacher-response";
 
@@ -635,16 +688,21 @@ ${escapeHTML(r.grade)}-${escapeHTML(r.class_letter)}<br>
 ${lang==="uz"?"Javoblarni ko‘rish":"Посмотреть ответы"}
 </button>`;
 
-div.querySelector("button").onclick=()=>showDetail(i);
+div.querySelector("button").onclick=()=>{
+showDetailFiltered(r);
+};
+
 list.appendChild(div);
 });
-
-window.teacherData=data;
 }
 
-function showDetail(i){
-const r=window.teacherData[i];
+function resetTeacherFilter(){
+document.getElementById("teacherGradeFilter").value="";
+document.getElementById("teacherLetterFilter").value="";
+filterTeacherResults();
+}
 
+function showDetailFiltered(r){
 document.getElementById("teacherResults").classList.add("hidden");
 document.getElementById("teacherDetailPage").classList.remove("hidden");
 
@@ -657,6 +715,10 @@ text+=(j+1)+". "+a.question+"\n"+(a.answer||"—")+"\n\n";
 });
 
 document.getElementById("teacherDetails").textContent=text;
+}
+
+function showDetail(i){
+showDetailFiltered(window.teacherData[i]);
 }
 
 function backToResults(){
