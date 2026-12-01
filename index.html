@@ -111,7 +111,7 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 <section id="studentSection" class="panel">
 <div id="surveyView">
 <h2>O‘quvchilar so‘rovnomasi</h2>
-<p class="subtitle">13-maktab o‘quvchilari uchun maktab muhiti, munosabatlar, kayfiyat va takliflarni o‘rganish so‘rovnomasi.</p>
+<p class="subtitle">13-maktab o‘quvchilari uchun qiziqishlar, qobiliyatlar va kelajakdagi kasblarni o‘rganish so‘rovnomasi.</p>
 
 <div class="form-grid">
 <div class="field">
@@ -141,7 +141,7 @@ footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
 
 <div class="progress-info">
 <span>So‘rovnoma progressi</span>
-<span id="progressText">0 / 32</span>
+<span id="progressText">0 / 15</span>
 </div>
 <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
 <div id="questions"></div>
@@ -229,46 +229,32 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const TEACHER_PASSWORD="13maktab";
 let teacherResponses=[];
 
+/* 15 TA YANGI SAVOL */
 const questions=[
-["Maktabga kelganingizda o‘zingizni qanday his qilasiz?","radio",["Juda yaxshi","Yaxshi","O‘rtacha","Yomon","Juda yomon"]],
-["Maktabda o‘zingizni xavfsiz his qilasizmi?","radio",["Ha","Ko‘pincha","Ba'zida","Yo‘q"]],
-["Maktabda o‘zingizni erkin his qilasizmi?","radio",["Ha","Ko‘pincha","Ba'zida","Yo‘q"]],
-["Maktabda sizga hurmat bilan munosabatda bo‘lishadimi?","radio",["Ha","Ko‘pincha","Ba'zida","Yo‘q"]],
-["Sinfdoshlaringiz bilan munosabatingiz qanday?","radio",["Juda yaxshi","Yaxshi","O‘rtacha","Yomon"]],
-["Sizga maktabda do‘st topish osonmi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Sizni sinfdoshlaringiz qo‘llab-quvvatlaydimi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Maktabda o‘zingizni yolg‘iz his qilgan paytlaringiz bo‘ladimi?","radio",["Hech qachon","Ba'zida","Ko‘pincha","Doim"]],
-["Maktabda kimdir sizni masxara qilgan yoki haqorat qilgan holatlar bo‘lganmi?","radio",["Hech qachon","Bir marta","Ba'zida","Ko‘p marta","Javob berishni xohlamayman"]],
-["Siz boshqa o‘quvchini haqorat qilish yoki masxara qilish holatini kuzatganmisiz?","radio",["Ha","Yo‘q","Aniq eslay olmayman"]],
-["Agar sizga noqulay munosabat bo‘lsa, yordam so‘ray olasizmi?","radio",["Ha","Balki","Yo‘q"]],
-["Maktabda o‘qituvchilar sizni tinglaydimi?","radio",["Ha","Ko‘pincha","Ba'zida","Yo‘q"]],
-["O‘qituvchilarga muammolaringizni ayta olasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Maktab maslahatchisi bilan suhbatlashish imkoniyatini bilasizmi?","radio",["Ha","Yo‘q","Aniq bilmayman"]],
-["Maktab maslahatchisiga murojaat qilishni xohlarmidingiz?","radio",["Ha","Balki","Yo‘q"]],
-["Sizni maktabda eng ko‘p nima tashvishlantiradi?","checkbox",["Darslar","Imtihonlar","Do‘stlar bilan munosabat","Oila","Maktabdagi muhit","Boshqa"]],
-["Darslar siz uchun qanchalik qiyin?","radio",["Juda oson","Oson","O‘rtacha","Qiyin","Juda qiyin"]],
-["Uy vazifalarini bajarishda qiynalasizmi?","radio",["Hech qachon","Ba'zida","Ko‘pincha","Doim"]],
-["Maktabda o‘zingizning qobiliyatlaringizni namoyon qila olasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Maktabdagi tadbirlarda qatnashishni yoqtirasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Maktabda sizni rag‘batlantirishadimi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Sizning fikringiz maktabda inobatga olinadimi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Maktabda qanday o‘zgarishlar bo‘lishini xohlaysiz?","checkbox",["Darslar yaxshilanishi","Maktab muhitini yaxshilash","Sport tadbirlari","Ko‘proq to‘garaklar","O‘quvchilar munosabatlarini yaxshilash","Boshqa"]],
-["Sizga maktabda qaysi faoliyat ko‘proq yoqadi?","checkbox",["Darslar","Sport","To‘garaklar","Tadbirlar","Do‘stlar bilan muloqot","Boshqa"]],
-["Maktabda stress yoki xavotir his qilasizmi?","radio",["Hech qachon","Ba'zida","Ko‘pincha","Doim"]],
-["Kayfiyatingiz yomon bo‘lganda kim bilan gaplashasiz?","checkbox",["Do‘stim","Ota-onam","O‘qituvchim","Maktab maslahatchisi","Hech kim","Boshqa"]],
-["Maktabda o‘zingizni qadrlangan deb his qilasizmi?","radio",["Ha","Ba'zida","Yo‘q"]],
-["Maktabda biror muammo bo‘lsa, uni hal qilish mumkinligiga ishonasizmi?","radio",["Ha","Balki","Yo‘q"]],
-["Siz maktabdagi muhitdan qanchalik mamnunsiz?","radio",["Juda mamnun","Mamnun","O‘rtacha","Mamnun emas"]],
-["Maktabda o‘quvchilar bir-biriga yordam beradimi?","radio",["Ha","Ko‘pincha","Ba'zida","Yo‘q"]],
-["Maktab maslahatchisiga qanday taklifingiz bor?","text",[]],
-["Maktabni yaxshilash uchun qanday fikr yoki takliflaringiz bor?","text",[]]
+["Maktabda qaysi fanlarni o‘rganish sizga ko‘proq yoqadi?","checkbox",["Matematika","Informatika","Fizika","Kimyo","Biologiya","Tarix","Geografiya","Ona tili","Adabiyot","Ingliz tili","Rus tili","Jismoniy tarbiya","Boshqa"]],
+["Bo‘sh vaqtingizda nimalar bilan shug‘ullanishni yoqtirasiz?","checkbox",["Kitob o‘qish","Sport","Kompyuter va texnologiyalar","Rasm chizish","Musiqa","O‘yinlar","Do‘stlar bilan vaqt o‘tkazish","Video va filmlar","Boshqa"]],
+["O‘zingizda qaysi qobiliyat kuchliroq deb o‘ylaysiz?","checkbox",["Ijodkorlik","Mantiqiy fikrlash","Muloqot","Yetakchilik","Texnik qobiliyat","Sport","Muammolarni hal qilish","Boshqa"]],
+["Yangi narsalarni o‘rganishning qaysi usuli sizga ko‘proq yoqadi?","checkbox",["Video orqali","Kitob orqali","Amaliy mashq orqali","O‘qituvchi tushuntirishi orqali","Guruhda ishlash orqali","Mustaqil o‘rganish orqali"]],
+["Quyidagi sohalardan qaysi biri sizga eng qulay?","checkbox",["Texnologiya","Tibbiyot","Ta’lim","Biznes","San’at","Sport","Muhandislik","Tabiat va ekologiya","Huquq","Boshqa"]],
+["Kelajakda qaysi kasb yoki kasblarga qiziqasiz? (3 ta kasb yozing)","text3",[]],
+["Bu kasblarga qiziqishingizga nima sabab bo‘lgan?","text",[]],
+["Kelajakda ko‘proq qanday ishni bajarishni xohlaysiz?","text",[]],
+["Qaysi to‘garak yoki klub sizni ko‘proq qiziqtiradi?","text",[]],
+["Maktabda yangi to‘garak ochilsa, qaysi yo‘nalishda bo‘lishini xohlardingiz?","text",[]],
+["O‘zingizni kelajakda qanday inson sifatida tasavvur qilasiz?","text",[]],
+["Sizga kasb tanlashda kimning maslahati ko‘proq ta’sir qiladi?","checkbox",["Ota-onam","O‘qituvchim","Do‘stlarim","Aka-opam","Internet","O‘zim","Boshqa"]],
+["Kelajakdagi kasbingiz haqida ko‘proq ma’lumot olishni xohlaysizmi?","radio",["Ha","Yo‘q"]],
+["Siz maktab hayotini yaxshilash uchun qanday yangi g‘oya yoki tashabbus taklif qilgan bo‘lardingiz?","text",[]],
+["O‘zingiz haqingizda biz bilishimiz kerak deb hisoblagan boshqa qiziqishingiz, qobiliyatingiz yoki orzularingiz bormi?","text",[]]
 ];
 
 /* SAVOLLARNI CHIZISH */
 const qbox=document.getElementById("questions");
+
 questions.forEach((q,i)=>{
  const div=document.createElement("div");
  div.className="question";
+
  const h=document.createElement("h3");
  h.textContent=(i+1)+". "+q[0];
  div.appendChild(h);
@@ -276,39 +262,61 @@ questions.forEach((q,i)=>{
  if(q[1]==="radio"||q[1]==="checkbox"){
   const opts=document.createElement("div");
   opts.className="options";
+
   q[2].forEach(option=>{
    const label=document.createElement("label");
    label.className="option";
+
    const input=document.createElement("input");
    input.type=q[1];
    input.name="q"+i;
    input.value=option;
    input.addEventListener("change",updateProgress);
+
    const span=document.createElement("span");
    span.textContent=option;
+
    label.append(input,span);
    opts.appendChild(label);
   });
+
   div.appendChild(opts);
- }else{
+ }
+ else if(q[1]==="text3"){
+  for(let j=0;j<3;j++){
+   const textarea=document.createElement("textarea");
+   textarea.name="q"+i;
+   textarea.placeholder=(j+1)+"-kasbni yozing";
+   textarea.style.marginBottom="10px";
+   textarea.addEventListener("input",updateProgress);
+   div.appendChild(textarea);
+  }
+ }
+ else{
   const textarea=document.createElement("textarea");
   textarea.name="q"+i;
-  textarea.placeholder="Javobingiz (ixtiyoriy)";
+  textarea.placeholder="Javobingizni yozing...";
   textarea.addEventListener("input",updateProgress);
   div.appendChild(textarea);
  }
+
  qbox.appendChild(div);
 });
 
 /* PROGRESS */
 function updateProgress(){
  let count=0;
+
  questions.forEach((q,i)=>{
   const elements=document.querySelectorAll('[name="q'+i+'"]');
+
   if(q[1]==="radio"&&[...elements].some(x=>x.checked))count++;
+
   if(q[1]==="checkbox"&&[...elements].some(x=>x.checked))count++;
-  if(q[1]==="text"&&[...elements].some(x=>x.value.trim()))count++;
+
+  if((q[1]==="text"||q[1]==="text3")&&[...elements].some(x=>x.value.trim()))count++;
  });
+
  document.getElementById("progressText").textContent=count+" / "+questions.length;
  document.getElementById("progressFill").style.width=(count/questions.length*100)+"%";
 }
@@ -335,15 +343,25 @@ async function submitSurvey(){
  const answers=questions.map((q,i)=>{
   const els=document.querySelectorAll('[name="q'+i+'"]');
   let answer="";
+
   if(q[1]==="radio"){
    const chosen=[...els].find(x=>x.checked);
    answer=chosen?chosen.value:"Javob berilmagan";
-  }else if(q[1]==="checkbox"){
+  }
+  else if(q[1]==="checkbox"){
    answer=[...els].filter(x=>x.checked).map(x=>x.value).join(", ");
    if(!answer)answer="Javob berilmagan";
-  }else{
-   answer=[...els].map(x=>x.value.trim()).find(x=>x!=="")||"Javob berilmagan";
   }
+  else{
+   const values=[...els].map(x=>x.value.trim()).filter(x=>x!=="");
+
+   if(q[1]==="text3"){
+    answer=values.length?values.map((v,j)=>(j+1)+". "+v).join("\n"):"Javob berilmagan";
+   }else{
+    answer=values[0]||"Javob berilmagan";
+   }
+  }
+
   return{question:q[0],answer:answer};
  });
 
@@ -378,15 +396,19 @@ function clearSurvey(){
  if(!confirm("Barcha javoblarni tozalaysizmi?"))return;
  clearSurveyWithoutConfirm();
 }
+
 function clearSurveyWithoutConfirm(){
  document.getElementById("fullname").value="";
  document.getElementById("grade").value="";
  document.getElementById("letter").value="";
+
  document.querySelectorAll("#questions input").forEach(x=>x.checked=false);
  document.querySelectorAll("#questions textarea").forEach(x=>x.value="");
+
  updateProgress();
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function newSurvey(){
  document.getElementById("studentSuccess").classList.add("hidden");
  document.getElementById("surveyView").classList.remove("hidden");
@@ -399,6 +421,7 @@ function showStudent(){
  document.getElementById("teacherSection").classList.add("hidden");
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function showTeacher(){
  document.getElementById("studentSection").classList.add("hidden");
  document.getElementById("teacherSection").classList.remove("hidden");
@@ -453,6 +476,7 @@ async function teacherLogin(){
  document.getElementById("classView").classList.remove("hidden");
  document.getElementById("studentListView").classList.add("hidden");
  document.getElementById("responseView").classList.add("hidden");
+
  buildClasses();
 }
 
@@ -471,19 +495,23 @@ function teacherLogout(){
 function buildClasses(){
  const grid=document.getElementById("classGrid");
  grid.innerHTML="";
+
  const letters=["A","B","V","D","G","E"];
  document.getElementById("totalStudents").textContent=teacherResponses.length;
 
  let index=0;
+
  for(let grade=1;grade<=11;grade++){
   letters.forEach(letter=>{
    const className=grade+"-"+letter;
    const count=teacherResponses.filter(x=>x.className===className).length;
+
    const button=document.createElement("button");
    button.className="class-card";
    button.style.setProperty("--i",index++);
    button.innerHTML="<div>"+className+"</div><small>"+count+" ta so‘rovnoma</small>";
    button.onclick=()=>openClass(className);
+
    grid.appendChild(button);
   });
  }
@@ -494,6 +522,7 @@ function openClass(className){
  document.getElementById("studentListView").classList.remove("hidden");
  document.getElementById("responseView").classList.add("hidden");
  document.getElementById("selectedClassTitle").textContent=className+" sinf";
+
  const list=document.getElementById("studentList");
  list.innerHTML="";
 
@@ -507,13 +536,16 @@ function openClass(className){
  data.forEach(student=>{
   const card=document.createElement("div");
   card.className="student-card";
+
   const left=document.createElement("div");
   const name=document.createElement("strong");
   name.textContent=student.name;
+
   const date=document.createElement("small");
   date.textContent=student.date;
   date.style.display="block";
   date.style.marginTop="5px";
+
   left.append(name,date);
 
   const right=document.createElement("span");
@@ -542,12 +574,15 @@ function openResponse(id){
  student.answers.forEach((a,i)=>{
   const box=document.createElement("div");
   box.className="answer-box";
+
   const q=document.createElement("div");
   q.className="question-text";
   q.textContent=(i+1)+". "+a.question;
+
   const ans=document.createElement("div");
   ans.className="answer-text";
   ans.textContent=a.answer;
+
   box.append(q,ans);
   area.appendChild(box);
  });
@@ -559,6 +594,7 @@ function backClasses(){
  document.getElementById("classView").classList.remove("hidden");
  buildClasses();
 }
+
 function backStudents(){
  document.getElementById("responseView").classList.add("hidden");
  document.getElementById("studentListView").classList.remove("hidden");
@@ -585,12 +621,14 @@ function resizeBookCanvas(){
  bookCanvas.height=BH*devicePixelRatio;
  bctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
 }
+
 window.addEventListener("resize",resizeBookCanvas);
 resizeBookCanvas();
 
 function randomEmoji(){
  return emojis[Math.floor(Math.random()*emojis.length)];
 }
+
 function newFallingBook(){
  return{
   x:Math.random()*BW,y:-30-Math.random()*BH,
@@ -599,18 +637,25 @@ function newFallingBook(){
   emoji:randomEmoji(),settled:false
  };
 }
+
 for(let i=0;i<22;i++)falling.push(newFallingBook());
 
 function bookTextParticles(){
  textBooks=[];
+
  const temp=document.createElement("canvas");
- temp.width=BW;temp.height=BH;
+ temp.width=BW;
+ temp.height=BH;
+
  const tc=temp.getContext("2d");
  tc.font="bold "+Math.min(BW*.12,55)+"px Arial";
- tc.textAlign="center";tc.textBaseline="middle";
+ tc.textAlign="center";
+ tc.textBaseline="middle";
  tc.fillStyle="#000";
  tc.fillText("13-MAKTAB",BW/2,BH*.48);
+
  const pixels=tc.getImageData(0,0,BW,BH).data;
+
  for(let y=0;y<BH;y+=6){
   for(let x=0;x<BW;x+=6){
    if(pixels[(y*BW+x)*4+3]>120){
@@ -622,68 +667,112 @@ function bookTextParticles(){
   }
  }
 }
+
 function drawFalling(){
  falling.forEach(b=>{
-  bctx.save();bctx.translate(b.x,b.y);bctx.rotate(b.rotation);
-  bctx.font=b.size+"px Arial";bctx.textAlign="center";
-  bctx.fillText(b.emoji,0,0);bctx.restore();
+  bctx.save();
+  bctx.translate(b.x,b.y);
+  bctx.rotate(b.rotation);
+  bctx.font=b.size+"px Arial";
+  bctx.textAlign="center";
+  bctx.fillText(b.emoji,0,0);
+  bctx.restore();
+
   if(!b.settled){
-   b.y+=b.speed;b.rotation+=b.rotSpeed;
+   b.y+=b.speed;
+   b.rotation+=b.rotSpeed;
+
    if(b.y>BH-30){
-    b.y=BH-30;b.settled=true;
+    b.y=BH-30;
+    b.settled=true;
     pile.push({x:b.x,y:b.y,size:b.size,emoji:b.emoji,rotation:b.rotation});
    }
   }
  });
 }
+
 function drawPile(){
  pile.forEach(b=>{
-  bctx.save();bctx.translate(b.x,b.y);bctx.rotate(b.rotation);
-  bctx.font=b.size+"px Arial";bctx.textAlign="center";
-  bctx.fillText(b.emoji,0,0);bctx.restore();
+  bctx.save();
+  bctx.translate(b.x,b.y);
+  bctx.rotate(b.rotation);
+  bctx.font=b.size+"px Arial";
+  bctx.textAlign="center";
+  bctx.fillText(b.emoji,0,0);
+  bctx.restore();
  });
 }
+
 function drawFormingBooks(){
  textBooks.forEach(p=>{
-  p.x+=(p.tx-p.x)*.07;p.y+=(p.ty-p.y)*.07;
+  p.x+=(p.tx-p.x)*.07;
+  p.y+=(p.ty-p.y)*.07;
+
   bctx.globalAlpha=opacity;
-  bctx.font=p.size+"px Arial";bctx.textAlign="center";
+  bctx.font=p.size+"px Arial";
+  bctx.textAlign="center";
   bctx.fillText(p.emoji,p.x,p.y);
  });
+
  bctx.globalAlpha=1;
 }
+
 function bookAnimation(){
  bctx.clearRect(0,0,BW,BH);
  bctx.globalAlpha=1;
 
  if(animationPhase==="fall"){
-  drawFalling();drawPile();
+  drawFalling();
+  drawPile();
+
   if(Date.now()-phaseTime>5000){
-   bookTextParticles();animationPhase="form";phaseTime=Date.now();
+   bookTextParticles();
+   animationPhase="form";
+   phaseTime=Date.now();
   }
  }
+
  if(animationPhase==="form"){
   drawPile();
   opacity=Math.min(1,(Date.now()-phaseTime)/2200);
   drawFormingBooks();
-  if(Date.now()-phaseTime>2200){animationPhase="hold";phaseTime=Date.now();}
+
+  if(Date.now()-phaseTime>2200){
+   animationPhase="hold";
+   phaseTime=Date.now();
+  }
  }
+
  if(animationPhase==="hold"){
-  drawPile();opacity=1;drawFormingBooks();
-  if(Date.now()-phaseTime>10000){animationPhase="fade";phaseTime=Date.now();}
+  drawPile();
+  opacity=1;
+  drawFormingBooks();
+
+  if(Date.now()-phaseTime>10000){
+   animationPhase="fade";
+   phaseTime=Date.now();
+  }
  }
+
  if(animationPhase==="fade"){
   drawPile();
   opacity=Math.max(0,1-(Date.now()-phaseTime)/2500);
   drawFormingBooks();
+
   if(Date.now()-phaseTime>2500){
-   animationPhase="fall";phaseTime=Date.now();
-   falling=[];pile=[];textBooks=[];
+   animationPhase="fall";
+   phaseTime=Date.now();
+   falling=[];
+   pile=[];
+   textBooks=[];
+
    for(let i=0;i<22;i++)falling.push(newFallingBook());
   }
  }
+
  requestAnimationFrame(bookAnimation);
 }
+
 phaseTime=Date.now();
 bookAnimation();
 </script>
