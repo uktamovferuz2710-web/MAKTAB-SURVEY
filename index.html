@@ -703,7 +703,10 @@ groups.className="teacher-groups";
 letters.forEach(letter=>{
 const btn=document.createElement("button");
 btn.className="teacher-group-btn";
-btn.textContent=letter;
+
+/* TUZATILDI: HAR BIR GURUH ALOHIDA TUGMA */
+btn.textContent=grade+"-"+letter;
+
 btn.onclick=()=>selectTeacherGroup(grade,letter);
 groups.appendChild(btn);
 });
