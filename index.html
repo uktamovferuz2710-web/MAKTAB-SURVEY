@@ -75,10 +75,59 @@ width:100%;max-width:600px;text-align:center
 .modal-box h1{margin-bottom:15px;color:#2563eb}
 .modal-box p{margin:12px 0;line-height:1.6}
 #teacherDetails{white-space:pre-wrap;line-height:1.7}
+
+/* O‘QITUVCHI PANELI — 11 SINF, 66 GURUH */
+.teacher-class-row{
+border:1px solid #dbe3ef;
+border-radius:14px;
+padding:15px;
+margin:14px 0;
+background:#f8fafc;
+}
+.teacher-class-title{
+font-size:18px;
+font-weight:bold;
+color:#1d4ed8;
+margin-bottom:12px;
+}
+.teacher-groups{
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:8px;
+}
+.teacher-group-btn{
+background:white;
+border:1px solid #dbe3ef;
+color:#1e293b;
+padding:12px 5px;
+border-radius:10px;
+transition:.2s;
+}
+.teacher-group-btn:hover{
+background:#2563eb;
+color:white;
+transform:translateY(-2px);
+}
+.teacher-all-btn{
+background:#16a34a;
+color:white;
+width:100%;
+margin-bottom:18px;
+}
+.teacher-selected-title{
+background:#dbeafe;
+padding:15px;
+border-radius:12px;
+margin:15px 0;
+color:#1d4ed8;
+font-weight:bold;
+}
 @media(max-width:600px){
 .options{grid-template-columns:1fr}
 .container{padding:10px}
 .card{padding:18px}
+.teacher-groups{grid-template-columns:repeat(3,1fr)}
+.teacher-class-row{padding:12px}
 }
 </style>
 </head>
@@ -157,40 +206,14 @@ width:100%;max-width:600px;text-align:center
 <div id="teacherResults" class="card hidden">
 <h2 id="resultsTitle"></h2>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0">
-<select id="teacherGradeFilter">
-<option value="">Barcha sinflar</option>
-<option value="1">1-sinf</option>
-<option value="2">2-sinf</option>
-<option value="3">3-sinf</option>
-<option value="4">4-sinf</option>
-<option value="5">5-sinf</option>
-<option value="6">6-sinf</option>
-<option value="7">7-sinf</option>
-<option value="8">8-sinf</option>
-<option value="9">9-sinf</option>
-<option value="10">10-sinf</option>
-<option value="11">11-sinf</option>
-</select>
+<!-- 11 SINFLAR VA 66 GURUH -->
+<div id="teacherGroupsPanel"></div>
 
-<select id="teacherLetterFilter">
-<option value="">Barcha guruhlar</option>
-<option value="A">A</option>
-<option value="B">B</option>
-<option value="V">V</option>
-<option value="D">D</option>
-<option value="G">G</option>
-<option value="E">E</option>
-</select>
-</div>
-
-<button class="primary" onclick="filterTeacherResults()" style="width:100%;margin-bottom:15px">
-Guruhni ko‘rsatish
+<button class="teacher-all-btn" onclick="showAllTeacherResults()">
+📋 Barcha natijalar
 </button>
 
-<button class="secondary" onclick="resetTeacherFilter()" style="width:100%;margin-bottom:15px">
-Barcha natijalar
-</button>
+<div id="teacherSelectedTitle" class="hidden teacher-selected-title"></div>
 
 <div id="resultsList"></div>
 </div>
@@ -651,33 +674,81 @@ alert(t().error);
 }
 }
 
-/* O‘QITUVCHI NATIJALARI: 11 SINF, 66 GURUH FILTRI */
+/* 11 SINFLAR VA 66 GURUH */
 
 function showResults(data){
 window.teacherData=data||[];
-filterTeacherResults();
+renderTeacherGroups();
+showAllTeacherResults();
 }
 
-function filterTeacherResults(){
+function renderTeacherGroups(){
+const panel=document.getElementById("teacherGroupsPanel");
+panel.innerHTML="";
+
+for(let grade=1;grade<=11;grade++){
+
+const row=document.createElement("div");
+row.className="teacher-class-row";
+
+const title=document.createElement("div");
+title.className="teacher-class-title";
+title.textContent=grade+"-sinf";
+
+row.appendChild(title);
+
+const groups=document.createElement("div");
+groups.className="teacher-groups";
+
+letters.forEach(letter=>{
+const btn=document.createElement("button");
+btn.className="teacher-group-btn";
+btn.textContent=letter;
+btn.onclick=()=>selectTeacherGroup(grade,letter);
+groups.appendChild(btn);
+});
+
+row.appendChild(groups);
+panel.appendChild(row);
+}
+}
+
+function selectTeacherGroup(grade,letter){
+
 const data=window.teacherData||[];
 
-const grade=document.getElementById("teacherGradeFilter").value;
-const letter=document.getElementById("teacherLetterFilter").value;
+const filtered=data.filter(r=>
+String(r.grade)===String(grade)&&
+String(r.class_letter)===String(letter)
+);
 
-const filtered=data.filter(r=>{
-return (!grade||String(r.grade)===grade)&&
-(!letter||String(r.class_letter)===letter);
-});
+const title=document.getElementById("teacherSelectedTitle");
+title.textContent=grade+"-sinf "+letter+" guruhi";
+title.classList.remove("hidden");
+
+renderTeacherResponses(filtered);
+}
+
+function showAllTeacherResults(){
+
+const title=document.getElementById("teacherSelectedTitle");
+title.textContent=lang==="uz"?"Barcha o‘quvchilar natijalari":"Результаты всех учеников";
+title.classList.remove("hidden");
+
+renderTeacherResponses(window.teacherData||[]);
+}
+
+function renderTeacherResponses(data){
 
 const list=document.getElementById("resultsList");
 list.innerHTML="";
 
-if(!filtered.length){
+if(!data.length){
 list.textContent=t().noResults;
 return;
 }
 
-filtered.forEach((r,i)=>{
+data.forEach((r,i)=>{
 const div=document.createElement("div");
 div.className="teacher-response";
 
@@ -694,12 +765,6 @@ showDetailFiltered(r);
 
 list.appendChild(div);
 });
-}
-
-function resetTeacherFilter(){
-document.getElementById("teacherGradeFilter").value="";
-document.getElementById("teacherLetterFilter").value="";
-filterTeacherResults();
 }
 
 function showDetailFiltered(r){
