@@ -3,778 +3,662 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <title>13-MAKTAB | So‘rovnoma</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f4f8ff;color:#1e293b;min-height:100vh}
-button,input,select,textarea{font-family:inherit}
-button{cursor:pointer}
-header{background:white;border-bottom:1px solid #e2e8f0;padding:17px 20px;position:sticky;top:0;z-index:20}
-.header-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:24px;font-weight:900;color:#2563eb;letter-spacing:1px}
-.nav{display:flex;gap:10px;flex-wrap:wrap}
-.nav button{border:0;border-radius:12px;padding:11px 16px;font-weight:bold;transition:.25s}
-.nav button:hover{transform:translateY(-2px)}
-.student-btn{background:#2563eb;color:white}
-.teacher-btn{background:#e0edff;color:#1d4ed8}
-main{max-width:1050px;margin:25px auto;padding:0 12px}
-.panel{background:white;border:1px solid #e2e8f0;border-radius:22px;padding:25px;box-shadow:0 8px 30px rgba(15,23,42,.05)}
-.hidden{display:none!important}
-h2{font-size:24px;margin-bottom:12px}
-h3{line-height:1.5}
-.subtitle{color:#64748b;line-height:1.6;margin-bottom:20px}
-.field{margin-bottom:18px}
-.field label{display:block;font-weight:bold;margin-bottom:8px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:12px;background:white;color:#1e293b;outline:none;font-size:15px;transition:.25s}
-input:focus,select:focus,textarea:focus{border-color:#3b82f6;box-shadow:0 0 0 3px #dbeafe}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.progress-info{display:flex;justify-content:space-between;color:#64748b;font-size:13px;margin:20px 0 8px}
-.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden}
-.progress-fill{width:0;height:100%;background:#2563eb;transition:width .3s}
-.question{border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin:17px 0;background:white}
-.question h3{font-size:16px;margin-bottom:13px}
-.options{display:grid;gap:10px}
-.option{display:flex;align-items:center;gap:12px;border:1px solid #e2e8f0;border-radius:12px;padding:13px;transition:.25s;background:white}
-.option:hover{border-color:#93c5fd;background:#f8fbff}
-.option input{width:18px;height:18px;accent-color:#2563eb;flex-shrink:0}
-.option:has(input:checked){border-color:#3b82f6;background:#eff6ff;box-shadow:0 3px 12px rgba(37,99,235,.12);animation:answerPop .35s ease}
-.option:has(input:checked)::after{content:"✓";color:#2563eb;font-size:19px;font-weight:bold;margin-left:auto;animation:checkPop .3s ease}
-@keyframes answerPop{0%{transform:scale(.97)}65%{transform:scale(1.02)}100%{transform:scale(1)}}
-@keyframes checkPop{0%{transform:scale(0) rotate(-35deg)}100%{transform:scale(1) rotate(0)}}
-textarea{min-height:110px;resize:vertical}
-.btn{border:0;padding:13px 19px;border-radius:12px;font-weight:bold;transition:.25s}
-.btn:hover{transform:translateY(-2px)}
-.blue{background:#2563eb;color:white}
-.gray{background:#e2e8f0;color:#334155}
-.green{background:#dcfce7;color:#166534}
-.red{background:#fee2e2;color:#b91c1c}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.notice{display:none;padding:14px;border-radius:12px;background:#fef2f2;color:#b91c1c;margin:15px 0}
-.book-stage{margin-top:30px;border:1px solid #bfdbfe;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#eff6ff,#dbeafe);position:relative;height:260px;isolation:isolate}
-.stage-title{position:absolute;top:15px;left:0;right:0;text-align:center;color:#64748b;font-size:13px;z-index:2}
-#bookCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.book-stage-caption{text-align:center;color:#64748b;font-size:13px;margin-top:10px}
-.login-panel{max-width:460px;margin:30px auto;text-align:center}
-.login-panel .field{text-align:left;margin-top:22px}
-.teacher-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.teacher-heading p{color:#64748b;margin-top:5px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
-.stat{background:linear-gradient(135deg,#eff6ff,#f0f9ff);border:1px solid #dbeafe;border-radius:16px;padding:17px;text-align:center}
-.stat strong{font-size:26px;color:#2563eb;display:block}
-.stat span{font-size:13px;color:#64748b}
-.class-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.class-card{border:1px solid #dbeafe;background:linear-gradient(145deg,#fff,#eff6ff);color:#1e40af;border-radius:17px;padding:19px 12px;text-align:center;font-weight:bold;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;animation:cardFloat 4s ease-in-out infinite;animation-delay:calc(var(--i)*.07s)}
-.class-card:nth-child(3n){background:linear-gradient(145deg,#fff,#f0fdf4);border-color:#bbf7d0;color:#166534}
-.class-card:nth-child(4n){background:linear-gradient(145deg,#fff,#fff7ed);border-color:#fed7aa;color:#9a3412}
-.class-card:hover{transform:translateY(-7px) scale(1.03)!important;box-shadow:0 12px 25px rgba(59,130,246,.15)}
-.class-card:active{transform:scale(.96)!important}
-.class-card small{display:block;margin-top:8px;font-weight:normal;color:#64748b;font-size:12px}
-@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.student-list{display:grid;gap:10px;margin-top:15px}
-.student-card{border:1px solid #e2e8f0;background:white;padding:15px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;transition:.25s}
-.student-card:hover{background:#eff6ff;border-color:#93c5fd;transform:translateX(4px)}
-.student-card small{color:#64748b}
-.answer-box{border:1px solid #e2e8f0;border-radius:14px;padding:16px;margin:12px 0}
-.answer-box .question-text{color:#64748b;font-size:13px;margin-bottom:9px}
-.answer-box .answer-text{font-weight:bold;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.back-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.empty{text-align:center;color:#64748b;padding:30px 10px}
-footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
-@media(max-width:700px){
- .class-grid{grid-template-columns:repeat(3,1fr)}
- .stats{grid-template-columns:1fr}
- .form-grid{grid-template-columns:1fr}
- .panel{padding:18px}
- .logo{font-size:20px}
+body{
+font-family:Arial,sans-serif;
+background:#f4f8ff;color:#1e293b;
 }
-@media(max-width:400px){.class-grid{grid-template-columns:repeat(2,1fr)}}
+header{
+background:#fff;padding:18px;
+display:flex;justify-content:space-between;
+align-items:center;flex-wrap:wrap;gap:10px;
+box-shadow:0 2px 10px #00000010;
+}
+.logo{font-size:23px;font-weight:bold;color:#2563eb}
+button{
+border:0;border-radius:10px;padding:12px 18px;
+cursor:pointer;font-size:15px;font-weight:bold;
+}
+.primary{background:#2563eb;color:white}
+.secondary{background:#e2e8f0;color:#1e293b}
+.lang button{padding:8px 12px}
+.container{max-width:900px;margin:25px auto;padding:15px}
+.card{
+background:white;padding:25px;border-radius:18px;
+box-shadow:0 5px 20px #00000008;margin-bottom:20px;
+}
+input,textarea,select{
+width:100%;padding:12px;margin-top:8px;
+border:1px solid #dbe3ef;border-radius:10px;
+font-size:16px;background:#fff;
+}
+textarea{min-height:100px;resize:vertical}
+.field{margin:18px 0}
+.field label{font-weight:bold}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.option{
+border:1px solid #e2e8f0;padding:12px;
+border-radius:12px;display:flex;gap:10px;
+align-items:center;cursor:pointer;
+}
+.option input{width:auto;margin:0}
+.progress{
+width:100%;height:10px;background:#e2e8f0;
+border-radius:20px;overflow:hidden;margin:15px 0;
+}
+.progress div{height:100%;background:#2563eb;width:0;transition:.3s}
+#timer{
+position:sticky;top:0;z-index:10;
+background:#dbeafe;color:#1d4ed8;
+padding:13px;text-align:center;font-size:20px;
+font-weight:bold;border-radius:12px;margin-bottom:15px;
+}
+#timer.warning{background:#fff7ed;color:#c2410c}
+.hidden{display:none!important}
+.question-number{color:#2563eb;font-weight:bold;margin-bottom:8px}
+footer{text-align:center;padding:25px;color:#64748b}
+.teacher-response{
+border:1px solid #e2e8f0;padding:15px;
+border-radius:12px;margin:12px 0;
+}
+.modal{
+position:fixed;inset:0;background:#0f172acc;
+z-index:100;display:flex;align-items:center;
+justify-content:center;padding:20px;
+}
+.modal-box{
+background:white;padding:30px;border-radius:20px;
+width:100%;max-width:600px;text-align:center;
+}
+.modal-box h1{margin-bottom:15px;color:#2563eb}
+.modal-box p{margin:12px 0;line-height:1.6}
+#teacherDetails{white-space:pre-wrap;line-height:1.7}
+@media(max-width:600px){
+.options{grid-template-columns:1fr}
+.container{padding:10px}
+.card{padding:18px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="header-inner">
 <div class="logo">13-MAKTAB</div>
-<nav class="nav">
-<button class="student-btn" onclick="showStudent()">O‘quvchilar</button>
-<button class="teacher-btn" onclick="showTeacher()">O‘qituvchilar</button>
-</nav>
+<div class="lang">
+<button class="secondary" onclick="setLang('uz')">🇺🇿 UZ</button>
+<button class="secondary" onclick="setLang('ru')">🇷🇺 RU</button>
 </div>
 </header>
 
-<main>
+<div class="container">
 
-<section id="studentSection" class="panel">
-<div id="surveyView">
-<h2>O‘quvchilar so‘rovnomasi</h2>
-<p class="subtitle">13-maktab o‘quvchilari uchun qiziqishlar, qobiliyatlar va kelajakdagi kasblarni o‘rganish so‘rovnomasi.</p>
+<div id="startPage" class="card">
+<h1 id="startTitle">So‘rovnoma</h1>
+<p id="startDescription" style="margin-top:15px;line-height:1.7">
+Ushbu so‘rovnoma sizning qiziqishlaringiz,
+qobiliyatlaringiz va kelajakdagi kasbingizni
+aniqlashga yordam beradi.
+</p>
 
-<div class="form-grid">
 <div class="field">
-<label for="fullname">Ism va familiya</label>
-<input id="fullname" placeholder="Ism Familiya" autocomplete="off">
+<label id="nameLabel">Ism va familiya</label>
+<input id="studentName" placeholder="Ism va familiyangiz">
 </div>
+
 <div class="field">
-<label for="grade">Sinf</label>
+<label id="gradeLabel">Sinf</label>
 <select id="grade">
 <option value="">Sinfni tanlang</option>
-<option>1</option><option>2</option><option>3</option>
-<option>4</option><option>5</option><option>6</option>
-<option>7</option><option>8</option><option>9</option>
-<option>10</option><option>11</option>
 </select>
-</div>
 </div>
 
 <div class="field">
-<label for="letter">Sinf harfi</label>
-<select id="letter">
+<label id="classLabel">Sinf harfi</label>
+<select id="classLetter">
 <option value="">Sinf harfini tanlang</option>
-<option>A</option><option>B</option><option>V</option>
-<option>D</option><option>G</option><option>E</option>
 </select>
 </div>
 
-<div class="progress-info">
-<span>So‘rovnoma progressi</span>
-<span id="progressText">0 / 15</span>
+<button class="primary" onclick="startSurvey()" id="startBtn">
+So‘rovnomani boshlash
+</button>
 </div>
-<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+<div id="surveyPage" class="hidden">
+
+<div id="timer">35:00</div>
+
+<div class="card">
+<h2 id="surveyTitle">13-MAKTAB SO‘ROVNOMASI</h2>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="progressText">0 / 15</p>
+</div>
+
 <div id="questions"></div>
 
-<div class="btn-row">
-<button class="btn blue" id="submitButton" onclick="submitSurvey()">So‘rovnomani yakunlash</button>
-<button class="btn gray" onclick="clearSurvey()">Tozalash</button>
+<div class="card">
+<button class="primary" style="width:100%" onclick="submitSurvey()" id="submitBtn">
+So‘rovnomani yuborish
+</button>
 </div>
-<div id="studentNotice" class="notice"></div>
-
-<div class="book-stage" id="bookStage">
-<div class="stage-title">13-MAKTAB</div>
-<canvas id="bookCanvas"></canvas>
-</div>
-<p class="book-stage-caption">Kitoblar harakati va 13-MAKTAB animatsiyasi</p>
 </div>
 
-<div id="studentSuccess" class="hidden" style="text-align:center;padding:30px">
-<h2 style="color:#16a34a">✓ So‘rovnoma yakunlandi</h2>
-<p class="subtitle">Javoblaringiz muvaffaqiyatli saqlandi. Rahmat!</p>
-<button class="btn blue" onclick="newSurvey()">Yangi so‘rovnoma</button>
+<div id="successPage" class="card hidden">
+<h1 id="successTitle">Rahmat!</h1>
+<p id="successText" style="margin-top:15px">
+So‘rovnomangiz muvaffaqiyatli yuborildi.
+</p>
 </div>
-</section>
 
-<section id="teacherSection" class="panel hidden">
-<div id="teacherLogin" class="login-panel">
-<div style="font-size:50px;margin-bottom:12px">🔐</div>
-<h2>O‘qituvchilar bo‘limi</h2>
-<p class="subtitle">13-maktab o‘qituvchilari uchun</p>
+<div id="teacherPage" class="hidden">
+<div class="card">
+<h2 id="teacherTitle">O‘qituvchi paneli</h2>
 <div class="field">
-<label for="teacherCode">Kirish paroli</label>
-<input id="teacherCode" type="password" placeholder="Parolni kiriting">
+<label id="teacherPasswordLabel">Parol</label>
+<input id="teacherPassword" type="password">
 </div>
-<div id="loginNotice" class="notice"></div>
-<button class="btn blue" style="width:100%" onclick="teacherLogin()">Kirish</button>
-</div>
-
-<div id="teacherDashboard" class="hidden">
-<div id="classView">
-<div class="teacher-heading">
-<div><h2>O‘qituvchilar paneli</h2><p>Kerakli sinfni tanlang</p></div>
-<button class="btn gray" onclick="teacherLogout()">Chiqish</button>
-</div>
-<div class="stats">
-<div class="stat"><strong id="totalStudents">0</strong><span>Jami so‘rovnomalar</span></div>
-<div class="stat"><strong>11</strong><span>Sinflar</span></div>
-<div class="stat"><strong>66</strong><span>Sinf guruhlari</span></div>
-</div>
-<div class="class-grid" id="classGrid"></div>
+<button class="primary" onclick="teacherLogin()" id="teacherLoginBtn">
+Kirish
+</button>
 </div>
 
-<div id="studentListView" class="hidden">
-<div class="back-row">
-<button class="btn gray" onclick="backClasses()">← Sinflarga</button>
-<button class="btn gray" onclick="teacherLogout()">Chiqish</button>
-</div>
-<h2 id="selectedClassTitle"></h2>
-<p class="subtitle">So‘rovnomani to‘ldirgan o‘quvchilar</p>
-<div id="studentList" class="student-list"></div>
+<div id="teacherResults" class="card hidden">
+<h2 id="resultsTitle">Natijalar</h2>
+<div id="resultsList"></div>
 </div>
 
-<div id="responseView" class="hidden">
-<div class="back-row">
-<button class="btn gray" onclick="backStudents()">← O‘quvchilar</button>
-<button class="btn gray" onclick="teacherLogout()">Chiqish</button>
-</div>
-<h2 id="responseName"></h2>
-<p class="subtitle" id="responseClass"></p>
-<div id="responseAnswers"></div>
+<div id="teacherDetailPage" class="card hidden">
+<button class="secondary" onclick="backToResults()" id="backBtn">
+← Orqaga
+</button>
+<h2 id="detailTitle" style="margin:20px 0">O‘quvchi javoblari</h2>
+<div id="teacherDetails"></div>
 </div>
 </div>
-</section>
-</main>
 
-<footer>13-MAKTAB | O‘quvchilar so‘rovnomasi</footer>
+</div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer>13-MAKTAB | So‘rovnoma</footer>
+
+<div id="specialScreen" class="modal hidden">
+<div class="modal-box">
+<h1 id="specialTitle">Yakunlash vaqti!</h1>
+<p id="specialText">
+So‘rovnomani yakunlashga 10 daqiqa qoldi.
+Javoblaringizni tekshirib, yuborishga tayyorlaning.
+</p>
+<h2 id="specialTimer">10:00</h2>
+<button class="primary" onclick="closeSpecial()" id="specialBtn">
+Davom etish
+</button>
+</div>
+</div>
+
+<div id="timeOverScreen" class="modal hidden">
+<div class="modal-box">
+<h1 id="timeOverTitle">Vaqt tugadi</h1>
+<p id="timeOverText">
+So‘rovnoma uchun ajratilgan vaqt tugadi.
+</p>
+</div>
+</div>
+
 <script>
-/* SUPABASE */
 const SUPABASE_URL="https://wuerzhzrosuwtswyumfz.supabase.co";
 const SUPABASE_KEY="sb_publishable_DkB_tM5it09PxtTvKeAiCg_fY4KV-_s";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-/* SOZLAMALAR */
-const TEACHER_PASSWORD="13maktab";
-let teacherResponses=[];
+let lang="uz";
+let started=false;
+let submitted=false;
+let remaining=35*60;
+let timerInterval=null;
+let specialShown=false;
+let answers={};
 
-/* 15 TA YANGI SAVOL */
-const questions=[
-["Maktabda qaysi fanlarni o‘rganish sizga ko‘proq yoqadi?","checkbox",["Matematika","Informatika","Fizika","Kimyo","Biologiya","Tarix","Geografiya","Ona tili","Adabiyot","Ingliz tili","Rus tili","Jismoniy tarbiya","Boshqa"]],
-["Bo‘sh vaqtingizda nimalar bilan shug‘ullanishni yoqtirasiz?","checkbox",["Kitob o‘qish","Sport","Kompyuter va texnologiyalar","Rasm chizish","Musiqa","O‘yinlar","Do‘stlar bilan vaqt o‘tkazish","Video va filmlar","Boshqa"]],
-["O‘zingizda qaysi qobiliyat kuchliroq deb o‘ylaysiz?","checkbox",["Ijodkorlik","Mantiqiy fikrlash","Muloqot","Yetakchilik","Texnik qobiliyat","Sport","Muammolarni hal qilish","Boshqa"]],
-["Yangi narsalarni o‘rganishning qaysi usuli sizga ko‘proq yoqadi?","checkbox",["Video orqali","Kitob orqali","Amaliy mashq orqali","O‘qituvchi tushuntirishi orqali","Guruhda ishlash orqali","Mustaqil o‘rganish orqali"]],
-["Quyidagi sohalardan qaysi biri sizga eng qulay?","checkbox",["Texnologiya","Tibbiyot","Ta’lim","Biznes","San’at","Sport","Muhandislik","Tabiat va ekologiya","Huquq","Boshqa"]],
-["Kelajakda qaysi kasb yoki kasblarga qiziqasiz? (3 ta kasb yozing)","text3",[]],
-["Bu kasblarga qiziqishingizga nima sabab bo‘lgan?","text",[]],
-["Kelajakda ko‘proq qanday ishni bajarishni xohlaysiz?","text",[]],
-["Qaysi to‘garak yoki klub sizni ko‘proq qiziqtiradi?","text",[]],
-["Maktabda yangi to‘garak ochilsa, qaysi yo‘nalishda bo‘lishini xohlardingiz?","text",[]],
-["O‘zingizni kelajakda qanday inson sifatida tasavvur qilasiz?","text",[]],
-["Sizga kasb tanlashda kimning maslahati ko‘proq ta’sir qiladi?","checkbox",["Ota-onam","O‘qituvchim","Do‘stlarim","Aka-opam","Internet","O‘zim","Boshqa"]],
-["Kelajakdagi kasbingiz haqida ko‘proq ma’lumot olishni xohlaysizmi?","radio",["Ha","Yo‘q"]],
-["Siz maktab hayotini yaxshilash uchun qanday yangi g‘oya yoki tashabbus taklif qilgan bo‘lardingiz?","text",[]],
-["O‘zingiz haqingizda biz bilishimiz kerak deb hisoblagan boshqa qiziqishingiz, qobiliyatingiz yoki orzularingiz bormi?","text",[]]
-];
+const letters=["A","B","V","D","G","E"];
 
-/* SAVOLLARNI CHIZISH */
-const qbox=document.getElementById("questions");
+const translations={
+uz:{
+startTitle:"So‘rovnoma",
+startDescription:"Ushbu so‘rovnoma sizning qiziqishlaringiz, qobiliyatlaringiz va kelajakdagi kasbingizni aniqlashga yordam beradi.",
+name:"Ism va familiya",
+grade:"Sinf",
+classLetter:"Sinf harfi",
+selectGrade:"Sinfni tanlang",
+selectLetter:"Sinf harfini tanlang",
+start:"So‘rovnomani boshlash",
+surveyTitle:"13-MAKTAB SO‘ROVNOMASI",
+submit:"So‘rovnomani yuborish",
+success:"Rahmat!",
+successText:"So‘rovnomangiz muvaffaqiyatli yuborildi.",
+teacher:"O‘qituvchi paneli",
+password:"Parol",
+login:"Kirish",
+results:"Natijalar",
+back:"← Orqaga",
+detail:"O‘quvchi javoblari",
+specialTitle:"Yakunlash vaqti!",
+specialText:"So‘rovnomani yakunlashga 10 daqiqa qoldi. Javoblaringizni tekshirib, yuborishga tayyorlaning.",
+specialBtn:"Davom etish",
+overTitle:"Vaqt tugadi",
+overText:"So‘rovnoma uchun ajratilgan vaqt tugadi.",
+required:"Barcha majburiy maydonlarni to‘ldiring.",
+error:"Xatolik yuz berdi. Qayta urinib ko‘ring.",
+sending:"Yuborilmoqda...",
+noResults:"Hozircha natijalar yo‘q.",
+student:"O‘quvchi",
+progress:"Savollar",
+minutes:"Qolgan vaqt",
+questions:[
+{q:"Maktabda qaysi fanlarni o‘rganish sizga ko‘proq yoqadi?",o:["Matematika","Informatika","Fizika","Kimyo","Biologiya","Tarix","Geografiya","Ona tili","Adabiyot","Ingliz tili","Rus tili","Jismoniy tarbiya","Boshqa"]},
+{q:"Bo‘sh vaqtingizda nimalar bilan shug‘ullanishni yoqtirasiz?",o:["Kitob o‘qish","Sport","Kompyuter va texnologiyalar","Rasm chizish","Musiqa","O‘yinlar","Do‘stlar bilan suhbat","Boshqa"]},
+{q:"O‘zingizda qaysi qobiliyat kuchliroq deb o‘ylaysiz?",o:["Mantiqiy fikrlash","Ijodkorlik","Muloqot","Yetakchilik","Muammolarni hal qilish","Texnik qobiliyat","Tashkilotchilik","Boshqa"]},
+{q:"Yangi narsalarni o‘rganishning qaysi usuli sizga ko‘proq yoqadi?",o:["Kitob orqali","Video orqali","Amaliy mashq","Ustoz tushuntirishi","Internet orqali","Guruh bilan ishlash"]},
+{q:"Quyidagi sohalardan qaysi biri sizga eng qulay?",o:["IT va texnologiya","Tibbiyot","Ta’lim","Biznes","Muhandislik","San’at","Sport","Huquq","Boshqa"]},
+{q:"Kelajakda qaysi kasb yoki kasblarga qiziqasiz? (3 ta kasb yozing)",type:"three"},
+{q:"Bu kasblarga qiziqishingizga nima sabab bo‘lgan?",type:"text"},
+{q:"Kelajakda ko‘proq qanday ishni bajarishni xohlaysiz?",type:"text"},
+{q:"Qaysi to‘garak yoki klub sizni ko‘proq qiziqtiradi?",type:"text"},
+{q:"Maktabda yangi to‘garak ochilsa, qaysi yo‘nalishda bo‘lishini xohlardingiz?",type:"text"},
+{q:"O‘zingizni kelajakda qanday inson sifatida tasavvur qilasiz?",type:"text"},
+{q:"Sizga kasb tanlashda kimning maslahati ko‘proq ta’sir qiladi?",o:["Ota-onam","O‘qituvchilar","Do‘stlarim","Internet","O‘zim","Boshqa"]},
+{q:"Kelajakdagi kasbingiz haqida ko‘proq ma’lumot olishni xohlaysizmi?",o:["Ha","Yo‘q"],type:"radio"},
+{q:"Siz maktab hayotini yaxshilash uchun qanday yangi g‘oya yoki tashabbus taklif qilgan bo‘lardingiz?",type:"text"},
+{q:"O‘zingiz haqingizda biz bilishimiz kerak deb hisoblagan boshqa qiziqishingiz, qobiliyatingiz yoki orzularingiz bormi?",type:"text"}
+]
+},
 
-questions.forEach((q,i)=>{
- const div=document.createElement("div");
- div.className="question";
+ru:{
+startTitle:"Анкета",
+startDescription:"Эта анкета поможет определить ваши интересы, способности и будущую профессию.",
+name:"Имя и фамилия",
+grade:"Класс",
+classLetter:"Буква класса",
+selectGrade:"Выберите класс",
+selectLetter:"Выберите букву класса",
+start:"Начать анкету",
+surveyTitle:"АНКЕТА 13-ШКОЛЫ",
+submit:"Отправить анкету",
+success:"Спасибо!",
+successText:"Ваша анкета успешно отправлена.",
+teacher:"Панель учителя",
+password:"Пароль",
+login:"Войти",
+results:"Результаты",
+back:"← Назад",
+detail:"Ответы ученика",
+specialTitle:"Время завершения!",
+specialText:"До завершения анкеты осталось 10 минут. Проверьте ответы и подготовьтесь к отправке.",
+specialBtn:"Продолжить",
+overTitle:"Время истекло",
+overText:"Время, выделенное на анкету, закончилось.",
+required:"Заполните все обязательные поля.",
+error:"Произошла ошибка. Попробуйте ещё раз.",
+sending:"Отправка...",
+noResults:"Пока нет результатов.",
+student:"Ученик",
+progress:"Вопросы",
+minutes:"Осталось времени",
+questions:[
+{q:"Какие школьные предметы вам больше всего нравятся?",o:["Математика","Информатика","Физика","Химия","Биология","История","География","Родной язык","Литература","Английский язык","Русский язык","Физкультура","Другое"]},
+{q:"Чем вы любите заниматься в свободное время?",o:["Читать книги","Спорт","Компьютеры и технологии","Рисование","Музыка","Игры","Общение с друзьями","Другое"]},
+{q:"Какую способность вы считаете наиболее развитой у себя?",o:["Логическое мышление","Творчество","Общение","Лидерство","Решение проблем","Технические способности","Организаторские способности","Другое"]},
+{q:"Какой способ изучения нового вам больше нравится?",o:["По книгам","По видео","Практические упражнения","Объяснение учителя","Через интернет","Работа в группе"]},
+{q:"Какая из следующих сфер вам наиболее интересна?",o:["IT и технологии","Медицина","Образование","Бизнес","Инженерия","Искусство","Спорт","Право","Другое"]},
+{q:"Какие профессии вас интересуют в будущем? (Напишите 3 профессии)",type:"three"},
+{q:"Почему вас заинтересовали эти профессии?",type:"text"},
+{q:"Какой вид работы вы хотели бы выполнять в будущем?",type:"text"},
+{q:"Какой кружок или клуб вас больше всего интересует?",type:"text"},
+{q:"Если бы в школе открыли новый кружок, в каком направлении вы хотели бы его видеть?",type:"text"},
+{q:"Каким человеком вы представляете себя в будущем?",type:"text"},
+{q:"Чей совет больше влияет на ваш выбор профессии?",o:["Родителей","Учителей","Друзей","Интернет","Мой собственный выбор","Другое"]},
+{q:"Хотите ли вы получить больше информации о будущей профессии?",o:["Да","Нет"],type:"radio"},
+{q:"Какую новую идею или инициативу вы предложили бы для улучшения школьной жизни?",type:"text"},
+{q:"Есть ли другие интересы, способности или мечты, о которых вы хотели бы рассказать?",type:"text"}
+]
+}
+};
 
- const h=document.createElement("h3");
- h.textContent=(i+1)+". "+q[0];
- div.appendChild(h);
+function t(){return translations[lang]}
 
- if(q[1]==="radio"||q[1]==="checkbox"){
-  const opts=document.createElement("div");
-  opts.className="options";
+function setLang(l){
+lang=l;
+document.documentElement.lang=l;
+updateStatic();
+renderQuestions();
+}
 
-  q[2].forEach(option=>{
-   const label=document.createElement("label");
-   label.className="option";
+function updateStatic(){
+const x=t();
+document.getElementById("startTitle").textContent=x.startTitle;
+document.getElementById("startDescription").textContent=x.startDescription;
+document.getElementById("nameLabel").textContent=x.name;
+document.getElementById("gradeLabel").textContent=x.grade;
+document.getElementById("classLabel").textContent=x.classLetter;
+document.getElementById("startBtn").textContent=x.start;
+document.getElementById("surveyTitle").textContent=x.surveyTitle;
+document.getElementById("submitBtn").textContent=x.submit;
+document.getElementById("successTitle").textContent=x.success;
+document.getElementById("successText").textContent=x.successText;
+document.getElementById("teacherTitle").textContent=x.teacher;
+document.getElementById("teacherPasswordLabel").textContent=x.password;
+document.getElementById("teacherLoginBtn").textContent=x.login;
+document.getElementById("resultsTitle").textContent=x.results;
+document.getElementById("backBtn").textContent=x.back;
+document.getElementById("detailTitle").textContent=x.detail;
+document.getElementById("specialTitle").textContent=x.specialTitle;
+document.getElementById("specialText").textContent=x.specialText;
+document.getElementById("specialBtn").textContent=x.specialBtn;
+document.getElementById("timeOverTitle").textContent=x.overTitle;
+document.getElementById("timeOverText").textContent=x.overText;
 
-   const input=document.createElement("input");
-   input.type=q[1];
-   input.name="q"+i;
-   input.value=option;
-   input.addEventListener("change",updateProgress);
+const grade=document.getElementById("grade");
+const letter=document.getElementById("classLetter");
+grade.innerHTML=`<option value="">${x.selectGrade}</option>`;
+for(let i=1;i<=11;i++){
+grade.innerHTML+=`<option value="${i}">${i}</option>`;
+}
+letter.innerHTML=`<option value="">${x.selectLetter}</option>`;
+letters.forEach(v=>letter.innerHTML+=`<option value="${v}">${v}</option>`);
+}
 
-   const span=document.createElement("span");
-   span.textContent=option;
+function renderQuestions(){
+const list=document.getElementById("questions");
+list.innerHTML="";
+t().questions.forEach((q,i)=>{
+const card=document.createElement("div");
+card.className="card";
+card.id="question"+i;
 
-   label.append(input,span);
-   opts.appendChild(label);
-  });
+let html=`<div class="question-number">${i+1} / 15</div>
+<label style="font-weight:bold">${q.q}</label>`;
 
-  div.appendChild(opts);
- }
- else if(q[1]==="text3"){
-  for(let j=0;j<3;j++){
-   const textarea=document.createElement("textarea");
-   textarea.name="q"+i;
-   textarea.placeholder=(j+1)+"-kasbni yozing";
-   textarea.style.marginBottom="10px";
-   textarea.addEventListener("input",updateProgress);
-   div.appendChild(textarea);
-  }
- }
- else{
-  const textarea=document.createElement("textarea");
-  textarea.name="q"+i;
-  textarea.placeholder="Javobingizni yozing...";
-  textarea.addEventListener("input",updateProgress);
-  div.appendChild(textarea);
- }
-
- qbox.appendChild(div);
+if(q.type==="three"){
+html+=`
+<div class="field"><input id="q${i}_0" placeholder="${lang==='uz'?'1-kasb':'1-я профессия'}"></div>
+<div class="field"><input id="q${i}_1" placeholder="${lang==='uz'?'2-kasb':'2-я профессия'}"></div>
+<div class="field"><input id="q${i}_2" placeholder="${lang==='uz'?'3-kasb':'3-я профессия'}"></div>`;
+}
+else if(q.type==="text"){
+html+=`<textarea id="q${i}" placeholder="${lang==='uz'?'Javobingizni yozing...':'Напишите ваш ответ...'}"></textarea>`;
+}
+else{
+html+=`<div class="options">`;
+q.o.forEach((opt,j)=>{
+let typ=q.type==="radio"?"radio":"checkbox";
+html+=`<label class="option">
+<input type="${typ}" name="q${i}" value="${opt}" onchange="updateProgress()">
+<span>${opt}</span>
+</label>`;
+});
+html+=`</div>`;
+}
+card.innerHTML=html;
+list.appendChild(card);
 });
 
-/* PROGRESS */
+list.querySelectorAll("input,textarea").forEach(el=>{
+el.addEventListener("input",updateProgress);
+});
+updateProgress();
+}
+
+function startSurvey(){
+const name=document.getElementById("studentName").value.trim();
+const grade=document.getElementById("grade").value;
+const letter=document.getElementById("classLetter").value;
+
+if(!name||!grade||!letter){
+alert(t().required);
+return;
+}
+
+started=true;
+document.getElementById("startPage").classList.add("hidden");
+document.getElementById("surveyPage").classList.remove("hidden");
+remaining=35*60;
+startTimer();
+}
+
+function startTimer(){
+clearInterval(timerInterval);
+updateTimer();
+timerInterval=setInterval(()=>{
+if(submitted)return;
+remaining--;
+updateTimer();
+
+if(remaining===10*60&&!specialShown){
+specialShown=true;
+document.getElementById("specialScreen").classList.remove("hidden");
+}
+
+if(remaining<=0){
+clearInterval(timerInterval);
+timeOver();
+}
+},1000);
+}
+
+function updateTimer(){
+const min=Math.floor(remaining/60);
+const sec=remaining%60;
+const text=String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+document.getElementById("timer").textContent=text;
+document.getElementById("specialTimer").textContent=text;
+if(remaining<=10*60){
+document.getElementById("timer").classList.add("warning");
+}
+}
+
+function closeSpecial(){
+document.getElementById("specialScreen").classList.add("hidden");
+}
+
 function updateProgress(){
- let count=0;
+if(!started)return;
+let count=0;
+const q=t().questions;
 
- questions.forEach((q,i)=>{
-  const elements=document.querySelectorAll('[name="q'+i+'"]');
-
-  if(q[1]==="radio"&&[...elements].some(x=>x.checked))count++;
-
-  if(q[1]==="checkbox"&&[...elements].some(x=>x.checked))count++;
-
-  if((q[1]==="text"||q[1]==="text3")&&[...elements].some(x=>x.value.trim()))count++;
- });
-
- document.getElementById("progressText").textContent=count+" / "+questions.length;
- document.getElementById("progressFill").style.width=(count/questions.length*100)+"%";
+q.forEach((item,i)=>{
+let filled=false;
+if(item.type==="three"){
+filled=[0,1,2].some(j=>{
+const el=document.getElementById(`q${i}_${j}`);
+return el&&el.value.trim()!="";
+});
 }
-
-/* SO‘ROVNOMANI SUPABASE'GA YUBORISH */
-async function submitSurvey(){
- const name=document.getElementById("fullname").value.trim();
- const grade=document.getElementById("grade").value;
- const letter=document.getElementById("letter").value;
- const notice=document.getElementById("studentNotice");
- const submitButton=document.getElementById("submitButton");
-
- notice.style.display="none";
-
- if(!name||!grade||!letter){
-  notice.textContent="Ism-familiya, sinf va sinf harfini kiriting.";
-  notice.style.display="block";
-  window.scrollTo({top:0,behavior:"smooth"});
-  return;
- }
-
- if(!confirm("So‘rovnomani yakunlashni xohlaysizmi?"))return;
-
- const answers=questions.map((q,i)=>{
-  const els=document.querySelectorAll('[name="q'+i+'"]');
-  let answer="";
-
-  if(q[1]==="radio"){
-   const chosen=[...els].find(x=>x.checked);
-   answer=chosen?chosen.value:"Javob berilmagan";
-  }
-  else if(q[1]==="checkbox"){
-   answer=[...els].filter(x=>x.checked).map(x=>x.value).join(", ");
-   if(!answer)answer="Javob berilmagan";
-  }
-  else{
-   const values=[...els].map(x=>x.value.trim()).filter(x=>x!=="");
-
-   if(q[1]==="text3"){
-    answer=values.length?values.map((v,j)=>(j+1)+". "+v).join("\n"):"Javob berilmagan";
-   }else{
-    answer=values[0]||"Javob berilmagan";
-   }
-  }
-
-  return{question:q[0],answer:answer};
- });
-
- submitButton.disabled=true;
- submitButton.textContent="Yuborilmoqda...";
-
- const {error}=await supabaseClient
-  .from("survey_responses")
-  .insert({
-   school_id:"13-maktab",
-   student_name:name,
-   grade:grade,
-   class_letter:letter,
-   answers:answers
-  });
-
- submitButton.disabled=false;
- submitButton.textContent="So‘rovnomani yakunlash";
-
- if(error){
-  console.error(error);
-  notice.textContent="Javob yuborilmadi. Internetni tekshirib, qayta urinib ko‘ring. Xatolik: "+error.message;
-  notice.style.display="block";
-  return;
- }
-
- document.getElementById("surveyView").classList.add("hidden");
- document.getElementById("studentSuccess").classList.remove("hidden");
+else if(item.type==="text"){
+const el=document.getElementById("q"+i);
+filled=el&&el.value.trim()!="";
 }
-
-function clearSurvey(){
- if(!confirm("Barcha javoblarni tozalaysizmi?"))return;
- clearSurveyWithoutConfirm();
+else{
+filled=document.querySelectorAll(`input[name="q${i}"]:checked`).length>0;
 }
-
-function clearSurveyWithoutConfirm(){
- document.getElementById("fullname").value="";
- document.getElementById("grade").value="";
- document.getElementById("letter").value="";
-
- document.querySelectorAll("#questions input").forEach(x=>x.checked=false);
- document.querySelectorAll("#questions textarea").forEach(x=>x.value="");
-
- updateProgress();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function newSurvey(){
- document.getElementById("studentSuccess").classList.add("hidden");
- document.getElementById("surveyView").classList.remove("hidden");
- clearSurveyWithoutConfirm();
-}
-
-/* NAVIGATSIYA */
-function showStudent(){
- document.getElementById("studentSection").classList.remove("hidden");
- document.getElementById("teacherSection").classList.add("hidden");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function showTeacher(){
- document.getElementById("studentSection").classList.add("hidden");
- document.getElementById("teacherSection").classList.remove("hidden");
- document.getElementById("teacherLogin").classList.remove("hidden");
- document.getElementById("teacherDashboard").classList.add("hidden");
- document.getElementById("teacherCode").value="";
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-/* O‘QITUVCHI LOGIN VA JAVOBLAR */
-async function teacherLogin(){
- const code=document.getElementById("teacherCode").value;
- const notice=document.getElementById("loginNotice");
- notice.style.display="none";
-
- if(!code){
-  notice.textContent="Parolni kiriting.";
-  notice.style.display="block";
-  return;
- }
-
- const button=document.querySelector("#teacherLogin button");
- button.disabled=true;
- button.textContent="Tekshirilmoqda...";
-
- const {data,error}=await supabaseClient.rpc("teacher_get_responses",{
-  p_password:code
- });
-
- button.disabled=false;
- button.textContent="Kirish";
-
- if(error){
-  console.error(error);
-  notice.textContent=error.message.includes("Parol")?"Parol noto‘g‘ri.":"Ma’lumotlarni yuklashda xatolik: "+error.message;
-  notice.style.display="block";
-  return;
- }
-
- teacherResponses=(data||[]).map(row=>({
-  id:row.id,
-  name:row.student_name,
-  grade:row.grade,
-  letter:row.class_letter,
-  className:row.grade+"-"+row.class_letter,
-  answers:row.answers||[],
-  date:row.created_at?new Date(row.created_at).toLocaleString("uz-UZ"):""
- }));
-
- document.getElementById("teacherLogin").classList.add("hidden");
- document.getElementById("teacherDashboard").classList.remove("hidden");
- document.getElementById("classView").classList.remove("hidden");
- document.getElementById("studentListView").classList.add("hidden");
- document.getElementById("responseView").classList.add("hidden");
-
- buildClasses();
-}
-
-document.getElementById("teacherCode").addEventListener("keydown",e=>{
- if(e.key==="Enter")teacherLogin();
+if(filled)count++;
 });
 
-function teacherLogout(){
- teacherResponses=[];
- document.getElementById("teacherLogin").classList.remove("hidden");
- document.getElementById("teacherDashboard").classList.add("hidden");
- document.getElementById("teacherCode").value="";
- window.scrollTo({top:0,behavior:"smooth"});
+document.getElementById("progressText").textContent=count+" / 15";
+document.getElementById("progressBar").style.width=(count/15*100)+"%";
 }
 
-function buildClasses(){
- const grid=document.getElementById("classGrid");
- grid.innerHTML="";
+function collectAnswers(){
+const q=t().questions;
+let result=[];
 
- const letters=["A","B","V","D","G","E"];
- document.getElementById("totalStudents").textContent=teacherResponses.length;
-
- let index=0;
-
- for(let grade=1;grade<=11;grade++){
-  letters.forEach(letter=>{
-   const className=grade+"-"+letter;
-   const count=teacherResponses.filter(x=>x.className===className).length;
-
-   const button=document.createElement("button");
-   button.className="class-card";
-   button.style.setProperty("--i",index++);
-   button.innerHTML="<div>"+className+"</div><small>"+count+" ta so‘rovnoma</small>";
-   button.onclick=()=>openClass(className);
-
-   grid.appendChild(button);
-  });
- }
+q.forEach((item,i)=>{
+let answer="";
+if(item.type==="three"){
+answer=[0,1,2].map(j=>{
+const el=document.getElementById(`q${i}_${j}`);
+return el?el.value.trim():"";
+}).filter(Boolean).join("\n");
+}
+else if(item.type==="text"){
+answer=document.getElementById("q"+i).value.trim();
+}
+else{
+answer=[...document.querySelectorAll(`input[name="q${i}"]:checked`)]
+.map(el=>el.value).join(", ");
+}
+result.push({question:item.q,answer});
+});
+return result;
 }
 
-function openClass(className){
- document.getElementById("classView").classList.add("hidden");
- document.getElementById("studentListView").classList.remove("hidden");
- document.getElementById("responseView").classList.add("hidden");
- document.getElementById("selectedClassTitle").textContent=className+" sinf";
+async function submitSurvey(){
+if(submitted)return;
 
- const list=document.getElementById("studentList");
- list.innerHTML="";
-
- const data=teacherResponses.filter(x=>x.className===className);
-
- if(!data.length){
-  list.innerHTML='<div class="empty">Bu sinfda hali so‘rovnomani to‘ldirgan o‘quvchi yo‘q.</div>';
-  return;
- }
-
- data.forEach(student=>{
-  const card=document.createElement("div");
-  card.className="student-card";
-
-  const left=document.createElement("div");
-  const name=document.createElement("strong");
-  name.textContent=student.name;
-
-  const date=document.createElement("small");
-  date.textContent=student.date;
-  date.style.display="block";
-  date.style.marginTop="5px";
-
-  left.append(name,date);
-
-  const right=document.createElement("span");
-  right.textContent="›";
-  right.style.fontSize="25px";
-  right.style.color="#2563eb";
-
-  card.append(left,right);
-  card.onclick=()=>openResponse(student.id);
-  list.appendChild(card);
- });
+if(remaining<=0){
+timeOver();
+return;
 }
 
-function openResponse(id){
- const student=teacherResponses.find(x=>x.id===id);
- if(!student)return;
-
- document.getElementById("studentListView").classList.add("hidden");
- document.getElementById("responseView").classList.remove("hidden");
- document.getElementById("responseName").textContent=student.name;
- document.getElementById("responseClass").textContent=student.className+" sinf | "+student.date;
-
- const area=document.getElementById("responseAnswers");
- area.innerHTML="";
-
- student.answers.forEach((a,i)=>{
-  const box=document.createElement("div");
-  box.className="answer-box";
-
-  const q=document.createElement("div");
-  q.className="question-text";
-  q.textContent=(i+1)+". "+a.question;
-
-  const ans=document.createElement("div");
-  ans.className="answer-text";
-  ans.textContent=a.answer;
-
-  box.append(q,ans);
-  area.appendChild(box);
- });
+const answersArray=collectAnswers();
+if(answersArray.some(x=>!x.answer)){
+alert(t().required);
+return;
 }
 
-function backClasses(){
- document.getElementById("studentListView").classList.add("hidden");
- document.getElementById("responseView").classList.add("hidden");
- document.getElementById("classView").classList.remove("hidden");
- buildClasses();
+const payload={
+school_id:"13-maktab",
+student_name:document.getElementById("studentName").value.trim(),
+grade:document.getElementById("grade").value,
+class_letter:document.getElementById("classLetter").value,
+answers:answersArray
+};
+
+const btn=document.getElementById("submitBtn");
+btn.disabled=true;
+btn.textContent=t().sending;
+
+try{
+const response=await fetch(SUPABASE_URL+"/rest/v1/survey_responses",{
+method:"POST",
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer "+SUPABASE_KEY,
+"Content-Type":"application/json",
+"Prefer":"return=minimal"
+},
+body:JSON.stringify(payload)
+});
+
+if(!response.ok){
+throw new Error(await response.text());
 }
 
-function backStudents(){
- document.getElementById("responseView").classList.add("hidden");
- document.getElementById("studentListView").classList.remove("hidden");
+submitted=true;
+clearInterval(timerInterval);
+document.getElementById("surveyPage").classList.add("hidden");
+document.getElementById("successPage").classList.remove("hidden");
+
+}catch(e){
+console.error(e);
+alert(t().error);
+btn.disabled=false;
+btn.textContent=t().submit;
+}
 }
 
-/* KITOBLAR ANIMATSIYASI */
-const bookCanvas=document.getElementById("bookCanvas");
-const bctx=bookCanvas.getContext("2d");
-const stage=document.getElementById("bookStage");
-let BW,BH;
-let falling=[];
-let pile=[];
-let textBooks=[];
-let animationPhase="fall";
-let phaseTime=0;
-let opacity=0;
-const emojis=["📚","📕","📗","📘","📙","📖","📓"];
-
-function resizeBookCanvas(){
- const rect=stage.getBoundingClientRect();
- BW=rect.width;
- BH=rect.height;
- bookCanvas.width=BW*devicePixelRatio;
- bookCanvas.height=BH*devicePixelRatio;
- bctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+function timeOver(){
+submitted=true;
+clearInterval(timerInterval);
+document.getElementById("specialScreen").classList.add("hidden");
+document.getElementById("timeOverScreen").classList.remove("hidden");
+document.getElementById("surveyPage").classList.add("hidden");
 }
 
-window.addEventListener("resize",resizeBookCanvas);
-resizeBookCanvas();
+async function teacherLogin(){
+const password=document.getElementById("teacherPassword").value;
+if(!password)return;
 
-function randomEmoji(){
- return emojis[Math.floor(Math.random()*emojis.length)];
+try{
+const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/teacher_get_responses",{
+method:"POST",
+headers:{
+"apikey":SUPABASE_KEY,
+"Authorization":"Bearer "+SUPABASE_KEY,
+"Content-Type":"application/json"
+},
+body:JSON.stringify({p_password:password})
+});
+
+if(!response.ok){
+alert(t().error);
+return;
 }
 
-function newFallingBook(){
- return{
-  x:Math.random()*BW,y:-30-Math.random()*BH,
-  size:19+Math.random()*13,speed:1.2+Math.random()*2,
-  rotation:Math.random()*6,rotSpeed:(Math.random()-.5)*.04,
-  emoji:randomEmoji(),settled:false
- };
+const data=await response.json();
+document.getElementById("teacherResults").classList.remove("hidden");
+showResults(data);
+}catch(e){
+console.error(e);
+alert(t().error);
+}
 }
 
-for(let i=0;i<22;i++)falling.push(newFallingBook());
-
-function bookTextParticles(){
- textBooks=[];
-
- const temp=document.createElement("canvas");
- temp.width=BW;
- temp.height=BH;
-
- const tc=temp.getContext("2d");
- tc.font="bold "+Math.min(BW*.12,55)+"px Arial";
- tc.textAlign="center";
- tc.textBaseline="middle";
- tc.fillStyle="#000";
- tc.fillText("13-MAKTAB",BW/2,BH*.48);
-
- const pixels=tc.getImageData(0,0,BW,BH).data;
-
- for(let y=0;y<BH;y+=6){
-  for(let x=0;x<BW;x+=6){
-   if(pixels[(y*BW+x)*4+3]>120){
-    textBooks.push({
-     x:Math.random()*BW,y:BH+Math.random()*60,
-     tx:x,ty:y,size:12+Math.random()*6,emoji:randomEmoji()
-    });
-   }
-  }
- }
+function showResults(data){
+const list=document.getElementById("resultsList");
+list.innerHTML="";
+if(!data||data.length===0){
+list.textContent=t().noResults;
+return;
 }
 
-function drawFalling(){
- falling.forEach(b=>{
-  bctx.save();
-  bctx.translate(b.x,b.y);
-  bctx.rotate(b.rotation);
-  bctx.font=b.size+"px Arial";
-  bctx.textAlign="center";
-  bctx.fillText(b.emoji,0,0);
-  bctx.restore();
+data.forEach((r,i)=>{
+const div=document.createElement("div");
+div.className="teacher-response";
+div.innerHTML=`
+<strong>${i+1}. ${escapeHTML(r.student_name)}</strong><br>
+${escapeHTML(r.grade)}-${escapeHTML(r.class_letter)}<br>
+<button class="primary" style="margin-top:12px" onclick="showDetail(${i})">
+${lang==='uz'?'Javoblarni ko‘rish':'Посмотреть ответы'}
+</button>`;
+list.appendChild(div);
+});
 
-  if(!b.settled){
-   b.y+=b.speed;
-   b.rotation+=b.rotSpeed;
-
-   if(b.y>BH-30){
-    b.y=BH-30;
-    b.settled=true;
-    pile.push({x:b.x,y:b.y,size:b.size,emoji:b.emoji,rotation:b.rotation});
-   }
-  }
- });
+window.teacherData=data;
 }
 
-function drawPile(){
- pile.forEach(b=>{
-  bctx.save();
-  bctx.translate(b.x,b.y);
-  bctx.rotate(b.rotation);
-  bctx.font=b.size+"px Arial";
-  bctx.textAlign="center";
-  bctx.fillText(b.emoji,0,0);
-  bctx.restore();
- });
+function showDetail(i){
+const r=window.teacherData[i];
+document.getElementById("teacherResults").classList.add("hidden");
+document.getElementById("teacherDetailPage").classList.remove("hidden");
+
+let text=(r.student_name||"")+" — "+r.grade+"-"+r.class_letter+"\n\n";
+const arr=typeof r.answers==="string"?JSON.parse(r.answers):r.answers;
+arr.forEach((a,j)=>{
+text+=(j+1)+". "+a.question+"\n"+(a.answer||"—")+"\n\n";
+});
+document.getElementById("teacherDetails").textContent=text;
 }
 
-function drawFormingBooks(){
- textBooks.forEach(p=>{
-  p.x+=(p.tx-p.x)*.07;
-  p.y+=(p.ty-p.y)*.07;
-
-  bctx.globalAlpha=opacity;
-  bctx.font=p.size+"px Arial";
-  bctx.textAlign="center";
-  bctx.fillText(p.emoji,p.x,p.y);
- });
-
- bctx.globalAlpha=1;
+function backToResults(){
+document.getElementById("teacherDetailPage").classList.add("hidden");
+document.getElementById("teacherResults").classList.remove("hidden");
 }
 
-function bookAnimation(){
- bctx.clearRect(0,0,BW,BH);
- bctx.globalAlpha=1;
-
- if(animationPhase==="fall"){
-  drawFalling();
-  drawPile();
-
-  if(Date.now()-phaseTime>5000){
-   bookTextParticles();
-   animationPhase="form";
-   phaseTime=Date.now();
-  }
- }
-
- if(animationPhase==="form"){
-  drawPile();
-  opacity=Math.min(1,(Date.now()-phaseTime)/2200);
-  drawFormingBooks();
-
-  if(Date.now()-phaseTime>2200){
-   animationPhase="hold";
-   phaseTime=Date.now();
-  }
- }
-
- if(animationPhase==="hold"){
-  drawPile();
-  opacity=1;
-  drawFormingBooks();
-
-  if(Date.now()-phaseTime>10000){
-   animationPhase="fade";
-   phaseTime=Date.now();
-  }
- }
-
- if(animationPhase==="fade"){
-  drawPile();
-  opacity=Math.max(0,1-(Date.now()-phaseTime)/2500);
-  drawFormingBooks();
-
-  if(Date.now()-phaseTime>2500){
-   animationPhase="fall";
-   phaseTime=Date.now();
-   falling=[];
-   pile=[];
-   textBooks=[];
-
-   for(let i=0;i<22;i++)falling.push(newFallingBook());
-  }
- }
-
- requestAnimationFrame(bookAnimation);
+function escapeHTML(str){
+return String(str||"").replace(/[&<>"']/g,m=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[m]));
 }
 
-phaseTime=Date.now();
-bookAnimation();
+/* Teacher page can be opened with ?teacher=1 */
+if(new URLSearchParams(location.search).get("teacher")==="1"){
+document.getElementById("startPage").classList.add("hidden");
+document.getElementById("teacherPage").classList.remove("hidden");
+}
+
+updateStatic();
+renderQuestions();
 </script>
 </body>
 </html>
