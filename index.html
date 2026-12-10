@@ -44,28 +44,69 @@ footer{text-align:center;padding:25px;color:#64748b}
 /* O‘QITUVCHI PANELI */
 .teacher-class-row{border:1px solid #dbe3ef;border-radius:14px;padding:15px;margin:14px 0;background:#f8fafc}
 .teacher-class-title{font-size:18px;font-weight:bold;color:#1d4ed8;margin-bottom:12px}
-.teacher-groups{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.teacher-group-btn{background:white;border:1px solid #dbe3ef;color:#1e293b;padding:12px 5px;border-radius:10px;transition:.2s;white-space:pre-line}
+.teacher-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.teacher-group-btn{width:100%;background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe;padding:12px 5px;border-radius:10px;transition:.2s;white-space:normal}
 .teacher-group-btn:hover{background:#2563eb;color:white;transform:translateY(-2px)}
 .teacher-all-btn{background:#16a34a;color:white;width:100%;margin-bottom:18px}
 .teacher-selected-title{background:#dbeafe;padding:15px;border-radius:12px;margin:15px 0;color:#1d4ed8;font-weight:bold}
 
-/* YANGI STATISTIKA */
+/* UMUMIY STATISTIKA */
 .teacher-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
 .teacher-stat-card{background:#eff6ff;padding:18px;border-radius:14px;text-align:center}
 .teacher-stat-card strong{display:block;font-size:25px;color:#2563eb;margin-top:8px}
-.teacher-grade-info{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
-.teacher-grade-info input{max-width:180px;margin:0}
-.teacher-grade-progress{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:10px 0}
-.teacher-grade-progress div{height:100%;background:#16a34a;width:0;transition:width .3s}
-.teacher-grade-percent{font-weight:bold;color:#16a34a}
-.teacher-grade-stat{background:white;border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin:10px 0}
+
+/* HAR BIR GURUH UCHUN ALOHIDA STATISTIKA */
+.teacher-group-card{
+background:white;
+border:1px solid #dbe3ef;
+border-radius:13px;
+padding:12px;
+min-width:0;
+transition:.2s
+}
+.teacher-group-card:hover{
+border-color:#93c5fd;
+box-shadow:0 4px 12px #2563eb12
+}
+.teacher-group-total{
+font-size:13px;
+color:#64748b;
+margin:10px 0 5px
+}
+.teacher-group-card input{
+width:100%;
+margin:5px 0;
+padding:10px;
+font-size:14px
+}
+.teacher-group-meta{
+font-size:13px;
+line-height:1.6;
+margin-top:7px
+}
+.teacher-grade-percent{
+font-weight:bold;
+color:#16a34a
+}
+.teacher-grade-progress{
+height:8px;
+background:#e2e8f0;
+border-radius:20px;
+overflow:hidden;
+margin-top:8px
+}
+.teacher-grade-progress div{
+height:100%;
+background:#16a34a;
+width:0;
+transition:width .3s
+}
 
 @media(max-width:600px){
 .options{grid-template-columns:1fr}
 .container{padding:10px}
 .card{padding:18px}
-.teacher-groups{grid-template-columns:repeat(3,1fr)}
+.teacher-groups{grid-template-columns:repeat(2,1fr)}
 .teacher-class-row{padding:12px}
 .teacher-stats{grid-template-columns:1fr}
 }
@@ -135,10 +176,8 @@ footer{text-align:center;padding:25px;color:#64748b}
 <div id="teacherResults" class="card hidden">
 <h2 id="resultsTitle"></h2>
 
-<!-- MAKTAB BO‘YICHA UMUMIY STATISTIKA -->
 <div id="teacherStats" class="teacher-stats"></div>
 
-<!-- 11 SINFLAR VA 66 GURUH -->
 <div id="teacherGroupsPanel"></div>
 
 <button class="teacher-all-btn" onclick="showAllTeacherResults()">
@@ -605,35 +644,88 @@ alert(t().error);
 }
 }
 
-/* MAKTAB STATISTIKASI */
+/* MAKTAB VA HAR BIR GURUH BO‘YICHA STATISTIKA */
 
 function getTeacherTotals(){
 try{
-return JSON.parse(localStorage.getItem("school_student_totals")||"{}");
+return JSON.parse(localStorage.getItem("school_group_student_totals")||"{}");
 }catch(e){
 return {};
 }
 }
 
-function saveTeacherTotal(grade,value){
+function saveTeacherTotal(grade,letter,value){
 let totals=getTeacherTotals();
-totals[grade]=Math.max(0,parseInt(value)||0);
-localStorage.setItem("school_student_totals",JSON.stringify(totals));
+const key=grade+"-"+letter;
+
+totals[key]=Math.max(0,parseInt(value)||0);
+
+localStorage.setItem(
+"school_group_student_totals",
+JSON.stringify(totals)
+);
+
 updateTeacherStats();
 }
 
 function updateTeacherStats(){
+
 const data=window.teacherData||[];
 const totals=getTeacherTotals();
 
 let totalStudents=0;
 let totalAnswered=data.length;
 
-for(let g=1;g<=11;g++){
-totalStudents+=Number(totals[g]||0);
+for(let grade=1;grade<=11;grade++){
+
+letters.forEach(letter=>{
+
+const key=grade+"-"+letter;
+const enrolled=Number(totals[key]||0);
+
+const count=data.filter(r=>
+String(r.grade)===String(grade)&&
+String(r.class_letter)===String(letter)
+).length;
+
+totalStudents+=enrolled;
+
+const percent=enrolled>0
+?Math.round(count/enrolled*100):0;
+
+const meta=document.getElementById(
+"group-meta-"+grade+"-"+letter
+);
+
+const progress=document.getElementById(
+"group-progress-"+grade+"-"+letter
+);
+
+if(meta){
+meta.innerHTML=`
+Qatnashgan: <b>${count}</b> nafar<br>
+Jami o‘quvchi: <b>${enrolled}</b> nafar<br>
+<span class="teacher-grade-percent">
+${enrolled>0?"Qatnashish: "+percent+"%":"Jami sonni kiriting"}
+</span>`;
 }
 
-let overallPercent=totalStudents>0
+if(progress){
+progress.style.width=Math.min(percent,100)+"%";
+}
+
+const btn=document.getElementById(
+"group-"+grade+"-"+letter
+);
+
+if(btn){
+btn.textContent=grade+"-"+letter+" guruhi";
+}
+
+});
+}
+
+const overallPercent=totalStudents>0
 ?Math.round(totalAnswered/totalStudents*100):0;
 
 const stats=document.getElementById("teacherStats");
@@ -644,58 +736,20 @@ stats.innerHTML=`
 Maktabdagi jami o‘quvchilar
 <strong>${totalStudents}</strong>
 </div>
+
 <div class="teacher-stat-card">
 So‘rovnomada qatnashganlar
 <strong>${totalAnswered}</strong>
 </div>
+
 <div class="teacher-stat-card">
 Umumiy qatnashish
 <strong>${totalStudents>0?overallPercent+"%":"—"}</strong>
 </div>`;
 }
-
-for(let grade=1;grade<=11;grade++){
-
-const count=data.filter(r=>
-String(r.grade)===String(grade)
-).length;
-
-const enrolled=Number(totals[grade]||0);
-const percent=enrolled>0
-?Math.round(count/enrolled*100):0;
-
-const info=document.getElementById("grade-stats-"+grade);
-
-if(info){
-info.innerHTML=`
-<div>
-Qatnashgan: <b>${count}</b> nafar<br>
-Jami o‘quvchi: <b>${enrolled}</b> nafar<br>
-<span class="teacher-grade-percent">
-Qatnashish: ${enrolled>0?percent+"%":"Jami sonni kiriting"}
-</span>
-</div>
-<div class="teacher-grade-progress">
-<div style="width:${Math.min(percent,100)}%"></div>
-</div>`;
 }
 
-letters.forEach(letter=>{
-const groupCount=data.filter(r=>
-String(r.grade)===String(grade)&&
-String(r.class_letter)===String(letter)
-).length;
-
-const btn=document.getElementById("group-"+grade+"-"+letter);
-
-if(btn){
-btn.textContent=grade+"-"+letter+"\n"+groupCount+" nafar";
-}
-});
-}
-}
-
-/* 11 SINFLAR VA 66 GURUH */
+/* 11 SINF VA 66 TA ALOHIDA GURUH */
 
 function showResults(data){
 window.teacherData=data||[];
@@ -704,6 +758,7 @@ showAllTeacherResults();
 }
 
 function renderTeacherGroups(){
+
 const panel=document.getElementById("teacherGroupsPanel");
 panel.innerHTML="";
 
@@ -717,48 +772,71 @@ row.className="teacher-class-row";
 const title=document.createElement("div");
 title.className="teacher-class-title";
 title.textContent=grade+"-sinf";
+
 row.appendChild(title);
 
-/* JAMI O‘QUVCHILAR SONINI KIRITISH */
-const infoBox=document.createElement("div");
-infoBox.className="teacher-grade-info";
+const groups=document.createElement("div");
+groups.className="teacher-groups";
 
-const label=document.createElement("span");
+letters.forEach(letter=>{
+
+const key=grade+"-"+letter;
+
+const card=document.createElement("div");
+card.className="teacher-group-card";
+
+/* GURUHGA KIRISH TUGMASI */
+const btn=document.createElement("button");
+btn.className="teacher-group-btn";
+btn.id="group-"+grade+"-"+letter;
+btn.textContent=grade+"-"+letter+" guruhi";
+btn.onclick=()=>selectTeacherGroup(grade,letter);
+
+card.appendChild(btn);
+
+/* JAMI O‘QUVCHILAR SONI */
+const label=document.createElement("div");
+label.className="teacher-group-total";
 label.textContent="Jami o‘quvchilar soni:";
+
+card.appendChild(label);
 
 const input=document.createElement("input");
 input.type="number";
 input.min="0";
 input.placeholder="Masalan: 30";
-input.value=totals[grade]||"";
+input.value=totals[key]||"";
+
 input.addEventListener("input",function(){
-saveTeacherTotal(grade,this.value);
+saveTeacherTotal(grade,letter,this.value);
 });
 
-infoBox.appendChild(label);
-infoBox.appendChild(input);
-row.appendChild(infoBox);
+card.appendChild(input);
 
-/* SINF STATISTIKASI */
-const stat=document.createElement("div");
-stat.className="teacher-grade-stat";
-stat.id="grade-stats-"+grade;
-row.appendChild(stat);
+/* QATNASHISH STATISTIKASI */
+const meta=document.createElement("div");
+meta.className="teacher-group-meta";
+meta.id="group-meta-"+grade+"-"+letter;
 
-/* GURUHLAR */
-const groups=document.createElement("div");
-groups.className="teacher-groups";
+card.appendChild(meta);
 
-letters.forEach(letter=>{
-const btn=document.createElement("button");
-btn.className="teacher-group-btn";
-btn.id="group-"+grade+"-"+letter;
-btn.onclick=()=>selectTeacherGroup(grade,letter);
-groups.appendChild(btn);
+/* FOIZ CHIZIG‘I */
+const progressBox=document.createElement("div");
+progressBox.className="teacher-grade-progress";
+
+const progress=document.createElement("div");
+progress.id="group-progress-"+grade+"-"+letter;
+
+progressBox.appendChild(progress);
+card.appendChild(progressBox);
+
+groups.appendChild(card);
+
 });
 
 row.appendChild(groups);
 panel.appendChild(row);
+
 }
 
 updateTeacherStats();
